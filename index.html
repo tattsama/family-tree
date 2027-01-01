@@ -884,6 +884,125 @@
   @keyframes mflash { 50% { fill: #fde68a; } }
   .mcard.dim, .mlink.dim, .mmarriage.dim, .mglyph-g.dim { opacity: 0.16; }
   @media (prefers-reduced-motion: reduce) { .mlink, .mc-in { animation: none; stroke-dashoffset: 0; } }
+  /* ===== v3: cleaner look, new palette, borderless surfaces ===== */
+  :root {
+    --bg: #f4f6f3;
+    --bg-elev: #ffffff;
+    --bg-soft: #edf1ec;
+    --bg-hover: #e1e8e0;
+    --border: transparent;
+    --border-strong: #cfd8cf;
+    --text: #17201c;
+    --text-muted: #5a685f;
+    --text-faint: #87938b;
+    --accent: #1b6b5a;
+    --accent-soft: #e0efe9;
+    --accent-border: #b8dbcc;
+    --link-bg: #efeefc;
+    --link-text: #4338ca;
+    --link-border: transparent;
+    --trace-bg: #fdf1dc;
+    --trace-border: transparent;
+    --trace-text: #7a4a0c;
+    --danger: #b42318;
+    --danger-bg: #fdecea;
+    --danger-border: transparent;
+    --ok: #146c43;
+    --ok-bg: #e7f6ee;
+    --ok-border: transparent;
+    --shadow: 0 1px 2px rgba(18, 28, 22, 0.05), 0 8px 24px rgba(18, 28, 22, 0.06);
+    --shadow-lg: 0 18px 48px rgba(18, 28, 22, 0.22);
+    --tree-line: #cdd8cf;
+    --male-text: #1e2f3d;
+    --female-text: #9d2a5d;
+    --female-bg: rgba(200, 70, 120, 0.08);
+    --female-border: transparent;
+  }
+  [data-theme="dark"] {
+    --bg: #0e1411;
+    --bg-elev: #161d19;
+    --bg-soft: #1d2622;
+    --bg-hover: #26312c;
+    --border: transparent;
+    --border-strong: #33403a;
+    --text: #e6eee9;
+    --text-muted: #9caea5;
+    --text-faint: #6f7d76;
+    --accent: #5fd1b1;
+    --accent-soft: #15302a;
+    --accent-border: transparent;
+    --link-bg: #22203a;
+    --link-text: #c4b5fd;
+    --link-border: transparent;
+    --trace-bg: #2f2512;
+    --trace-border: transparent;
+    --trace-text: #fde9b8;
+    --danger: #f87171;
+    --danger-bg: #301718;
+    --danger-border: transparent;
+    --ok: #5ee39a;
+    --ok-bg: #12291c;
+    --ok-border: transparent;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 26px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.6);
+    --tree-line: #2b3832;
+    --male-text: #d7e3ee;
+    --female-text: #f5a7cf;
+    --female-bg: rgba(244, 114, 182, 0.1);
+    --female-border: transparent;
+  }
+
+  /* No decorative borders: surfaces separate by tone and soft shadow */
+  *:not(.tree-children):not(.tree-node) { border-color: transparent !important; }
+  button { background: var(--bg-soft); }
+  button:hover { background: var(--bg-hover); }
+  input, select, textarea {
+    background: var(--bg-soft) !important;
+    border-color: transparent !important;
+    box-shadow: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--accent) !important;
+  }
+  .card, .dir-card, .tree-container, .kin-card, dialog, .stat, .map-wrap, .toast, .site-header {
+    box-shadow: var(--shadow);
+  }
+  .site-header { box-shadow: 0 6px 20px -14px rgba(18, 28, 22, 0.35); }
+  table.dir-table tbody tr:nth-child(even) { background: var(--bg-soft); }
+  table.dir-table tbody tr:hover { background: var(--bg-hover); }
+
+  /* ===== v3: Bloom (radial family chart) ===== */
+  .map-wrap {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 16px 10px;
+    background: var(--bg-elev);
+  }
+  .bloom-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .bloom-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 0.86rem; }
+  .bloom-crumbs button { background: transparent; padding: 4px 8px; color: var(--text-muted); }
+  .bloom-crumbs button:hover { background: var(--bg-soft); color: var(--text); }
+  .bloom-crumbs button[aria-current="true"] { color: var(--text); font-weight: 600; }
+  .bloom-crumbs .sep { color: var(--text-faint); padding: 0 2px; }
+  .bloom-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .bloom-stage { position: relative; height: clamp(460px, 74vh, 860px); }
+  #mapSvg { width: 100%; height: 100%; display: block; }
+  .bloom-ring { animation: bloomIn 0.6s cubic-bezier(.2,.7,.2,1) both; transform-box: view-box; transform-origin: 50% 50%; }
+  @keyframes bloomIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+  .seg { stroke: var(--bg-elev); stroke-width: 1.5; cursor: pointer; transition: opacity 0.2s, filter 0.2s; }
+  .seg.late { opacity: 0.6; }
+  #mapSvg.hovering .seg:not(.hl) { opacity: 0.28; }
+  .seg.hl { filter: brightness(1.08); }
+  .seg-label { font-size: 11px; font-weight: 600; pointer-events: none; font-family: inherit; }
+  .bloom-center { cursor: pointer; }
+  .bloom-core { fill: var(--bg-soft); }
+  .bloom-core-title { fill: var(--text); font-weight: 700; font-size: 14px; }
+  .bloom-core-sub { fill: var(--text-muted); font-size: 11px; }
+  .bloom-hint { font-size: 0.76rem; color: var(--text-muted); margin: 6px 2px 0; }
+  .map-jump { width: 200px; }
+  @media (prefers-reduced-motion: reduce) { .bloom-ring { animation: none; } }
 </style>
 </head>
 <body>
@@ -947,7 +1066,7 @@
         <button type="button" id="btnCollapseAll">Collapse</button>
         <span class="zoom-group" role="group" aria-label="Tree zoom"><button type="button" id="btnZoomOut" aria-label="Zoom out">−</button><span class="meta-tag" id="zoomLabel">100%</span><button type="button" id="btnZoomIn" aria-label="Zoom in">+</button><button type="button" id="btnZoomReset" aria-label="Reset zoom">Reset</button></span>
         <button type="button" id="btnSurprise">✨ Surprise me</button>
-        <div class="seg" role="group" aria-label="View style"><button type="button" id="btnViewTree" aria-pressed="true">Classic</button><button type="button" id="btnGenView" aria-pressed="false">Generations</button><button type="button" id="btnMapView" aria-pressed="false">Map</button></div>
+        <div class="seg" role="group" aria-label="View style"><button type="button" id="btnViewTree" aria-pressed="true">Classic</button><button type="button" id="btnGenView" aria-pressed="false">Generations</button><button type="button" id="btnMapView" aria-pressed="false">Bloom</button></div>
         <span class="legend-pill female" title="Female family member"><span class="legend-dot-female"></span> Female</span>
         <span class="legend-pill late" title="Late (deceased) family member">❀ Late</span>
         <span class="legend-pill" title="In-family marriage linking two branches">⚭ In-family</span>
@@ -961,22 +1080,17 @@
 
     <div class="tree-container" id="treeContainer"><ul class="tree-list"><li class="tree-node" data-id="1"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-1"><button type="button" class="person-btn male late" title="Sri Rameya Subudhi">Rameya<span class="late-mark">❀</span><span class="edit-pen" title="Edit Sri Rameya Subudhi">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female late" title="Late Chandrama">Chandrama<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Chandrama">✎</span></button><span class="child-count">2 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="10"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-10"><button type="button" class="person-btn male late" title="Late Jagannath Subudhi">Jagannath<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Jagannath Subudhi">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female late" title="Late Sayama">Sayama<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Sayama">✎</span></button><span class="child-count">1 child</span></div></div><ul class="tree-children"><li class="tree-node" data-id="12"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-12"><button type="button" class="person-btn male late" title="Late Narayan Rao Subudhi">Narayan<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Narayan Rao Subudhi">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female late" title="Late Annapurna">Annapurna<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Annapurna">✎</span></button><span class="child-count">9 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="20"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-20"><button type="button" class="person-btn male late" title="Late Lachhana Subudhi">Lachhana<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Lachhana Subudhi">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Sundariama">Sundariama<span class="edit-pen" title="Edit Sundariama">✎</span></button><span class="child-count">7 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="22"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-22"><button type="button" class="person-btn male" title="Subarao">Subarao<span class="edit-pen" title="Edit Subarao">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Sabitri">Sabitri<span class="edit-pen" title="Edit Sabitri">✎</span></button><span class="child-count">4 children</span></div></div></li><li class="tree-node" data-id="30"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-30"><button type="button" class="person-btn female" title="Sakuntala">Sakuntala<span class="edit-pen" title="Edit Sakuntala">✎</span></button></div></div></li><li class="tree-node" data-id="31"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-31"><button type="button" class="person-btn female" title="Droupadi">Droupadi<span class="edit-pen" title="Edit Droupadi">✎</span></button></div></div></li><li class="tree-node" data-id="32"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-32"><button type="button" class="person-btn male" title="Tripati">Tripati<span class="edit-pen" title="Edit Tripati">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Bharati">Bharati<span class="edit-pen" title="Edit Bharati">✎</span></button><span class="child-count">3 children</span></div></div></li><li class="tree-node" data-id="37"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-37"><button type="button" class="person-btn male" title="Sachidanand">Sachidanand<span class="edit-pen" title="Edit Sachidanand">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Mala">Mala<span class="edit-pen" title="Edit Mala">✎</span></button><span class="child-count">4 children</span></div></div></li><li class="tree-node" data-id="43"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-43"><button type="button" class="person-btn female late" title="Late Kumari">Kumari<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Kumari">✎</span></button></div></div></li><li class="tree-node" data-id="44"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-44"><button type="button" class="person-btn male" title="Alekh">Alekh<span class="edit-pen" title="Edit Alekh">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Bharati">Bharati<span class="edit-pen" title="Edit Bharati">✎</span></button><span class="child-count">3 children</span></div></div></li></ul></li><li class="tree-node" data-id="60"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-60"><button type="button" class="person-btn male late" title="Late Venketratna Subudhi">Venketratna<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Venketratna Subudhi">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female late" title="Late Saraswati">Saraswati<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Saraswati">✎</span></button><span class="child-count">5 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="62"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-62"><button type="button" class="person-btn male" title="Narsinghulu">Narsinghulu<span class="edit-pen" title="Edit Narsinghulu">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Sabitri">Sabitri<span class="edit-pen" title="Edit Sabitri">✎</span></button><span class="child-count">9 children</span></div></div></li><li class="tree-node" data-id="73"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-73"><button type="button" class="person-btn female" title="Sabitri">Sabitri<span class="edit-pen" title="Edit Sabitri">✎</span></button></div></div></li><li class="tree-node" data-id="74"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-74"><button type="button" class="person-btn male" title="Dandasi">Dandasi<span class="edit-pen" title="Edit Dandasi">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Bhanumati">Bhanumati<span class="edit-pen" title="Edit Bhanumati">✎</span></button><span class="child-count">4 children</span></div></div></li><li class="tree-node" data-id="80"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-80"><button type="button" class="person-btn female" title="Kumari">Kumari<span class="edit-pen" title="Edit Kumari">✎</span></button></div></div></li><li class="tree-node" data-id="81"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-81"><button type="button" class="person-btn female" title="Jagadamba">Jagadamba<span class="edit-pen" title="Edit Jagadamba">✎</span></button></div></div></li></ul></li><li class="tree-node" data-id="200"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-200"><button type="button" class="person-btn male late" title="Late Kamaraju Subudhi">Kamaraju<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Kamaraju Subudhi">✎</span></button><span class="spouse-sep">+</span><span class="wife-tag">1st wife</span><button type="button" class="person-btn female late" title="Late Kannama">Kannama<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Kannama">✎</span></button><span class="spouse-sep">&amp;</span><span class="wife-tag">2nd wife</span><button type="button" class="person-btn female late" title="Late Kantama">Kantama<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Kantama">✎</span></button><span class="child-count">9 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="205"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-205"><button type="button" class="person-btn male" title="P Bhaskar Rao Subudhi">Bhaskar<span class="edit-pen" title="Edit P Bhaskar Rao Subudhi">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female late" title="Late Haima">Haima<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Haima">✎</span></button><span class="child-count">5 children</span></div></div></li><li class="tree-node" data-id="213"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-213"><button type="button" class="person-btn female" title="Kasturi">Kasturi<span class="edit-pen" title="Edit Kasturi">✎</span></button></div></div></li><li class="tree-node" data-id="214"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-214"><button type="button" class="person-btn male" title="Mohan">Mohan<span class="edit-pen" title="Edit Mohan">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Sarojini">Sarojini<span class="edit-pen" title="Edit Sarojini">✎</span></button><span class="child-count">7 children</span></div></div></li><li class="tree-node" data-id="223"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-223"><button type="button" class="person-btn male" title="Prakash">Prakash<span class="edit-pen" title="Edit Prakash">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Kantama">Kantama<span class="edit-pen" title="Edit Kantama">✎</span></button><span class="child-count">3 children</span></div></div></li><li class="tree-node" data-id="228"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-228"><button type="button" class="person-btn male" title="Koti">Koti<span class="edit-pen" title="Edit Koti">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Laxmikantama">Laxmikantama<span class="edit-pen" title="Edit Laxmikantama">✎</span></button><span class="child-count">2 children</span></div></div></li><li class="tree-node" data-id="232"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-232"><button type="button" class="person-btn male" title="Chandini">Chandini<span class="edit-pen" title="Edit Chandini">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Gayatri">Gayatri<span class="edit-pen" title="Edit Gayatri">✎</span></button><span class="child-count">2 children</span></div></div></li><li class="tree-node" data-id="235"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-235"><button type="button" class="person-btn male" title="P Prasad Rao Subudhi">Prasad<span class="edit-pen" title="Edit P Prasad Rao Subudhi">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Sabita">Sabita<span class="edit-pen" title="Edit Sabita">✎</span></button><span class="child-count">1 child</span></div></div></li><li class="tree-node" data-id="238"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-238"><button type="button" class="person-btn male" title="P Krishna">Krishna<span class="edit-pen" title="Edit P Krishna">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Indira">Indira<span class="edit-pen" title="Edit Indira">✎</span></button><span class="child-count">3 children</span></div></div></li><li class="tree-node" data-id="241"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-241"><button type="button" class="person-btn female" title="Bhagyam">Bhagyam<span class="edit-pen" title="Edit Bhagyam">✎</span></button></div></div></li></ul></li><li class="tree-node" data-id="250"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-250"><button type="button" class="person-btn male" title="Sri Apana Subudhi">Apana<span class="edit-pen" title="Edit Sri Apana Subudhi">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female late" title="Late Ratnam">Ratnam<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Ratnam">✎</span></button><span class="child-count">9 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="252"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-252"><button type="button" class="person-btn male" title="Narasingulu">Narasingulu<span class="edit-pen" title="Edit Narasingulu">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Kasturi">Kasturi<span class="edit-pen" title="Edit Kasturi">✎</span></button><span class="child-count">5 children</span></div></div></li><li class="tree-node" data-id="259"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-259"><button type="button" class="person-btn female" title="Saraswati">Saraswati<span class="edit-pen" title="Edit Saraswati">✎</span></button></div></div></li><li class="tree-node" data-id="260"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-260"><button type="button" class="person-btn female" title="Kasturi">Kasturi<span class="edit-pen" title="Edit Kasturi">✎</span></button></div></div></li><li class="tree-node" data-id="261"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-261"><button type="button" class="person-btn male" title="Lokesh">Lokesh<span class="edit-pen" title="Edit Lokesh">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Saroj Kumari">Saroj<span class="edit-pen" title="Edit Saroj Kumari">✎</span></button><span class="child-count">4 children</span></div></div></li><li class="tree-node" data-id="267"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-267"><button type="button" class="person-btn female" title="Chandralekha">Chandralekha<span class="edit-pen" title="Edit Chandralekha">✎</span></button></div></div></li><li class="tree-node" data-id="268"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-268"><button type="button" class="person-btn male" title="Sankar">Sankar<span class="edit-pen" title="Edit Sankar">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Gita">Gita<span class="edit-pen" title="Edit Gita">✎</span></button><span class="child-count">2 children</span></div></div></li><li class="tree-node" data-id="272"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-272"><button type="button" class="person-btn male" title="Prakash">Prakash<span class="edit-pen" title="Edit Prakash">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Hira Devi">Hira<span class="edit-pen" title="Edit Hira Devi">✎</span></button><span class="child-count">2 children</span></div></div></li><li class="tree-node" data-id="276"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-276"><button type="button" class="person-btn male" title="Ramarao">Ramarao<span class="edit-pen" title="Edit Ramarao">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Susuma">Susuma<span class="edit-pen" title="Edit Susuma">✎</span></button><span class="child-count">2 children</span></div></div></li><li class="tree-node" data-id="280"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-280"><button type="button" class="person-btn male" title="Lingaraj">Lingaraj<span class="edit-pen" title="Edit Lingaraj">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Roja Kumari">Roja<span class="edit-pen" title="Edit Roja Kumari">✎</span></button></div></div></li></ul></li><li class="tree-node" data-id="296"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-296"><button type="button" class="person-btn male" title="Sri Sriramulu Subudhi">Sriramulu<span class="edit-pen" title="Edit Sri Sriramulu Subudhi">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Sakuntala">Sakuntala<span class="edit-pen" title="Edit Sakuntala">✎</span></button><span class="child-count">5 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="298"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-298"><button type="button" class="person-btn female" title="Bharati">Bharati<span class="edit-pen" title="Edit Bharati">✎</span></button></div></div></li><li class="tree-node" data-id="299"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-299"><button type="button" class="person-btn female" title="Gita">Gita<span class="edit-pen" title="Edit Gita">✎</span></button></div></div></li><li class="tree-node" data-id="300"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-300"><button type="button" class="person-btn male" title="Devendra">Devendra<span class="edit-pen" title="Edit Devendra">✎</span></button></div></div></li><li class="tree-node" data-id="301"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-301"><button type="button" class="person-btn male" title="Surendra">Surendra<span class="edit-pen" title="Edit Surendra">✎</span></button></div></div></li><li class="tree-node" data-id="302"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-302"><button type="button" class="person-btn female" title="Puspanjali">Puspanjali<span class="edit-pen" title="Edit Puspanjali">✎</span></button></div></div></li></ul></li><li class="tree-node" data-id="303"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-303"><button type="button" class="person-btn female late" title="Late Kannama">Kannama<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Kannama">✎</span></button></div></div></li><li class="tree-node" data-id="304"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-304"><button type="button" class="person-btn female late" title="Late Santama (Patamu Santamu)">Santama<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Santama (Patamu Santamu)">✎</span></button><span class="child-count">1 child</span></div></div><ul class="tree-children"><li class="tree-node" data-id="305"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-305"><button type="button" class="person-btn male late" title="Late P Kureshu (Patamu Kureshu Subudhi)">Kureshu<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late P Kureshu (Patamu Kureshu Subudhi)">✎</span></button><span class="child-count">5 children</span></div></div></li></ul></li><li class="tree-node" data-id="319"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-319"><button type="button" class="person-btn female late" title="Late Sridevi">Sridevi<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Sridevi">✎</span></button></div></div></li><li class="tree-node" data-id="320"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-320"><button type="button" class="person-btn female late" title="Late Kantama">Kantama<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Kantama">✎</span></button></div></div></li></ul></li></ul></li><li class="tree-node" data-id="400"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-400"><button type="button" class="person-btn male late" title="Late Bharat Subudhi">Bharat<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Bharat Subudhi">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female late" title="Late Gunu">Gunu<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Gunu">✎</span></button><span class="child-count">6 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="402"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-402"><button type="button" class="person-btn male late" title="Late Balakrishna Subudhi">Balakrishna<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Balakrishna Subudhi">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female late" title="Late Pata Devi">Pata<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Pata Devi">✎</span></button><span class="child-count">4 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="404"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-404"><button type="button" class="person-btn male late" title="Late Chandramani">Chandramani<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Chandramani">✎</span></button><span class="child-count">8 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="405"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-405"><button type="button" class="person-btn male" title="Bhubaneswar">Bhubaneswar<span class="edit-pen" title="Edit Bhubaneswar">✎</span></button></div></div></li><li class="tree-node" data-id="406"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-406"><button type="button" class="person-btn male" title="Rameswar">Rameswar<span class="edit-pen" title="Edit Rameswar">✎</span></button></div></div></li><li class="tree-node" data-id="407"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-407"><button type="button" class="person-btn male" title="Satyabadi">Satyabadi<span class="edit-pen" title="Edit Satyabadi">✎</span></button></div></div></li><li class="tree-node" data-id="408"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-408"><button type="button" class="person-btn male" title="Narendra">Narendra<span class="edit-pen" title="Edit Narendra">✎</span></button></div></div></li><li class="tree-node" data-id="409"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-409"><button type="button" class="person-btn male" title="Rabindra">Rabindra<span class="edit-pen" title="Edit Rabindra">✎</span></button></div></div></li><li class="tree-node" data-id="410"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-410"><button type="button" class="person-btn female" title="Binodini">Binodini<span class="edit-pen" title="Edit Binodini">✎</span></button></div></div></li><li class="tree-node" data-id="411"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-411"><button type="button" class="person-btn female" title="Sakuntala">Sakuntala<span class="edit-pen" title="Edit Sakuntala">✎</span></button></div></div></li><li class="tree-node" data-id="412"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-412"><button type="button" class="person-btn female" title="Kumudini">Kumudini<span class="edit-pen" title="Edit Kumudini">✎</span></button></div></div></li></ul></li><li class="tree-node" data-id="413"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-413"><button type="button" class="person-btn male late" title="Late Nilakantha">Nilakantha<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Nilakantha">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Santama">Santama<span class="edit-pen" title="Edit Santama">✎</span></button><span class="child-count">20 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="415"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-415"><button type="button" class="person-btn male" title="Kedar">Kedar<span class="edit-pen" title="Edit Kedar">✎</span></button></div></div></li><li class="tree-node" data-id="416"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-416"><button type="button" class="person-btn male" title="Bikas">Bikas<span class="edit-pen" title="Edit Bikas">✎</span></button></div></div></li><li class="tree-node" data-id="417"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-417"><button type="button" class="person-btn male" title="Saroj">Saroj<span class="edit-pen" title="Edit Saroj">✎</span></button></div></div></li><li class="tree-node" data-id="418"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-418"><button type="button" class="person-btn male" title="Prakash">Prakash<span class="edit-pen" title="Edit Prakash">✎</span></button></div></div></li><li class="tree-node" data-id="419"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-419"><button type="button" class="person-btn male" title="Prasann">Prasann<span class="edit-pen" title="Edit Prasann">✎</span></button></div></div></li><li class="tree-node" data-id="420"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-420"><button type="button" class="person-btn male" title="Kishor">Kishor<span class="edit-pen" title="Edit Kishor">✎</span></button></div></div></li><li class="tree-node" data-id="421"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-421"><button type="button" class="person-btn female" title="Sumita">Sumita<span class="edit-pen" title="Edit Sumita">✎</span></button></div></div></li><li class="tree-node" data-id="422"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-422"><button type="button" class="person-btn female" title="Usha Rani">Usha<span class="edit-pen" title="Edit Usha Rani">✎</span></button></div></div></li><li class="tree-node" data-id="423"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-423"><button type="button" class="person-btn female" title="Nandita">Nandita<span class="edit-pen" title="Edit Nandita">✎</span></button></div></div></li><li class="tree-node" data-id="424"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-424"><button type="button" class="person-btn female" title="Suchitra">Suchitra<span class="edit-pen" title="Edit Suchitra">✎</span></button></div></div></li><li class="tree-node" data-id="425"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-425"><button type="button" class="person-btn female" title="Arati">Arati<span class="edit-pen" title="Edit Arati">✎</span></button></div></div></li><li class="tree-node" data-id="426"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-426"><button type="button" class="person-btn male" title="Asutosh">Asutosh<span class="edit-pen" title="Edit Asutosh">✎</span></button></div></div></li><li class="tree-node" data-id="427"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-427"><button type="button" class="person-btn male" title="Goutam">Goutam<span class="edit-pen" title="Edit Goutam">✎</span></button></div></div></li><li class="tree-node" data-id="428"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-428"><button type="button" class="person-btn male" title="Uttam">Uttam<span class="edit-pen" title="Edit Uttam">✎</span></button></div></div></li><li class="tree-node" data-id="429"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-429"><button type="button" class="person-btn male" title="Mitu">Mitu<span class="edit-pen" title="Edit Mitu">✎</span></button></div></div></li><li class="tree-node" data-id="430"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-430"><button type="button" class="person-btn female" title="Manini">Manini<span class="edit-pen" title="Edit Manini">✎</span></button></div></div></li><li class="tree-node" data-id="431"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-431"><button type="button" class="person-btn male" title="Devasish">Devasish<span class="edit-pen" title="Edit Devasish">✎</span></button></div></div></li><li class="tree-node" data-id="432"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-432"><button type="button" class="person-btn male" title="Mantu">Mantu<span class="edit-pen" title="Edit Mantu">✎</span></button></div></div></li><li class="tree-node" data-id="433"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-433"><button type="button" class="person-btn female" title="Jhilli">Jhilli<span class="edit-pen" title="Edit Jhilli">✎</span></button></div></div></li><li class="tree-node" data-id="434"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-434"><button type="button" class="person-btn female" title="Namita">Namita<span class="edit-pen" title="Edit Namita">✎</span></button></div></div></li></ul></li><li class="tree-node" data-id="435"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-435"><button type="button" class="person-btn female late" title="Late Kundan">Kundan<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Kundan">✎</span></button></div></div></li><li class="tree-node" data-id="436"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-436"><button type="button" class="person-btn female late" title="Late Hira Devi">Hira<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Hira Devi">✎</span></button></div></div></li></ul></li><li class="tree-node" data-id="440"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-440"><button type="button" class="person-btn male late" title="Late Aparti Subudhi">Aparti<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Aparti Subudhi">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female late" title="Late Gunama">Gunama<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Gunama">✎</span></button><span class="child-count">8 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="442"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-442"><button type="button" class="person-btn male late" title="Late Bhagirathi">Bhagirathi<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Bhagirathi">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female late" title="Late Kamal Devi">Kamal<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Kamal Devi">✎</span></button><span class="child-count">18 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="444"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-444"><button type="button" class="person-btn male" title="Sasi Bhusan">Sasi<span class="edit-pen" title="Edit Sasi Bhusan">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Rukkumini">Rukkumini<span class="edit-pen" title="Edit Rukkumini">✎</span></button></div></div></li><li class="tree-node" data-id="446"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-446"><button type="button" class="person-btn male" title="Sundar Murty">Sundar<span class="edit-pen" title="Edit Sundar Murty">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Sarojini">Sarojini<span class="edit-pen" title="Edit Sarojini">✎</span></button></div></div></li><li class="tree-node" data-id="448"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-448"><button type="button" class="person-btn male" title="Biranchi">Biranchi<span class="edit-pen" title="Edit Biranchi">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Saraswati">Saraswati<span class="edit-pen" title="Edit Saraswati">✎</span></button></div></div></li><li class="tree-node" data-id="450"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-450"><button type="button" class="person-btn male" title="Umesh">Umesh<span class="edit-pen" title="Edit Umesh">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Jayanti">Jayanti<span class="edit-pen" title="Edit Jayanti">✎</span></button></div></div></li><li class="tree-node" data-id="452"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-452"><button type="button" class="person-btn male" title="Gouri">Gouri<span class="edit-pen" title="Edit Gouri">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Rupa">Rupa<span class="edit-pen" title="Edit Rupa">✎</span></button></div></div></li><li class="tree-node" data-id="454"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-454"><button type="button" class="person-btn female" title="Indira">Indira<span class="edit-pen" title="Edit Indira">✎</span></button></div></div></li><li class="tree-node" data-id="455"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-455"><button type="button" class="person-btn female" title="Snehalata">Snehalata<span class="edit-pen" title="Edit Snehalata">✎</span></button></div></div></li><li class="tree-node" data-id="456"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-456"><button type="button" class="person-btn male" title="Bikash">Bikash<span class="edit-pen" title="Edit Bikash">✎</span></button></div></div></li><li class="tree-node" data-id="457"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-457"><button type="button" class="person-btn male" title="Rajesh">Rajesh<span class="edit-pen" title="Edit Rajesh">✎</span></button></div></div></li><li class="tree-node" data-id="458"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-458"><button type="button" class="person-btn male" title="Arun">Arun<span class="edit-pen" title="Edit Arun">✎</span></button></div></div></li><li class="tree-node" data-id="459"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-459"><button type="button" class="person-btn male" title="Jayanta">Jayanta<span class="edit-pen" title="Edit Jayanta">✎</span></button></div></div></li><li class="tree-node" data-id="460"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-460"><button type="button" class="person-btn female" title="Alaka">Alaka<span class="edit-pen" title="Edit Alaka">✎</span></button></div></div></li><li class="tree-node" data-id="461"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-461"><button type="button" class="person-btn female" title="Anita">Anita<span class="edit-pen" title="Edit Anita">✎</span></button></div></div></li><li class="tree-node" data-id="462"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-462"><button type="button" class="person-btn male" title="Manmohan">Manmohan<span class="edit-pen" title="Edit Manmohan">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Gita">Gita<span class="edit-pen" title="Edit Gita">✎</span></button></div></div></li><li class="tree-node" data-id="464"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-464"><button type="button" class="person-btn female" title="Tumi/Tuni">Tumi<span class="edit-pen" title="Edit Tumi/Tuni">✎</span></button></div></div></li><li class="tree-node" data-id="465"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-465"><button type="button" class="person-btn female" title="Manasi">Manasi<span class="edit-pen" title="Edit Manasi">✎</span></button></div></div></li><li class="tree-node" data-id="466"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-466"><button type="button" class="person-btn male" title="Umakanta">Umakanta<span class="edit-pen" title="Edit Umakanta">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Kalyani">Kalyani<span class="edit-pen" title="Edit Kalyani">✎</span></button></div></div></li><li class="tree-node" data-id="468"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-468"><button type="button" class="person-btn male" title="Manoj">Manoj<span class="edit-pen" title="Edit Manoj">✎</span></button></div></div></li></ul></li><li class="tree-node" data-id="470"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-470"><button type="button" class="person-btn male late" title="Late Haribandhu">Haribandhu<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Haribandhu">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female late" title="Late Kantama">Kantama<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Kantama">✎</span></button><span class="child-count">22 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="472"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-472"><button type="button" class="person-btn male" title="Nabkishor (Nandakishore)">Nabkishor<span class="edit-pen" title="Edit Nabkishor (Nandakishore)">✎</span></button></div></div></li><li class="tree-node" data-id="473"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-473"><button type="button" class="person-btn male" title="Upendra">Upendra<span class="edit-pen" title="Edit Upendra">✎</span></button></div></div></li><li class="tree-node" data-id="474"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-474"><button type="button" class="person-btn male" title="Godabari">Godabari<span class="edit-pen" title="Edit Godabari">✎</span></button></div></div></li><li class="tree-node" data-id="475"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-475"><button type="button" class="person-btn male" title="Soumitri">Soumitri<span class="edit-pen" title="Edit Soumitri">✎</span></button></div></div></li><li class="tree-node" data-id="476"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-476"><button type="button" class="person-btn male" title="Ranjan">Ranjan<span class="edit-pen" title="Edit Ranjan">✎</span></button></div></div></li><li class="tree-node" data-id="477"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-477"><button type="button" class="person-btn male" title="Ashmini">Ashmini<span class="edit-pen" title="Edit Ashmini">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Padma">Padma<span class="edit-pen" title="Edit Padma">✎</span></button></div></div></li><li class="tree-node" data-id="479"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-479"><button type="button" class="person-btn female" title="Purnamasi">Purnamasi<span class="edit-pen" title="Edit Purnamasi">✎</span></button></div></div></li><li class="tree-node" data-id="480"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-480"><button type="button" class="person-btn female" title="Sarojini">Sarojini<span class="edit-pen" title="Edit Sarojini">✎</span></button></div></div></li><li class="tree-node" data-id="481"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-481"><button type="button" class="person-btn female" title="Baijayanti">Baijayanti<span class="edit-pen" title="Edit Baijayanti">✎</span></button></div></div></li><li class="tree-node" data-id="482"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-482"><button type="button" class="person-btn female" title="Panchali">Panchali<span class="edit-pen" title="Edit Panchali">✎</span></button></div></div></li><li class="tree-node" data-id="483"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-483"><button type="button" class="person-btn female" title="Binodini">Binodini<span class="edit-pen" title="Edit Binodini">✎</span></button></div></div></li><li class="tree-node" data-id="484"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-484"><button type="button" class="person-btn female" title="Sanjukta">Sanjukta<span class="edit-pen" title="Edit Sanjukta">✎</span></button></div></div></li><li class="tree-node" data-id="485"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-485"><button type="button" class="person-btn female" title="Girija">Girija<span class="edit-pen" title="Edit Girija">✎</span></button></div></div></li><li class="tree-node" data-id="486"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-486"><button type="button" class="person-btn male" title="Kunu">Kunu<span class="edit-pen" title="Edit Kunu">✎</span></button></div></div></li><li class="tree-node" data-id="487"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-487"><button type="button" class="person-btn male" title="Golden">Golden<span class="edit-pen" title="Edit Golden">✎</span></button></div></div></li><li class="tree-node" data-id="488"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-488"><button type="button" class="person-btn male" title="Mithun">Mithun<span class="edit-pen" title="Edit Mithun">✎</span></button></div></div></li><li class="tree-node" data-id="489"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-489"><button type="button" class="person-btn female" title="Shopna">Shopna<span class="edit-pen" title="Edit Shopna">✎</span></button></div></div></li><li class="tree-node" data-id="490"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-490"><button type="button" class="person-btn female" title="Sarita">Sarita<span class="edit-pen" title="Edit Sarita">✎</span></button></div></div></li><li class="tree-node" data-id="491"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-491"><button type="button" class="person-btn female" title="Sandhya">Sandhya<span class="edit-pen" title="Edit Sandhya">✎</span></button></div></div></li><li class="tree-node" data-id="492"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-492"><button type="button" class="person-btn male" title="Dilip">Dilip<span class="edit-pen" title="Edit Dilip">✎</span></button></div></div></li><li class="tree-node" data-id="493"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-493"><button type="button" class="person-btn male" title="Dipak">Dipak<span class="edit-pen" title="Edit Dipak">✎</span></button></div></div></li><li class="tree-node" data-id="494"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-494"><button type="button" class="person-btn female" title="Mina">Mina<span class="edit-pen" title="Edit Mina">✎</span></button></div></div></li></ul></li><li class="tree-node" data-id="500"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-500"><button type="button" class="person-btn male" title="Sri Dinabandhu">Dinabandhu<span class="edit-pen" title="Edit Sri Dinabandhu">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Moti">Moti<span class="edit-pen" title="Edit Moti">✎</span></button><span class="child-count">8 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="502"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-502"><button type="button" class="person-btn male" title="Kishore">Kishore<span class="edit-pen" title="Edit Kishore">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Sailabala">Sailabala<span class="edit-pen" title="Edit Sailabala">✎</span></button></div></div></li><li class="tree-node" data-id="504"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-504"><button type="button" class="person-btn male" title="Basant Kumar">Basant<span class="edit-pen" title="Edit Basant Kumar">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Sumati">Sumati<span class="edit-pen" title="Edit Sumati">✎</span></button></div></div></li><li class="tree-node" data-id="506"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-506"><button type="button" class="person-btn female" title="Manjari">Manjari<span class="edit-pen" title="Edit Manjari">✎</span></button></div></div></li><li class="tree-node" data-id="507"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-507"><button type="button" class="person-btn male" title="Kanehya">Kanehya<span class="edit-pen" title="Edit Kanehya">✎</span></button></div></div></li><li class="tree-node" data-id="508"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-508"><button type="button" class="person-btn female" title="Rekha">Rekha<span class="edit-pen" title="Edit Rekha">✎</span></button></div></div></li><li class="tree-node" data-id="509"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-509"><button type="button" class="person-btn female" title="Niki">Niki<span class="edit-pen" title="Edit Niki">✎</span></button></div></div></li><li class="tree-node" data-id="510"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-510"><button type="button" class="person-btn male" title="Siken">Siken<span class="edit-pen" title="Edit Siken">✎</span></button></div></div></li><li class="tree-node" data-id="511"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-511"><button type="button" class="person-btn male" title="Krishna">Krishna<span class="edit-pen" title="Edit Krishna">✎</span></button></div></div></li></ul></li><li class="tree-node" data-id="520"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-520"><button type="button" class="person-btn male late" title="Late Krupasindhu">Krupasindhu<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Krupasindhu">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Betikhai">Betikhai<span class="edit-pen" title="Edit Betikhai">✎</span></button><span class="child-count">10 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="522"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-522"><button type="button" class="person-btn male" title="Suresh">Suresh<span class="edit-pen" title="Edit Suresh">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Kaanehya">Kaanehya<span class="edit-pen" title="Edit Kaanehya">✎</span></button></div></div></li><li class="tree-node" data-id="524"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-524"><button type="button" class="person-btn male" title="Prasant">Prasant<span class="edit-pen" title="Edit Prasant">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Pooja">Pooja<span class="edit-pen" title="Edit Pooja">✎</span></button></div></div></li><li class="tree-node" data-id="526"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-526"><button type="button" class="person-btn male" title="Sawan (Sahan)">Sawan<span class="edit-pen" title="Edit Sawan (Sahan)">✎</span></button></div></div></li><li class="tree-node" data-id="527"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-527"><button type="button" class="person-btn female" title="Sini">Sini<span class="edit-pen" title="Edit Sini">✎</span></button></div></div></li><li class="tree-node" data-id="528"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-528"><button type="button" class="person-btn female" title="Kanchan">Kanchan<span class="edit-pen" title="Edit Kanchan">✎</span></button></div></div></li><li class="tree-node" data-id="529"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-529"><button type="button" class="person-btn female" title="Sulochana">Sulochana<span class="edit-pen" title="Edit Sulochana">✎</span></button></div></div></li><li class="tree-node" data-id="530"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-530"><button type="button" class="person-btn female" title="Satyabhama">Satyabhama<span class="edit-pen" title="Edit Satyabhama">✎</span></button></div></div></li><li class="tree-node" data-id="531"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-531"><button type="button" class="person-btn female" title="Sabita">Sabita<span class="edit-pen" title="Edit Sabita">✎</span></button></div></div></li><li class="tree-node" data-id="532"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-532"><button type="button" class="person-btn female" title="Pramila">Pramila<span class="edit-pen" title="Edit Pramila">✎</span></button></div></div></li><li class="tree-node" data-id="533"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-533"><button type="button" class="person-btn female" title="Soudamini">Soudamini<span class="edit-pen" title="Edit Soudamini">✎</span></button></div></div></li></ul></li><li class="tree-node" data-id="540"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-540"><button type="button" class="person-btn male" title="Sri Mrutanjaya">Mrutanjaya<span class="edit-pen" title="Edit Sri Mrutanjaya">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Kantama">Kantama<span class="edit-pen" title="Edit Kantama">✎</span></button><span class="child-count">5 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="542"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Expand">▸</button><div class="couple-card" id="node-542"><button type="button" class="person-btn male" title="Janardan">Janardan<span class="edit-pen" title="Edit Janardan">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Sabita">Sabita<span class="edit-pen" title="Edit Sabita">✎</span></button><span class="child-count">2 children</span></div></div></li><li class="tree-node" data-id="546"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-546"><button type="button" class="person-btn female" title="Tilotoma">Tilotoma<span class="edit-pen" title="Edit Tilotoma">✎</span></button></div></div></li><li class="tree-node" data-id="547"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-547"><button type="button" class="person-btn female" title="Kalyani">Kalyani<span class="edit-pen" title="Edit Kalyani">✎</span></button></div></div></li><li class="tree-node" data-id="548"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-548"><button type="button" class="person-btn female" title="Brindabati">Brindabati<span class="edit-pen" title="Edit Brindabati">✎</span></button></div></div></li><li class="tree-node" data-id="549"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-549"><button type="button" class="person-btn female" title="Basanti">Basanti<span class="edit-pen" title="Edit Basanti">✎</span></button></div></div></li></ul></li><li class="tree-node" data-id="555"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-555"><button type="button" class="person-btn female" title="Radhamani">Radhamani<span class="edit-pen" title="Edit Radhamani">✎</span></button></div></div></li><li class="tree-node" data-id="556"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-556"><button type="button" class="person-btn female" title="Annapurna">Annapurna<span class="edit-pen" title="Edit Annapurna">✎</span></button></div></div></li><li class="tree-node" data-id="557"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-557"><button type="button" class="person-btn female late" title="Late Padmabati">Padmabati<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Padmabati">✎</span></button></div></div></li></ul></li><li class="tree-node" data-id="570"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-570"><button type="button" class="person-btn male late" title="Late Rengaya Subudhi">Rengaya<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Rengaya Subudhi">✎</span></button></div></div></li><li class="tree-node" data-id="571"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-571"><button type="button" class="person-btn male late" title="Late Vimaya Subudhi">Vimaya<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Vimaya Subudhi">✎</span></button></div></div></li><li class="tree-node" data-id="572"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-572"><button type="button" class="person-btn male late" title="Late Narsu Subudhi">Narsu<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Narsu Subudhi">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female late" title="Late Ajji">Ajji<span class="late-mark">❀</span><span class="edit-pen" title="Edit Late Ajji">✎</span></button><span class="child-count">4 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="574"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-574"><button type="button" class="person-btn male" title="Sri Somanath">Somanath<span class="edit-pen" title="Edit Sri Somanath">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Kameswari">Kameswari<span class="edit-pen" title="Edit Kameswari">✎</span></button><span class="child-count">5 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="576"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-576"><button type="button" class="person-btn male" title="Birendra">Birendra<span class="edit-pen" title="Edit Birendra">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Kasturi">Kasturi<span class="edit-pen" title="Edit Kasturi">✎</span></button></div></div></li><li class="tree-node" data-id="578"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-578"><button type="button" class="person-btn male" title="Devanand">Devanand<span class="edit-pen" title="Edit Devanand">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Tuni">Tuni<span class="edit-pen" title="Edit Tuni">✎</span></button></div></div></li><li class="tree-node" data-id="580"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-580"><button type="button" class="person-btn male" title="Sanjiv">Sanjiv<span class="edit-pen" title="Edit Sanjiv">✎</span></button></div></div></li><li class="tree-node" data-id="581"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-581"><button type="button" class="person-btn female" title="Jagyaseni">Jagyaseni<span class="edit-pen" title="Edit Jagyaseni">✎</span></button></div></div></li><li class="tree-node" data-id="582"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-582"><button type="button" class="person-btn female" title="Puspanjali">Puspanjali<span class="edit-pen" title="Edit Puspanjali">✎</span></button></div></div></li></ul></li><li class="tree-node" data-id="583"><div class="node-row"><button type="button" class="toggle-btn" aria-label="Collapse">▾</button><div class="couple-card" id="node-583"><button type="button" class="person-btn male" title="Sri Panchanan">Panchanan<span class="edit-pen" title="Edit Sri Panchanan">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Sabitri">Sabitri<span class="edit-pen" title="Edit Sabitri">✎</span></button><span class="child-count">8 children</span></div></div><ul class="tree-children"><li class="tree-node" data-id="585"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-585"><button type="button" class="person-btn male" title="Ashok">Ashok<span class="edit-pen" title="Edit Ashok">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Yamuna">Yamuna<span class="edit-pen" title="Edit Yamuna">✎</span></button></div></div></li><li class="tree-node" data-id="587"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-587"><button type="button" class="person-btn male" title="Ganesh">Ganesh<span class="edit-pen" title="Edit Ganesh">✎</span></button><span class="spouse-sep">+</span><button type="button" class="person-btn female" title="Rita">Rita<span class="edit-pen" title="Edit Rita">✎</span></button></div></div></li><li class="tree-node" data-id="589"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-589"><button type="button" class="person-btn female" title="Tapashini">Tapashini<span class="edit-pen" title="Edit Tapashini">✎</span></button></div></div></li><li class="tree-node" data-id="590"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-590"><button type="button" class="person-btn male" title="Amit">Amit<span class="edit-pen" title="Edit Amit">✎</span></button></div></div></li><li class="tree-node" data-id="591"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-591"><button type="button" class="person-btn female" title="Aliva">Aliva<span class="edit-pen" title="Edit Aliva">✎</span></button></div></div></li><li class="tree-node" data-id="592"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-592"><button type="button" class="person-btn female" title="Anjana">Anjana<span class="edit-pen" title="Edit Anjana">✎</span></button></div></div></li><li class="tree-node" data-id="593"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-593"><button type="button" class="person-btn female" title="Amruta">Amruta<span class="edit-pen" title="Edit Amruta">✎</span></button></div></div></li><li class="tree-node" data-id="594"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-594"><button type="button" class="person-btn female" title="Chandini">Chandini<span class="edit-pen" title="Edit Chandini">✎</span></button></div></div></li></ul></li><li class="tree-node" data-id="595"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-595"><button type="button" class="person-btn female" title="Siriama">Siriama<span class="edit-pen" title="Edit Siriama">✎</span></button></div></div></li><li class="tree-node" data-id="596"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-596"><button type="button" class="person-btn female" title="Phulabati">Phulabati<span class="edit-pen" title="Edit Phulabati">✎</span></button></div></div></li></ul></li><li class="tree-node" data-id="611"><div class="node-row"><span class="toggle-spacer"></span><div class="couple-card" id="node-611"><button type="button" class="person-btn female" title="Sitama">Sitama<span class="edit-pen" title="Edit Sitama">✎</span></button></div></div></li></ul></li></ul></li></ul></div>
     <div class="map-wrap" id="mapWrap" hidden="">
-      <div class="map-controls">
-        <button type="button" id="mapFit">⤢ Overview</button>
-        <button type="button" id="mapFocus">◎ Focus</button>
-        <input type="search" id="mapJump" class="map-jump" list="mapJumpList" placeholder="Jump to a name…" autocomplete="off" aria-label="Jump to a family member">
-        <datalist id="mapJumpList"></datalist>
-        <button type="button" id="mapZoomOut" aria-label="Zoom out map">−</button>
-        <button type="button" id="mapZoomIn" aria-label="Zoom in map">+</button>
-        <span class="map-hint">Drag to pan · scroll to zoom · hover to trace lineage · click to open</span>
+      <div class="bloom-bar">
+        <nav class="bloom-crumbs" id="bloomCrumbs" aria-label="Branch path"></nav>
+        <div class="bloom-tools">
+          <input type="search" id="mapJump" class="map-jump" list="mapJumpList" placeholder="Find a name…" autocomplete="off" aria-label="Find a family member">
+          <datalist id="mapJumpList"></datalist>
+        </div>
       </div>
-      <svg id="mapSvg" role="img" aria-label="Interactive family map">
-        <defs>
-          <linearGradient id="gM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"></stop><stop offset="1" stop-color="#1d4ed8"></stop></linearGradient>
-          <linearGradient id="gF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9a8d4"></stop><stop offset="1" stop-color="#be185d"></stop></linearGradient>
-        </defs>
-        <g id="mapVp"><g id="mapLinks"></g><g id="mapNodes"></g></g>
-      </svg>
+      <div class="bloom-stage" id="bloomStage">
+        <svg id="mapSvg" role="img" aria-label="Family bloom chart"></svg>
+      </div>
+      <p class="bloom-hint">Click a branch to explore it · click the centre to step back · hover to trace ancestors</p>
     </div>
   </section>
 
@@ -1051,11 +1165,11 @@
 <!-- MEMBER MODAL -->
 <dialog id="memberModal">
   <div class="dlg-head">
-    <h3 class="dlg-title" id="modalTitle">Sabita</h3>
+    <h3 class="dlg-title" id="modalTitle">Member Details</h3>
     <button type="button" id="btnCloseModal" aria-label="Close">✕</button>
   </div>
-  <div class="dlg-body" id="modalBody"><div style="display: flex; flex-wrap: wrap; row-gap: 6px; column-gap: 6px; margin-bottom: 14px;"></div><div class="card" style="padding: 10px 12px; margin-bottom: 14px; background: var(--accent-soft); border-color: var(--accent-border);"><div style="font-size:0.78rem;font-weight:700;color:var(--accent);margin-bottom:3px;">Relation to Jaideep (Owner Only)</div><div style="font-size:0.92rem;font-weight:600;">Amma (అమ్మ) — Mother <span class="badge ok">✓ Confirmed</span></div><div style="font-size:0.82rem;color:var(--text-muted);margin-top:2px;">Odia: Maa</div><label style="display: inline-flex; align-items: center; row-gap: 6px; column-gap: 6px; font-size: 0.78rem; margin-top: 8px; cursor: pointer;"><input type="checkbox" style="width: auto;">Show relation pill in tree</label></div><div class="detail-grid"><div class="detail-label">Spouse</div><div><div class="chip-list"><button type="button" class="person-chip">P Prasad Rao Subudhi</button></div></div><div class="detail-label">Location</div><div>Balipadar</div><div class="detail-label">Education</div><div>I.A.</div><div class="detail-label">Occupation</div><div>Housewife</div></div></div>
-  <div class="dlg-foot" id="modalFoot"><button type="button">Trace Sabita's line</button><button type="button" class="primary">Edit this person</button></div>
+  <div class="dlg-body" id="modalBody"></div>
+  <div class="dlg-foot" id="modalFoot"></div>
 </dialog>
 
 <!-- PUBLISH TO GITHUB MODAL -->
@@ -6948,185 +7062,247 @@
     return { units: units, bounds: b };
   }
 
-  function drawMapCard(p, x, y, depth, parentG) {
-    var late = isLate(p);
-    var outer = svgNS('g', { 'class': 'mcard' + (late ? ' late' : ''), 'data-id': p.i, transform: 'translate(' + x + ',' + y + ')' }, parentG);
-    var inner = svgNS('g', { 'class': 'mc-in' }, outer);
-    inner.style.animationDelay = (depth * 90) + 'ms';
-    svgNS('title', {}, outer).textContent = p.n + (p.loc ? ' · ' + p.loc : '');
-    svgNS('rect', { width: MAP.CW, height: MAP.CH, rx: 14, 'class': 'mc-bg' }, inner);
-    svgNS('circle', { cx: 32, cy: MAP.CH / 2, r: 17, 'class': 'mc-av ' + (p.g === 'F' ? 'f' : 'm') }, inner);
-    var init = svgNS('text', { x: 32, y: MAP.CH / 2 + 5, 'text-anchor': 'middle', 'class': 'mc-init' }, inner);
-    init.textContent = (getShortName(p).charAt(0) || '?').toUpperCase();
-    var nm = svgNS('text', { x: 58, y: 25, 'class': 'mc-name' }, inner);
-    nm.textContent = clipText(getShortName(p), 17);
-    var parts = [];
-    if (p.by) parts.push('b. ' + p.by);
-    if (p.loc) parts.push(p.loc);
-    var sub = svgNS('text', { x: 58, y: 43, 'class': 'mc-sub' }, inner);
-    sub.textContent = clipText(parts.join(' · '), 24);
-    if (late) {
-      var lt = svgNS('text', { x: MAP.CW - 12, y: 18, 'text-anchor': 'end', 'class': 'mc-late' }, inner);
-      lt.textContent = '❀';
-    }
-    return outer;
-  }
+  // ---- Bloom: radial family chart with focus, breadcrumbs and short labels ----
+  var bloomPath = [];                      // numeric person ids, whole family -> focused branch
+  var BLOOM_HUES = [158, 14, 205, 42, 325, 268, 96, 186, 352, 28, 236, 120];
 
-  function drawMapUnit(u, linksG, nodesG) {
-    u.members.forEach(function(m, j) {
-      drawMapCard(m, u.x + j * (MAP.CW + MAP.CGAP), u.y, u.depth, nodesG);
-    });
-    for (var j = 0; j < u.members.length - 1; j++) {
-      var ax = u.x + j * (MAP.CW + MAP.CGAP) + MAP.CW;
-      var my = u.y + MAP.CH / 2;
-      var gx = ax + MAP.CGAP / 2;
-      var g = svgNS('g', { 'class': 'mglyph-g' }, nodesG);
-      svgNS('line', { x1: ax, y1: my, x2: ax + MAP.CGAP, y2: my, 'class': 'mmarriage' }, g);
-      svgNS('circle', { cx: gx, cy: my, r: 10, 'class': 'mglyph' }, g);
-      var t = svgNS('text', { x: gx, y: my, 'class': 'mglyph-t' }, g);
-      t.textContent = '⚭';
-    }
+  function bloomCount(u) {
+    var leaves = u.children.length ? 0 : 1;
+    var people = u.members.length;
     u.children.forEach(function(c) {
-      var x1 = u.cx, y1 = u.y + MAP.CH, x2 = c.cx, y2 = c.y;
-      var mid = (y2 - y1) * 0.5;
-      var ids = c.members.map(function(m) { return m.i; }).join(',');
-      svgNS('path', {
-        d: 'M' + x1 + ' ' + y1 + ' C ' + x1 + ' ' + (y1 + mid) + ' ' + x2 + ' ' + (y2 - mid) + ' ' + x2 + ' ' + y2,
-        pathLength: '1', 'class': 'mlink', 'data-ids': ids
-      }, linksG).style.animationDelay = (c.depth * 90) + 'ms';
-      drawMapUnit(c, linksG, nodesG);
+      bloomCount(c);
+      leaves += c.leaves;
+      people += c.people;
+    });
+    u.leaves = leaves;
+    u.people = people;
+  }
+
+  function findUnitByMember(units, id) {
+    var hit = null;
+    function walk(u) {
+      if (hit) return;
+      if (u.members.some(function(m) { return m.i === id; })) { hit = u; return; }
+      u.children.forEach(walk);
+    }
+    units.forEach(walk);
+    return hit;
+  }
+
+  function bloomPoint(cx, cy, r, deg) {
+    var a = deg * Math.PI / 180;
+    return [cx + r * Math.sin(a), cy - r * Math.cos(a)];
+  }
+
+  function bloomSectorPath(cx, cy, r0, r1, a0, a1) {
+    if (a1 - a0 >= 359.9) {
+      var mid = (a0 + a1) / 2;
+      return bloomSectorPath(cx, cy, r0, r1, a0, mid) + ' ' + bloomSectorPath(cx, cy, r0, r1, mid, a1);
+    }
+    var large = (a1 - a0) > 180 ? 1 : 0;
+    var p1 = bloomPoint(cx, cy, r1, a0), p2 = bloomPoint(cx, cy, r1, a1);
+    var p3 = bloomPoint(cx, cy, r0, a1), p4 = bloomPoint(cx, cy, r0, a0);
+    return 'M' + p1.join(' ') + ' A' + r1 + ' ' + r1 + ' 0 ' + large + ' 1 ' + p2.join(' ') +
+           ' L' + p3.join(' ') + ' A' + r0 + ' ' + r0 + ' 0 ' + large + ' 0 ' + p4.join(' ') + ' Z';
+  }
+
+  function bloomSectors(children, a0, a1, depth, hueIdx, out) {
+    var total = 0;
+    children.forEach(function(c) { total += c.leaves; });
+    if (!total) return;
+    var a = a0;
+    children.forEach(function(c, k) {
+      var span = (a1 - a0) * c.leaves / total;
+      // Colour by the first generation that splits into several branches
+      var hi = (hueIdx == null && children.length > 1) ? k : hueIdx;
+      out.push({ u: c, depth: depth, a0: a, a1: a + span, hue: BLOOM_HUES[(hi == null ? 0 : hi) % BLOOM_HUES.length] });
+      bloomSectors(c.children, a, a + span, depth + 1, hi, out);
+      a += span;
     });
   }
 
-  function applyMapView() {
-    var vp = $('mapVp');
-    if (vp) vp.setAttribute('transform', 'translate(' + mapView.x + ',' + mapView.y + ') scale(' + mapView.k + ')');
+  function bloomShade(depth) {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    return dark ? 30 + depth * 6 : 50 + depth * 5;
   }
 
-  function fitMap() {
-    var svg = $('mapSvg'), b = lastMapBounds;
-    if (!svg || !b || !svg.clientWidth) return;
-    var W = svg.clientWidth, H = svg.clientHeight;
-    var bw = Math.max(1, b.maxX - b.minX), bh = Math.max(1, b.maxY);
-    var k = Math.min((W - 60) / bw, (H - 100) / bh, 1.25);
-    k = Math.max(0.2, k);
-    mapView.k = k;
-    mapView.x = (W - bw * k) / 2 - b.minX * k;
-    mapView.y = 76 - 0 * k;
-    applyMapView();
+  function bloomNames(u) {
+    return u.members.map(function(m) { return getShortName(m); }).join(' · ');
   }
 
-  function zoomMapAt(px, py, factor) {
-    var nk = Math.min(2.5, Math.max(0.15, mapView.k * factor));
-    var r = nk / mapView.k;
-    mapView.x = px - (px - mapView.x) * r;
-    mapView.y = py - (py - mapView.y) * r;
-    mapView.k = nk;
-    applyMapView();
-  }
-
-  function zoomMapCenter(factor) {
-    var svg = $('mapSvg');
-    if (svg) zoomMapAt(svg.clientWidth / 2, svg.clientHeight / 2, factor);
-  }
-
-  function traceMapLineage(id) {
-    var svg = $('mapSvg');
-    if (!svg) return;
-    var on = new Set(getAncestorChain(id));
-    on.add(Number(id));
-    document.querySelectorAll('#mapNodes .mcard').forEach(function(g) {
-      var lit = on.has(Number(g.getAttribute('data-id')));
-      g.classList.toggle('lit', lit);
-      g.classList.toggle('dim', !lit);
-    });
-    document.querySelectorAll('#mapLinks .mlink').forEach(function(l) {
-      var lit = (l.getAttribute('data-ids') || '').split(',').some(function(x) { return on.has(Number(x)); });
-      l.classList.toggle('lit', lit);
-      l.classList.toggle('dim', !lit);
-    });
-  }
-
-  function clearMapTrace() {
-    document.querySelectorAll('#mapNodes .mcard, #mapLinks .mlink').forEach(function(el) {
-      el.classList.remove('lit', 'dim');
+  function renderBloomCrumbs() {
+    var el = $('bloomCrumbs');
+    if (!el) return;
+    el.innerHTML = '';
+    function crumb(label, depth, current) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.setAttribute('data-depth', String(depth));
+      if (current) b.setAttribute('aria-current', 'true');
+      el.appendChild(b);
+    }
+    crumb('Whole family', 0, bloomPath.length === 0);
+    bloomPath.forEach(function(id, k) {
+      var sep = document.createElement('span');
+      sep.className = 'sep';
+      sep.textContent = '›';
+      el.appendChild(sep);
+      var p = byId.get(id);
+      crumb(p ? getShortName(p) : '?', k + 1, k === bloomPath.length - 1);
     });
   }
 
   function renderMap() {
-    var linksG = $('mapLinks'), nodesG = $('mapNodes');
-    if (!linksG || !nodesG || !people.length) return;
+    var svg = $('mapSvg'), stage = $('bloomStage');
+    if (!svg || !stage || !people.length) return;
+
     var layout = buildMapLayout();
-    linksG.innerHTML = '';
-    nodesG.innerHTML = '';
-    layout.units.forEach(function(u) { drawMapUnit(u, linksG, nodesG); });
-    lastMapBounds = layout.bounds;
+    layout.units.forEach(bloomCount);
     lastMapLayout = layout;
-    document.querySelectorAll('#mapNodes .mcard').forEach(function(g) {
-      g.addEventListener('mouseenter', function() { traceMapLineage(g.getAttribute('data-id')); });
-      g.addEventListener('mouseleave', clearMapTrace);
-    });
+
+    // Jump list
     var dl = $('mapJumpList');
     if (dl) {
       dl.innerHTML = '';
       people.slice().sort(function(a, b) { return a.n.localeCompare(b.n); }).forEach(function(p) {
         var o = document.createElement('option');
-        o.value = p.n + (p.loc ? ' (' + p.loc + ')' : '') + ' #' + p.i;
+        o.value = getShortName(p) + ' · ' + p.n + ' #' + p.i;
         dl.appendChild(o);
       });
     }
-    if (mapNeedsFocus) { mapNeedsFocus = false; focusMap(237); }
-    else applyMapView();
-  }
 
-  function focusMap(preferId) {
-    var svg = $('mapSvg');
-    if (!svg || !svg.clientWidth || !lastMapLayout) return;
-    var unit = null;
-    function walk(u) {
-      if (unit) return;
-      if (preferId != null && u.members.some(function(m) { return m.i === preferId; })) { unit = u; return; }
-      u.children.forEach(walk);
+    // Resolve focus
+    var focus = null;
+    if (bloomPath.length) {
+      focus = findUnitByMember(layout.units, bloomPath[bloomPath.length - 1]);
+      if (!focus) bloomPath = [];
     }
-    lastMapLayout.units.forEach(walk);
-    if (!unit) unit = lastMapLayout.units[0];
-    if (!unit) { fitMap(); return; }
-    var W = svg.clientWidth, H = svg.clientHeight, k = 0.9;
-    mapView.k = k;
-    mapView.x = W / 2 - unit.cx * k;
-    mapView.y = H * 0.35 - unit.y * k;
-    applyMapView();
+    var visible = focus ? focus.children : layout.units;
+    var centerTitle = focus ? bloomNames(focus) : 'Family';
+    var centerSub = (focus ? focus.people : people.length) + ' people';
+
+    var W = stage.clientWidth || 800, H = stage.clientHeight || 600;
+    var cx = W / 2, cy = H / 2;
+    var outer = Math.min(W, H) / 2 - 12;
+    var C = focus ? 64 : 58;
+
+    var sectors = [];
+    bloomSectors(visible, 0, 360, 0, null, sectors);
+    // Show four generations at a time so each ring is wide enough to read.
+    // Branches that go deeper stay clickable: focusing one shows its next four.
+    sectors = sectors.filter(function(s) { return s.depth < 4; });
+    var maxDepth = sectors.reduce(function(m, s) { return Math.max(m, s.depth); }, 0);
+    var ring = Math.max(18, (outer - C) / (maxDepth + 1));
+
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.innerHTML = '';
+    var ringsG = svgNS('g', { 'class': 'bloom-ring' }, svg);
+    var labelsG = svgNS('g', { 'class': 'bloom-labels' }, svg);
+
+    sectors.forEach(function(s) {
+      var r0 = C + s.depth * ring + 1.5;
+      var r1 = C + (s.depth + 1) * ring - 1.5;
+      var light = bloomShade(s.depth);
+      var allLate = s.u.members.every(isLate);
+      var path = svgNS('path', {
+        d: bloomSectorPath(cx, cy, r0, r1, s.a0, s.a1),
+        'class': 'seg' + (allLate ? ' late' : ''),
+        fill: 'hsl(' + s.hue + ', ' + (allLate ? 18 : 64) + '%, ' + light + '%)',
+        'data-ids': s.u.members.map(function(m) { return m.i; }).join(','),
+        'data-kids': String(s.u.children.length)
+      }, ringsG);
+      svgNS('title', {}, path).textContent = bloomNames(s.u) + ' · ' + s.u.people;
+
+      var arcLen = ((r0 + r1) / 2) * (s.a1 - s.a0) * Math.PI / 180;
+      var thick = r1 - r0;
+      var maxChars = Math.floor((thick - 8) / 6.2);
+      if (arcLen >= 18 && thick >= 34 && maxChars >= 4) {
+        var am = (s.a0 + s.a1) / 2;
+        var pos = bloomPoint(cx, cy, (r0 + r1) / 2, am);
+        var rot = am <= 180 ? am - 90 : am - 270;
+        var t = svgNS('text', {
+          x: pos[0], y: pos[1], 'text-anchor': 'middle', 'class': 'seg-label',
+          transform: 'rotate(' + rot + ' ' + pos[0] + ' ' + pos[1] + ')'
+        }, labelsG);
+        t.setAttribute('fill', light > 62 ? '#1c2420' : '#ffffff');
+        t.textContent = clipText(bloomNames(s.u), maxChars);
+      }
+    });
+
+    var core = svgNS('g', { 'class': 'bloom-center' }, svg);
+    svgNS('circle', { cx: cx, cy: cy, r: C - 5, 'class': 'bloom-core' }, core);
+    var ct = svgNS('text', { x: cx, y: cy - 3, 'text-anchor': 'middle', 'class': 'bloom-core-title' }, core);
+    ct.textContent = clipText(centerTitle, 12);
+    var cs = svgNS('text', { x: cx, y: cy + 14, 'text-anchor': 'middle', 'class': 'bloom-core-sub' }, core);
+    cs.textContent = centerSub;
+    if (focus) svgNS('title', {}, core).textContent = 'Back up one level';
+
+    renderBloomCrumbs();
   }
 
-  function wireMapInteractions() {
+  function clearHoverTrace() {
+    var svg = $('mapSvg');
+    if (svg) svg.classList.remove('hovering');
+    document.querySelectorAll('#mapSvg .seg.hl').forEach(function(p) { p.classList.remove('hl'); });
+  }
+
+  function traceBloom(seg) {
+    var svg = $('mapSvg');
+    var ids = (seg.getAttribute('data-ids') || '').split(',').map(Number);
+    var chain = new Set(getAncestorChain(ids[0]));
+    svg.classList.add('hovering');
+    document.querySelectorAll('#mapSvg .seg').forEach(function(p) {
+      var hit = (p.getAttribute('data-ids') || '').split(',').some(function(x) { return chain.has(Number(x)); });
+      p.classList.toggle('hl', hit);
+    });
+  }
+
+  function bloomGoTo(depth) {
+    bloomPath = bloomPath.slice(0, depth);
+    renderMap();
+  }
+
+  function bloomJump(id) {
+    var p = byId.get(id);
+    if (!p) return;
+    var unit = lastMapLayout ? findUnitByMember(lastMapLayout.units, id) : null;
+    if (unit && unit.children.length) {
+      bloomPath = getAncestorChain(id).reverse().filter(function(x) { return byId.has(x); });
+      renderMap();
+    } else {
+      openMemberModal(id, false);
+    }
+  }
+
+  function wireBloom() {
     var svg = $('mapSvg');
     if (!svg) return;
-    var drag = null;
-    svg.addEventListener('pointerdown', function(e) {
-      drag = { x: e.clientX, y: e.clientY, ox: mapView.x, oy: mapView.y, moved: false };
-      try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+    svg.addEventListener('click', function(e) {
+      var seg = e.target && e.target.closest ? e.target.closest('.seg') : null;
+      if (seg) {
+        var ids = (seg.getAttribute('data-ids') || '').split(',').map(Number);
+        if (seg.getAttribute('data-kids') !== '0') {
+          bloomPath.push(ids[0]);
+          renderMap();
+        } else {
+          openMemberModal(ids[0], false);
+        }
+        return;
+      }
+      var center = e.target && e.target.closest ? e.target.closest('.bloom-center') : null;
+      if (center && bloomPath.length) bloomGoTo(bloomPath.length - 1);
     });
-    svg.addEventListener('pointermove', function(e) {
-      if (!drag) return;
-      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
-      mapView.x = drag.ox + dx;
-      mapView.y = drag.oy + dy;
-      applyMapView();
+    svg.addEventListener('mouseover', function(e) {
+      var seg = e.target && e.target.closest ? e.target.closest('.seg') : null;
+      if (seg) traceBloom(seg);
     });
-    svg.addEventListener('pointerup', function(e) {
-      var moved = drag && drag.moved;
-      drag = null;
-      if (moved) return;
-      var el = document.elementFromPoint(e.clientX, e.clientY);
-      var card = el && el.closest ? el.closest('.mcard') : null;
-      if (card) openMemberModal(Number(card.getAttribute('data-id')), false);
+    svg.addEventListener('mouseleave', clearHoverTrace);
+    var crumbs = $('bloomCrumbs');
+    if (crumbs) crumbs.addEventListener('click', function(e) {
+      var b = e.target && e.target.closest ? e.target.closest('button[data-depth]') : null;
+      if (b) bloomGoTo(Number(b.getAttribute('data-depth')));
     });
-    svg.addEventListener('wheel', function(e) {
-      e.preventDefault();
-      var r = svg.getBoundingClientRect();
-      zoomMapAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.12 : 1 / 1.12);
-    }, { passive: false });
   }
 
   function fillQaOptions(selectedId) {
@@ -8291,21 +8467,12 @@
       onClick('btnViewTree', function() { setViewMode('tree'); });
       onClick('btnGenView', function() { setViewMode('gen'); });
       onClick('btnMapView', function() { setViewMode('map'); });
-      onClick('mapFit', function() { fitMap(); });
-      onClick('mapFocus', function() { focusMap(237); });
       on($('mapJump'), 'change', function() {
         var m = /#(\d+)\s*$/.exec($('mapJump').value || '');
-        if (m && byId.get(Number(m[1]))) {
-          focusMap(Number(m[1]));
-          document.querySelectorAll('#mapNodes .mcard.flash').forEach(function(g) { g.classList.remove('flash'); });
-          var g = document.querySelector('#mapNodes .mcard[data-id="' + m[1] + '"]');
-          if (g) { g.classList.add('flash'); setTimeout(function() { g.classList.remove('flash'); }, 2200); }
-        }
+        if (m && byId.get(Number(m[1]))) bloomJump(Number(m[1]));
       });
-      onClick('mapZoomIn', function() { zoomMapCenter(1.2); });
-      onClick('mapZoomOut', function() { zoomMapCenter(1 / 1.2); });
-      wireMapInteractions();
-      on(window, 'resize', function() { if (mapMode) fitMap(); });
+      wireBloom();
+      on(window, 'resize', function() { if (mapMode) renderMap(); });
       onClick('btnZoomIn', function() { setTreeScale(treeScale + 0.1); });
       onClick('btnZoomOut', function() { setTreeScale(treeScale - 0.1); });
       onClick('btnZoomReset', function() { setTreeScale(1); });
