@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Paidishetty Family Tree</title>
+<script>
+(()=>{try{const t=localStorage.getItem('ftTheme')||'system';const d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}})();
+</script>
 <style>
 :root{
   color-scheme:light dark;
@@ -25,6 +28,52 @@
     --info:#60a5fa;--infobg:#172554;
   }
 }
+
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f4f7f4;--fg:#17251f;--mute:#55695f;--line:#b9cbc0;
+  --d:#8a2d62;--hi:#ffd968;--card:#eaf0ec;
+  --warn:#b45309;--warnbg:#fef3c7;
+  --danger:#b91c1c;--dangerbg:#fee2e2;
+  --ok:#15803d;--okbg:#dcfce7;
+  --info:#1d4ed8;--infobg:#dbeafe;
+  --branch-kamaraju:#b45309;--branch-lachhana:#0f766e;--branch-venketratna:#c2410c;
+  --branch-apana:#1d4ed8;--branch-sriramulu:#7e22ce;--branch-bharat:#4d7c0f;--branch-default:#55695f;
+}
+:root{
+  --branch-kamaraju:#b45309;--branch-lachhana:#0f766e;--branch-venketratna:#c2410c;
+  --branch-apana:#1d4ed8;--branch-sriramulu:#7e22ce;--branch-bharat:#4d7c0f;--branch-default:#55695f;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --branch-kamaraju:#f5b942;--branch-lachhana:#34d399;--branch-venketratna:#fb923c;
+    --branch-apana:#60a5fa;--branch-sriramulu:#c084fc;--branch-bharat:#a3e635;--branch-default:#9db3a7;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#101a16;--fg:#e4eee8;--mute:#9db3a7;--line:#355045;
+  --d:#f0a3cf;--hi:#6d5200;--card:#182721;
+  --warn:#fbbf24;--warnbg:#452c05;
+  --danger:#f87171;--dangerbg:#450a0a;
+  --ok:#4ade80;--okbg:#052e16;
+  --info:#60a5fa;--infobg:#172554;
+  --branch-kamaraju:#f5b942;--branch-lachhana:#34d399;--branch-venketratna:#fb923c;
+  --branch-apana:#60a5fa;--branch-sriramulu:#c084fc;--branch-bharat:#a3e635;--branch-default:#9db3a7;
+}
+body.branch-colors ul{border-left-color:var(--br,var(--line))}
+body.branch-colors li.direct-line>details>summary,body.branch-colors li.direct-line>.node-head{font-weight:bold}
+body.branch-colors li.direct-line{border-left-width:3px}
+.branch-legend{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
+  padding:8px 12px;margin:0 0 10px;border-radius:8px;
+  background:var(--card);border:1px solid var(--line);font-size:.8rem;
+}
+.branch-swatch{display:inline-flex;align-items:center;gap:5px;color:var(--fg)}
+.branch-swatch i{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--c)}
+.theme-seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card)}
+.theme-seg button{border:0;border-radius:0;margin:0;padding:4px 8px;font-size:.8rem;background:transparent}
+.theme-seg button.active{background:var(--fg);color:var(--bg);font-weight:bold}
 *{box-sizing:border-box}
 body{
   margin:0 auto;max-width:72rem;padding:14px 14px 56px;
@@ -201,6 +250,12 @@ dialog label input[type="checkbox"],dialog label input[type="radio"]{width:auto;
     <input id="q" type="search" placeholder="Search name, place, job, birth year…" style="min-width:13rem;flex:1 1 12rem">
     <button id="rel-toggle" aria-pressed="false" title="Toggle inline relationship labels in the tree">Relations: OFF</button>
     <button id="rel-filter-btn" aria-expanded="false" aria-controls="rel-drawer">Filter relations ▾</button>
+    <button id="branch-color-toggle" aria-pressed="true" title="Toggle coloured lines for sub-trees">Branch colors: ON</button>
+    <div class="theme-seg" role="group" aria-label="Color theme">
+      <button type="button" data-theme-val="auto" title="Match system theme">Auto</button>
+      <button type="button" data-theme-val="light" title="Light theme">Light</button>
+      <button type="button" data-theme-val="dark" title="Dark theme">Dark</button>
+    </div>
   </div>
 </nav>
 
@@ -223,21 +278,6 @@ dialog label input[type="checkbox"],dialog label input[type="radio"]{width:auto;
   <p class="owner-note">Owner tools are hidden on the normal public link. <strong>Real security comes from your GitHub Personal Access Token</strong> — nobody can change your live GitHub site without your token, and un-published edits stay strictly in that browser.</p>
 </div>
 </nav>
-
-<div id="owner-bar" class="owner-bar" hidden>
-  <div class="owner-bar-row">
-    <button id="ed">Edit</button>
-    <button id="undo-btn" disabled title="Undo last change (Ctrl/Cmd+Z)">↶ Undo</button>
-    <button id="redo-btn" disabled title="Redo (Ctrl/Cmd+Shift+Z)">↷ Redo</button>
-    <span id="sync-pill" class="live-badge">In sync with live data</span>
-    <button id="check-live-btn" title="Re-fetch ./data.json from server">↻ Check live data</button>
-    <button id="revert-local-btn" disabled>Revert local edits</button>
-    <button id="pub-btn" class="btn-primary">Publish to GitHub</button>
-    <button id="hist-btn">History / Revert</button>
-    <button id="backup-btn">Backup / Import</button>
-    <button id="gh-setup-btn">⚙ GitHub setup</button>
-  </div>
-  <p class="owner-note">Hiding edit controls keeps the page clean for family visitors. <strong>Real security comes from your GitHub Personal Access Token</strong> — nobody can change your live GitHub site without your token/collaborator access, and un-published edits stay strictly in that visitor’s browser.</p>
 </div>
 
 <div id="sync-banner" class="sync-banner" hidden></div>
@@ -270,6 +310,7 @@ dialog label input[type="checkbox"],dialog label input[type="radio"]{width:auto;
     <label class="inline"><input id="p-showTeluguScript" type="checkbox">Show Telugu script</label>
     <label class="inline"><input id="p-showOdia" type="checkbox">Show Odia / household address</label>
     <label class="inline"><input id="p-showCrossRefs" type="checkbox">Show birth-line cross-references</label>
+    <label class="inline"><input id="p-showLegend" type="checkbox" checked>Show sub-tree color legend</label>
   </div>
   <div class="drawer-row">
     <strong class="lbl">Per-Person</strong>
@@ -1605,25 +1646,34 @@ const hit=(p,s)=>{
   const relText=computeAllPaths(prefs.refId,p.i).map(r=>[r.term,r.script,r.odia,r.eng].join(' ')).join(' ');
   return[p.n,p.f,p.pl,p.ed,p.jb,p.nt,p.odia,p.by,relText].join(' ').toLowerCase().includes(s);
 };
-function node(p,depth){
+function node(p,depth,branchMap){
   const S=sp(p),K=kids(p),BK=prefs.showCrossRefs?birthKids(p):[];
-  const head=chip(p,true)+S.map(w=>' + '+chip(w,true)).join('')+(p.pl?` <small>${esc(p.pl)}</small>`:'');
-  if(!K.length&&!BK.length)return`<li>${head}</li>`;
+  const bKey=branchMap.get(p.i)||'default';
+  const styleAttr=branchColorsOn?` style="--br:${branchCssVar(bKey)}"`:'';
+  const isDirect=branchColorsOn&&DIRECT_LINE_IDS.has(p.i);
+  const clsAttr=isDirect?' class="direct-line"':'';
+  const head=`<span class="node-head">${chip(p,true)+S.map(w=>' + '+chip(w,true)).join('')+(p.pl?` <small>${esc(p.pl)}</small>`:'')}</span>`;
+  if(!K.length&&!BK.length)return`<li${clsAttr}${styleAttr}>${head}</li>`;
   const xref=BK.map(b=>{
     const h=b.s?byId(b.s):null;
     const lbl=h?` (married to ${esc(h.n)})`:'';
     return`<li class="xref">↳ <button class="n d" data-i="${b.i}">${esc(b.n)}${lbl}</button>${validYear(b.by)?`<span class="by-tag">(b. ${b.by})</span>`:''}${pillHtml(b)}</li>`;
   }).join('');
-  const list=a=>'<ul>'+a.map(k=>node(k,depth+1)).join('')+'</ul>';
+  const list=a=>`<ul${styleAttr}>`+a.map(k=>node(k,depth+1,branchMap)).join('')+'</ul>';
   const body=(S.length>1
     ?S.map((w,n)=>`<div class="g">Children with ${esc(w.n)} (wife ${n+1})</div>`+list(K.filter(k=>k.m===w.i))).join('')+list(K.filter(k=>!S.some(w=>w.i===k.m)))
-    :list(K))+(xref?`<ul>${xref}</ul>`:'');
-  return`<li><details data-d="${p.i}" ${(open?open.has(p.i):depth<2)?'open':''}><summary>${head}</summary>${body}</details></li>`;
+    :list(K))+(xref?`<ul${styleAttr}>${xref}</ul>`:'');
+  return`<li${clsAttr}${styleAttr}><details data-d="${p.i}" ${(open?open.has(p.i):depth<2)?'open':''}><summary>${head}</summary>${body}</details></li>`;
 }
 function renderTree(){
   const s=$('q').value.trim().toLowerCase();
   if($('tree').innerHTML)open=new Set([...document.querySelectorAll('#tree details[open]')].map(e=>+e.dataset.d));
-  $('tree').innerHTML='<ul>'+D.people.filter(p=>!p.p&&!p.s).map(p=>node(p,0)).join('')+'</ul>';
+  const branchMap=buildBranchMap();
+  const legendHtml=(branchColorsOn&&showBranchLegend)
+    ?`<div class="branch-legend"><strong>Sub-tree lines:</strong>`+
+      BRANCH_META.map(bm=>`<span class="branch-swatch"><i style="--c:var(${bm.colorVar})"></i>${esc(bm.label)}</span>`).join('')+
+      `<span class="branch-swatch"><i style="--c:var(--ok);border-top:2px dotted var(--ok);height:0"></i>Birth cross-ref</span></div>`:'';
+  $('tree').innerHTML=legendHtml+'<ul>'+D.people.filter(p=>!p.p&&!p.s).map(p=>node(p,0,branchMap)).join('')+'</ul>';
   if(s.length>1){
     D.people.filter(p=>hit(p,s)).forEach(p=>{
       up(p).slice(0,-1).forEach(a=>{const d=document.querySelector(`[data-d="${a.i}"]`);if(d)d.open=true});
@@ -2138,6 +2188,26 @@ $('me').onclick=()=>{
   show(p.i);
 };
 
+
+document.querySelectorAll('[data-theme-val]').forEach(btn=>{
+  btn.onclick=()=>{
+    const mode=btn.dataset.themeVal==='auto'?'system':btn.dataset.themeVal;
+    applyThemeMode(mode);
+    toast('Theme: '+(mode==='system'?'Auto (system)':mode[0].toUpperCase()+mode.slice(1)));
+  };
+});
+$('branch-color-toggle').onclick=()=>{
+  branchColorsOn=!branchColorsOn;
+  try{localStorage.setItem('ftBranchColors',String(branchColorsOn));}catch(e){}
+  applyBranchChrome();renderTree();
+};
+$('p-showLegend').onchange=e=>{
+  showBranchLegend=e.target.checked;
+  try{localStorage.setItem('ftBranchLegend',String(showBranchLegend));}catch(e){}
+  renderTree();
+};
+applyThemeMode(getThemeMode());
+applyBranchChrome();
 render();
 checkLiveData(false);
 })();
