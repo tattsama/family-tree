@@ -1,0 +1,2515 @@
+<!doctype html><html lang="en"><head><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const SCROLL_KEYS = new Set([
+    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    ' ', 'Spacebar', 'PageUp', 'PageDown', 'Home', 'End',
+  ]);
+  const HORIZONTAL_KEYS = new Set(['ArrowLeft', 'ArrowRight']);
+
+  function isTextEntryTarget(target) {
+    if (!target) return false;
+    const tagName = target.tagName;
+    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
+        tagName === 'SELECT' || target.isContentEditable === true;
+  }
+
+  // An element absorbs the key only if it both overflows on the axis being
+  // scrolled and is configured to scroll on that axis. The cheap dimension
+  // test runs first because getComputedStyle forces a style recalc, and this
+  // runs on every keypress. Each axis is read from its own longhand: the
+  // 'overflow' shorthand serializes as two values when the axes differ, which
+  // is the common 'overflow-x: hidden; overflow-y: auto' pane.
+  function canScroll(node, horizontal) {
+    const overflows = horizontal ? node.scrollWidth > node.clientWidth
+                                 : node.scrollHeight > node.clientHeight;
+    if (!overflows) return false;
+    const style = window.getComputedStyle(node);
+    const overflow = horizontal ? style.overflowX : style.overflowY;
+    return overflow === 'auto' || overflow === 'scroll';
+  }
+
+  // Walks up from the event target so nested scrollers keep their behavior.
+  // <body> is included because pages that pin the root height make it the
+  // scroll container.
+  function hasScrollableAncestor(target, horizontal) {
+    let node = target;
+    while (node && node !== document.documentElement) {
+      if (canScroll(node, horizontal)) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  function rootCanScroll(horizontal) {
+    const scroller = document.scrollingElement || document.documentElement;
+    if (!scroller) return false;
+    // Tolerate a pixel of rounding so subpixel layouts do not look scrollable.
+    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
+                      : scroller.scrollHeight > window.innerHeight + 1;
+  }
+
+  window.addEventListener('keydown', function(event) {
+    if (!SCROLL_KEYS.has(event.key)) return;
+    if (event.defaultPrevented) return;
+    // Alt and Meta turn arrows into browser history navigation, and Ctrl is
+    // reserved for shortcuts, so none of them are scroll intent.
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+
+    const target = event.target;
+    if (isTextEntryTarget(target)) return;
+
+    // Anything that can still absorb the scroll gets to keep it.
+    const horizontal = HORIZONTAL_KEYS.has(event.key);
+    if (rootCanScroll(horizontal)) return;
+    if (hasScrollableAncestor(target, horizontal)) return;
+
+    event.preventDefault();
+  }, {capture: true, passive: false});
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3.5-flash-lite","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025","gemini-3-flash-preview","gemini-3.8-flash"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Paidishetty Family Tree</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f4f7f4;--fg:#17251f;--mute:#55695f;--line:#b9cbc0;
+  --d:#8a2d62;--hi:#ffd968;--card:#eaf0ec;
+  --warn:#b45309;--warnbg:#fef3c7;
+  --danger:#b91c1c;--dangerbg:#fee2e2;
+  --ok:#15803d;--okbg:#dcfce7;
+  --info:#1d4ed8;--infobg:#dbeafe;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#101a16;--fg:#e4eee8;--mute:#9db3a7;--line:#355045;
+    --d:#f0a3cf;--hi:#6d5200;--card:#182721;
+    --warn:#fbbf24;--warnbg:#452c05;
+    --danger:#f87171;--dangerbg:#450a0a;
+    --ok:#4ade80;--okbg:#052e16;
+    --info:#60a5fa;--infobg:#172554;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0 auto;max-width:72rem;padding:14px 14px 56px;
+  background:var(--bg);color:var(--fg);font:16px/1.5 Georgia,serif;
+}
+h1{margin:0 0 2px;font-size:1.75rem}
+h2{margin:0 0 6px;font-size:1.3rem}
+h3{margin:14px 0 4px;font-size:1.05rem}
+.sub{margin:0 0 10px;color:var(--mute);font-size:.9rem}
+nav{
+  display:flex;flex-direction:column;gap:6px;
+  padding:8px 0 10px;margin-bottom:8px;border-bottom:1px solid var(--line);
+}
+.nav-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+input,select,button,textarea{
+  font:inherit;font-size:.87rem;padding:5px 9px;margin:2px 0;
+  border:1px solid var(--line);border-radius:6px;background:var(--card);color:inherit;
+}
+button{cursor:pointer;transition:border-color .15s,background .15s,opacity .15s}
+button:hover:not(:disabled){border-color:var(--fg)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.tab.active,button.on{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:bold}
+button#rel-toggle[aria-pressed="true"]{background:var(--okbg);color:var(--ok);border-color:var(--ok);font-weight:bold}
+button#owner-toggle[aria-pressed="true"]{background:var(--infobg);color:var(--info);border-color:var(--info);font-weight:bold}
+button#rel-filter-btn[aria-expanded="true"]{border-color:var(--fg);background:var(--bg)}
+.owner-bar{
+  background:var(--infobg);border:1px solid var(--info);border-radius:10px;
+  padding:8px 12px;margin:0 0 10px;font-size:.86rem;
+}
+.owner-bar-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.owner-note{margin:6px 0 0;font-size:.8rem;color:var(--mute)}
+.sync-banner{
+  background:var(--warnbg);color:var(--fg);border:1px solid var(--warn);
+  border-left:5px solid var(--warn);border-radius:8px;
+  padding:10px 14px;margin:0 0 12px;font-size:.88rem;
+}
+.sync-banner .actions{margin-top:8px}
+.live-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 8px;border-radius:99px;font-size:.76rem;font-weight:bold;
+  background:var(--okbg);color:var(--ok);border:1px solid var(--ok);
+}
+.live-badge.dirty{background:var(--warnbg);color:var(--warn);border-color:var(--warn)}
+.live-badge.info{background:var(--infobg);color:var(--info);border-color:var(--info)}
+.drawer{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;margin:0 0 12px;font-size:.88rem;
+}
+.drawer-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:6px 0}
+.drawer-row strong.lbl{min-width:7.2rem;font-size:.78rem;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+label.inline{display:inline-flex;align-items:center;gap:5px;font-size:.86rem;cursor:pointer;margin:2px 6px 2px 0}
+label.inline input{width:auto;margin:0}
+.preset-btn{padding:3px 9px;font-size:.8rem;border-radius:99px}
+.preset-btn.active{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+ul{list-style:none;margin:0;padding-left:18px;border-left:2px solid var(--line)}
+li{margin:4px 0}
+li.xref{border-left:2px dotted var(--ok);margin-left:4px;padding-left:6px;font-style:italic;color:var(--mute)}
+summary{cursor:pointer;padding:1px 0}
+.n{border:0;background:transparent;padding:0 3px;margin:0;text-decoration:underline dotted;cursor:pointer;font:inherit;color:inherit}
+.n:hover{background:var(--card);border-radius:3px}
+.d{color:var(--d)}
+.hit{background:var(--hi);border-radius:3px;padding:0 4px}
+small,.g{color:var(--mute);font-size:.83rem}
+.by-tag{color:var(--mute);font-size:.78rem;margin-left:3px}
+.rel-pill{
+  display:inline-block;margin-left:5px;padding:0 6px;border-radius:99px;
+  font-size:.73rem;line-height:1.45;vertical-align:middle;font-style:normal;
+  background:var(--card);border:1px solid var(--line);color:var(--fg);
+}
+.rel-pill.conf{background:var(--okbg);color:var(--ok);border-color:var(--ok);font-weight:bold}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-items:end}
+.picker label{display:block;font-size:.82rem;color:var(--mute);margin-bottom:2px;font-weight:bold}
+.picker input,.picker select{width:100%;margin:2px 0}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.pill{font-size:.8rem;padding:3px 9px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.term-big{font-size:1.5rem;font-weight:bold;margin:2px 0}
+.badge{
+  display:inline-block;padding:2px 8px;border-radius:99px;font-size:.76rem;
+  font-weight:bold;margin:2px 4px 2px 0;border:1px solid var(--line);background:var(--bg);color:var(--fg);
+}
+.badge.ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.badge.auto{background:var(--infobg);color:var(--info);border-color:var(--info)}
+.badge.warn{background:var(--warnbg);color:var(--warn);border-color:var(--warn)}
+.badge.danger{background:var(--dangerbg);color:var(--danger);border-color:var(--danger)}
+.dual-note{
+  padding:8px 12px;border-radius:8px;background:var(--okbg);color:var(--ok);
+  border-left:4px solid var(--ok);margin:8px 0;font-size:.9rem;
+}
+.age-box{
+  margin:8px 0 10px;padding:10px 12px;border-radius:8px;
+  background:var(--infobg);border:1px solid var(--info);font-size:.88rem;
+}
+.age-box.neutral{background:var(--card);border-color:var(--line)}
+.age-status{margin:4px 0 6px;font-size:.84rem}
+.wide{overflow-x:auto}
+table{border-collapse:collapse;font-size:.84rem;width:100%}
+td,th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+th{background:var(--card);font-size:.8rem}
+.tbl-bar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:8px 12px;margin:0 0 10px;font-size:.84rem;
+}
+.rel-box{
+  margin:8px 0 12px;padding:10px 12px;border-radius:8px;
+  background:var(--card);border:1px solid var(--line);font-size:.9rem;
+}
+.sec-box{
+  padding:10px 12px;border-radius:8px;margin:10px 0;
+  background:var(--okbg);border:1px solid var(--ok);font-size:.86rem;
+}
+.diff-box{
+  background:var(--bg);border:1px solid var(--line);border-radius:8px;
+  padding:10px 12px;margin:8px 0;font-size:.86rem;max-height:14rem;overflow:auto;
+}
+.diff-list{list-style:disc;padding-left:20px;margin:6px 0 0;border:0}
+.commit-item{
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;
+  background:var(--card);font-size:.86rem;
+}
+dialog{
+  width:min(40rem,94vw);max-height:90vh;overflow:auto;
+  background:var(--bg);color:var(--fg);border:1px solid var(--line);
+  border-radius:10px;padding:18px 20px;box-shadow:0 12px 32px rgba(0,0,0,.3);
+}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog#caution{width:min(32rem,94vw);padding:0;overflow:hidden}
+.caution-bar{height:6px;width:100%;background:var(--warn)}
+.caution-bar.danger{background:var(--danger)}
+.caution-bar.info{background:var(--info)}
+.caution-body{padding:16px 20px 18px}
+.caution-head{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.caution-head h2{margin:0;font-size:1.2rem}
+.caution-impact{
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:9px 12px;margin:10px 0;font-size:.88rem;max-height:12rem;overflow:auto;
+}
+dialog label{display:block;font-size:.85rem;margin:6px 0}
+dialog label input,dialog label select,dialog label textarea{width:100%;margin:2px 0 0}
+dialog label input[type="checkbox"],dialog label input[type="radio"]{width:auto;margin-right:6px}
+.actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.link-btn{border:0;background:transparent;padding:0;margin:0;color:var(--info);text-decoration:underline;cursor:pointer;font:inherit;font-size:.84rem}
+.btn-danger{border-color:var(--danger);color:var(--danger);background:var(--dangerbg)}
+.btn-danger:hover:not(:disabled){border-color:var(--danger)}
+.btn-primary{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:bold}
+.btn-warn{border-color:var(--warn);color:var(--warn);background:var(--warnbg);font-weight:bold}
+#toast{
+  position:fixed;bottom:16px;left:50%;transform:translateX(-50%);
+  background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:200;
+}
+#toast.show{opacity:.95}
+@media(max-width:680px){
+  body{padding:10px 10px 44px;font-size:15px}
+  #q{width:100%;order:10}
+  .drawer-row strong.lbl{min-width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Paidishetty family</h1>
+  <p class="sub">Kalinga Vaisya · Tandipur, Patrapur, Berhampur, Bhubaneswar &amp; Binika · Based on the 1994 book by P. Chidananda Subudhi</p>
+</header>
+
+<nav>
+  <div class="nav-row">
+    <button class="tab active" data-v="tree">Tree</button>
+    <button class="tab" data-v="kin">Kinship</button>
+    <button class="tab" data-v="people">All people</button>
+    <button class="tab" data-v="about">The book</button>
+    <button id="me">Jaideep’s line</button>
+    <input id="q" type="search" placeholder="Search name, place, job, birth year…" style="min-width:13rem;flex:1 1 12rem">
+    <button id="rel-toggle" aria-pressed="false" title="Toggle inline relationship labels in the tree">Relations: OFF</button>
+    <button id="rel-filter-btn" aria-expanded="false" aria-controls="rel-drawer">Filter relations ▾</button>
+    <button id="owner-toggle" aria-pressed="false" title="Show or hide owner editing and GitHub publishing tools">🔒 Owner mode</button>
+  </div>
+</nav>
+
+<div id="owner-bar" class="owner-bar" hidden="">
+  <div class="owner-bar-row">
+    <button id="ed">Edit</button>
+    <button id="undo-btn" disabled="" title="Undo last change (Ctrl/Cmd+Z)">↶ Undo</button>
+    <button id="redo-btn" disabled="" title="Redo (Ctrl/Cmd+Shift+Z)">↷ Redo</button>
+    <span id="sync-pill" class="live-badge info">In sync with embedded data</span>
+    <button id="check-live-btn" title="Re-fetch ./data.json from server">↻ Check live data</button>
+    <button id="revert-local-btn" disabled="">Revert local edits</button>
+    <button id="pub-btn" class="btn-primary">Publish to GitHub</button>
+    <button id="hist-btn">History / Revert</button>
+    <button id="backup-btn">Backup / Import</button>
+    <button id="gh-setup-btn">⚙ GitHub setup</button>
+  </div>
+  <p class="owner-note">Hiding edit controls keeps the page clean for family visitors. <strong>Real security comes from your GitHub Personal Access Token</strong> — nobody can change your live GitHub site without your token/collaborator access, and un-published edits stay strictly in that visitor’s browser.</p>
+</div>
+
+<div id="sync-banner" class="sync-banner" hidden=""></div>
+
+<aside id="rel-drawer" class="drawer" hidden="">
+  <div class="drawer-row">
+    <strong class="lbl">Quick Presets</strong>
+    <button class="preset-btn active" data-rp="off">Off</button>
+    <button class="preset-btn" data-rp="confirmed">Confirmed only</button>
+    <button class="preset-btn" data-rp="close">Close family</button>
+    <button class="preset-btn" data-rp="all">All</button>
+  </div>
+  <div class="drawer-row">
+    <strong class="lbl">Reference Person</strong>
+    <select id="p-refId" style="max-width:18rem"><option value="1">Rameya (#1)</option><option value="2">Chandrama (#2)</option><option value="3">Bharat (#3)</option><option value="4">Gunu (#4)</option><option value="5">Balakrishna (#5)</option><option value="6">Pata Devi (#6)</option><option value="7">Chandramani (#7)</option><option value="8">Name not recorded (#8)</option><option value="9">Bhubaneswar (#9)</option><option value="10">Rameswar (#10)</option><option value="11">Satyabadi (#11)</option><option value="12">Narendra (#12)</option><option value="13">Rabindra (#13)</option><option value="14">Binodini (#14)</option><option value="15">Kumudini (#15)</option><option value="16">Sakuntala (#16)</option><option value="17">Nilakantha (#17)</option><option value="18">Santama (#18)</option><option value="19">Kedar (#19)</option><option value="20">Binodini (#20)</option><option value="21">Devasish (#21)</option><option value="22">Mantu (#22)</option><option value="23">Jhilli (#23)</option><option value="24">Namita (#24)</option><option value="25">Saroj (#25)</option><option value="26">Rani (#26)</option><option value="27">Goutam (#27)</option><option value="28">Uttam (#28)</option><option value="29">Nitu (#29)</option><option value="30">Manini (#30)</option><option value="31">Prakash (#31)</option><option value="32">Usha Rani (#32)</option><option value="33">Asutosh (#33)</option><option value="34">Prasanna (#34)</option><option value="35">Nandita (#35)</option><option value="36">Son (#36)</option><option value="37">Kishori (#37)</option><option value="38">Sumita (#38)</option><option value="39">Suchitra (#39)</option><option value="40">Jannaki (#40)</option><option value="41">Arati (#41)</option><option value="42">Kundan (#42)</option><option value="43">Hira Devi (#43)</option><option value="44">Aparti (#44)</option><option value="45">Gunama (#45)</option><option value="46">Bhagirathi (#46)</option><option value="47">Kamal Devi (#47)</option><option value="48">Sasi Bhusan (#48)</option><option value="49">Rukkumini (#49)</option><option value="50">Ram Bilash (#50)</option><option value="51">Saraswati (#51)</option><option value="52">Uma Kanta (#52)</option><option value="53">Kalyani (#53)</option><option value="54">Manoj (#54)</option><option value="55">Sundar Murty (#55)</option><option value="56">Sarojini (#56)</option><option value="57">Manmohan (#57)</option><option value="58">Gita (#58)</option><option value="59">Tumi (#59)</option><option value="60">Manasi (#60)</option><option value="61">Biranchi (#61)</option><option value="62">Saraswati (#62)</option><option value="63">Arun (#63)</option><option value="64">Jayanta (#64)</option><option value="65">Alaka (#65)</option><option value="66">Anita (#66)</option><option value="67">Umesh (#67)</option><option value="68">Jayanti (#68)</option><option value="69">Bikash (#69)</option><option value="70">Rajesh (#70)</option><option value="71">Gouri (#71)</option><option value="72">Rupa (#72)</option><option value="73">Indira (#73)</option><option value="74">Snehalata (#74)</option><option value="75">Haribandhu (#75)</option><option value="76">Kantama (#76)</option><option value="77">Nabkishore (#77)</option><option value="78">Binodini (#78)</option><option value="79">Aswini (#79)</option><option value="80">Padma (#80)</option><option value="81">Dilip (#81)</option><option value="82">Dipak (#82)</option><option value="83">Mina (#83)</option><option value="84">Upendra (#84)</option><option value="85">Sanjukta (#85)</option><option value="86">Kunu (#86)</option><option value="87">Golden (#87)</option><option value="88">Sarita (#88)</option><option value="89">Godabari (#89)</option><option value="90">Soumitri (#90)</option><option value="91">Girija (#91)</option><option value="92">Mithun (#92)</option><option value="93">Swopna (#93)</option><option value="94">Sandhya (#94)</option><option value="95">Purnamasi (#95)</option><option value="96">Sarojini (#96)</option><option value="97">Ranjan (#97)</option><option value="98">Baijayanti (#98)</option><option value="99">Panchali (#99)</option><option value="100">Dina Bandhu (#100)</option><option value="101">Moti (#101)</option><option value="102">Kishore (#102)</option><option value="103">Saila Bala (#103)</option><option value="104">Kanehya (#104)</option><option value="105">Rekha (#105)</option><option value="106">Niki (#106)</option><option value="107">Basant Kumar (#107)</option><option value="108">Sumati (#108)</option><option value="109">Siken (#109)</option><option value="110">Krishna (#110)</option><option value="111">Manjari (#111)</option><option value="112">Krupa Sindhu (#112)</option><option value="113">Beti Khai (#113)</option><option value="114">Suresh (#114)</option><option value="115">Kaanehya (#115)</option><option value="116">Sawan (#116)</option><option value="117">Sini (#117)</option><option value="118">Prasant (#118)</option><option value="119">Pooja (#119)</option><option value="120">Son (#120)</option><option value="121">Kanchan (#121)</option><option value="122">Sulochana (#122)</option><option value="123">Satya Bhama (#123)</option><option value="124">Sabita (#124)</option><option value="125">Pramila (#125)</option><option value="126">Soudamini (#126)</option><option value="127">Mrutanjaya (#127)</option><option value="128">Kantama (#128)</option><option value="129">Janardan (#129)</option><option value="130">Sabita (#130)</option><option value="131">Sonu (#131)</option><option value="132">Banti (#132)</option><option value="133">Tilotoma (#133)</option><option value="134">Kalyani (#134)</option><option value="135">Brinda Bati (#135)</option><option value="136">Basanti (#136)</option><option value="137">Radha Mani (#137)</option><option value="138">Annapurna (#138)</option><option value="139">Padmabati (#139)</option><option value="140">Rengaya (#140)</option><option value="141">Vimaya (#141)</option><option value="142">Narsu (#142)</option><option value="143">Ajji (#143)</option><option value="144">Somanath (#144)</option><option value="145">Kameswari (#145)</option><option value="146">Birendra (#146)</option><option value="147">Kasturi (#147)</option><option value="148">Devanand (#148)</option><option value="149">Tuni (#149)</option><option value="150">Son (#150)</option><option value="151">Sanjiv (#151)</option><option value="152">Jagya Seni (#152)</option><option value="153">Puspanjali (#153)</option><option value="154">Panchanan (#154)</option><option value="155">Sabitri (#155)</option><option value="156">Ashok (#156)</option><option value="157">Yamuna (#157)</option><option value="158">Amit (#158)</option><option value="159">Aliva (#159)</option><option value="160">Anjana (#160)</option><option value="161">Ganesh (#161)</option><option value="162">Rita (#162)</option><option value="163">Amruta (#163)</option><option value="164">Chandini (#164)</option><option value="165">Tapaswini (#165)</option><option value="166">Siriama (#166)</option><option value="167">Phula Bati (#167)</option><option value="168">Sitama (#168)</option><option value="169">Jagannath (#169)</option><option value="170">Sayama (#170)</option><option value="171">Narayan Rao (#171)</option><option value="172">Annapurna (#172)</option><option value="173">Lachhana (#173)</option><option value="174">Sundariama (#174)</option><option value="175">Subarao (#175)</option><option value="176">Sabitri (#176)</option><option value="177">Anadi (#177)</option><option value="178">Mamta (#178)</option><option value="179">Asman (#179)</option><option value="180">Niranjan (#180)</option><option value="181">Chidananda (#181)</option><option value="182">Annapurna (#182)</option><option value="183">Tripati (#183)</option><option value="184">Bharati (#184)</option><option value="185">Chittaranjan (#185)</option><option value="186">Sunita (#186)</option><option value="187">Janaki (#187)</option><option value="188">Sachidanand (#188)</option><option value="189">Mala (#189)</option><option value="190">Dinabandhu (#190)</option><option value="191">Santosh (#191)</option><option value="192">Suresh (#192)</option><option value="193">Devaki (#193)</option><option value="194">Alekh (#194)</option><option value="195">Bharati (#195)</option><option value="196">Divyajyoti (#196)</option><option value="197">Mahima (#197)</option><option value="198">Gayatri (#198)</option><option value="199">Sakuntala (#199)</option><option value="200">Droupadi (#200)</option><option value="201">Kumari (#201)</option><option value="202">Kamaraju (#202)</option><option value="203">Kannama (#203)</option><option value="204">Kantama (#204)</option><option value="205">Bhaskar (#205)</option><option value="206">Haima (#206)</option><option value="207">Tripati (#207)</option><option value="208">Bhagyalata (#208)</option><option value="209">Bijaya Laxmi (#209)</option><option value="210">Anjan (#210)</option><option value="211">Babula (#211)</option><option value="212">Babita (#212)</option><option value="213">Mohan (#213)</option><option value="214">Sarojini (#214)</option><option value="215">Dipti (#215)</option><option value="216">Trupti (#216)</option><option value="217">Prapti (#217)</option><option value="218">Devendra (#218)</option><option value="219">Arati (#219)</option><option value="220">Lusi (#220)</option><option value="221">Ramendra (#221)</option><option value="222">Prakash (#222)</option><option value="223">Kantama (#223)</option><option value="224">Sanjay (#224)</option><option value="225">Anita (#225)</option><option value="226">Sunita (#226)</option><option value="227">Koti (#227)</option><option value="228">Laxmikantama (#228)</option><option value="229">Nachiketa (#229)</option><option value="230">Debajani (#230)</option><option value="231">Chandini (#231)</option><option value="232">Gayatri (#232)</option><option value="233">Devajyoti (#233)</option><option value="234">Vanashri (#234)</option><option value="235">Prasad (#235)</option><option value="236">Sabita (#236)</option><option value="237">Jaideep (#237)</option><option value="238">Krishna (#238)</option><option value="239">Indira (#239)</option><option value="240">Priyasa (#240)</option><option value="241">Kasturi (#241)</option><option value="242">Bhagyam (#242)</option><option value="243">Venketratna (#243)</option><option value="244">Saraswati (#244)</option><option value="245">Narsinghulu (#245)</option><option value="246">Sabitri (#246)</option><option value="247">Sujata (#247)</option><option value="248">Simanchal (#248)</option><option value="249">Maheswari (#249)</option><option value="250">Jagannath (#250)</option><option value="251">Santosh (#251)</option><option value="252">Renu (#252)</option><option value="253">Sarada (#253)</option><option value="254">Mamata (#254)</option><option value="255">Dandasi (#255)</option><option value="256">Bhanumati (#256)</option><option value="257">Gobinda (#257)</option><option value="258">Sunil (#258)</option><option value="259">Mangama (#259)</option><option value="260">Narayan Rao (#260)</option><option value="261">Sabitri (#261)</option><option value="262">Kumari (#262)</option><option value="263">Jagadamba (#263)</option><option value="264">Jyoti (#264)</option><option value="265">Apana (#265)</option><option value="266">Ratnam (#266)</option><option value="267">Narsingulu (#267)</option><option value="268">Kasturi (#268)</option><option value="269">Muna (#269)</option><option value="270">Tuna (#270)</option><option value="271">Kuna (#271)</option><option value="272">Rina (#272)</option><option value="273">Lokesh (#273)</option><option value="274">S. Kumari (#274)</option><option value="275">Bijayalaxmi (#275)</option><option value="276">Ranjan (#276)</option><option value="277">Santoshi (#277)</option><option value="278">Sasmita (#278)</option><option value="279">Sankar (#279)</option><option value="280">Gita (#280)</option><option value="281">Sanjukta (#281)</option><option value="282">Sudama (#282)</option><option value="283">Prakash (#283)</option><option value="284">Hara Devi (#284)</option><option value="285">Rajesh (#285)</option><option value="286">Rakesh (#286)</option><option value="287">Rama Rao (#287)</option><option value="288">Susuma (#288)</option><option value="289">Rajsekhar (#289)</option><option value="290">Rasmi (#290)</option><option value="291">Lingaraj (#291)</option><option value="292">Roja (#292)</option><option value="293">Suresh (#293)</option><option value="294">Sarashati (#294)</option><option value="295">Kasturi (#295)</option><option value="296">Chandralekha (#296)</option><option value="297">Sriramulu (#297)</option><option value="298">Sakuntala (#298)</option><option value="299">Bharati (#299)</option><option value="300">Gita (#300)</option><option value="301">Devendra (#301)</option><option value="302">Surendra (#302)</option><option value="303">Puspanjali (#303)</option><option value="304">Kannama (#304)</option><option value="305">Santama (#305)</option><option value="306">Sridevi (#306)</option><option value="307">Kantama (#307)</option><option value="308">P Kureshu (#308)</option><option value="309">P Ramarao (#309)</option><option value="310">P Gitanjali (#310)</option><option value="311">Prithviraj (#311)</option><option value="312">N Bhanumati (#312)</option><option value="313">N Chandtasekhar (#313)</option><option value="314">P Nageswar (#314)</option><option value="315">Bobby Akka (#315)</option><option value="316">P Tejeswar Rao (#316)</option><option value="317">E Kuni (#317)</option><option value="318">E Balraju (#318)</option><option value="319">Chandragupta (#319)</option></select>
+    <strong class="lbl" style="min-width:auto;margin-left:8px">Scope</strong>
+    <label class="inline"><input type="radio" name="p-mode" value="confirmed">Confirmed only (✓)</label>
+    <label class="inline"><input type="radio" name="p-mode" value="all">All</label>
+  </div>
+  <div class="drawer-row">
+    <strong class="lbl">Categories</strong>
+    <label class="inline"><input type="checkbox" data-cat="direct">Direct line &amp; spouses</label>
+    <label class="inline"><input type="checkbox" data-cat="uncles">Parents’ generation (uncles/aunts)</label>
+    <label class="inline"><input type="checkbox" data-cat="siblings">Same-gen parallel cousins &amp; siblings</label>
+    <label class="inline"><input type="checkbox" data-cat="cross">Cross-cousins (Bawa/Vadina/etc.)</label>
+    <label class="inline"><input type="checkbox" data-cat="extended">Distant / other generations</label>
+  </div>
+  <div class="drawer-row">
+    <strong class="lbl">Display Details</strong>
+    <label class="inline"><input id="p-showTeluguScript" type="checkbox">Show Telugu script</label>
+    <label class="inline"><input id="p-showOdia" type="checkbox">Show Odia / household address</label>
+    <label class="inline"><input id="p-showCrossRefs" type="checkbox">Show birth-line cross-references</label>
+  </div>
+  <div class="drawer-row">
+    <strong class="lbl">Per-Person</strong>
+    <span id="p-hiddenCount" class="g">Individually hidden: 0</span>
+    <button id="p-unhideAll" class="preset-btn" disabled="">Show all hidden</button>
+  </div>
+</aside>
+
+<section id="tree"></section>
+
+<section id="kin" hidden="">
+  <div class="card">
+    <h2>Kalinga Vaishya / Telugu &amp; Odia Kinship Calculator</h2>
+    <p class="g" style="margin:0 0 12px">Uses birth years automatically when recorded (falling back to manual age order), tracks parallel vs. cross-cousin parity, and detects dual birth/marriage paths. Defaults to <strong>Jaideep (237)</strong> → <strong>P Krishna (238)</strong>.</p>
+    <div class="grid2">
+      <div class="picker">
+        <label for="kFromFilter">Speaker (“From”)</label>
+        <input id="kFromFilter" type="search" placeholder="Filter speaker name…">
+        <select id="kFrom"></select>
+      </div>
+      <div class="picker">
+        <label for="kToFilter">Relative (“To”)</label>
+        <input id="kToFilter" type="search" placeholder="Filter relative name…">
+        <select id="kTo"></select>
+      </div>
+    </div>
+    <div style="margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+      <button id="kSwap">⇄ Swap direction</button>
+      <span class="g" style="font-size:.82rem">Quick-check presets:</span>
+    </div>
+    <div class="pills" id="kPresets"><button class="pill" data-pf="237" data-pt="238">P Krishna</button><button class="pill" data-pf="237" data-pt="239">Indira</button><button class="pill" data-pf="237" data-pt="309">P Ramarao</button><button class="pill" data-pf="237" data-pt="310">P Gitanjali</button><button class="pill" data-pf="237" data-pt="314">P Nageswar</button><button class="pill" data-pf="237" data-pt="315">Bobby Akka</button><button class="pill" data-pf="237" data-pt="311">Prithviraj</button><button class="pill" data-pf="237" data-pt="319">Chandragupta</button><button class="pill" data-pf="237" data-pt="205">P Bhaskar Rao</button><button class="pill" data-pf="237" data-pt="181">P Chidananda</button></div>
+  </div>
+
+  <div id="kin-out"></div>
+
+  <details class="card">
+    <summary style="font-weight:bold;cursor:pointer">Telugu &amp; Odia Kinship Cheat Sheet</summary>
+    <div style="margin-top:10px;font-size:.9rem">
+      <h3>Parallel vs. Cross-Cousins (Telugu / Dravidian)</h3>
+      <p>Children of same-sex siblings (brother’s children to brother’s children, or sister’s to sister’s) are <strong>parallel</strong> and sit in the <em>sibling</em> slot (<strong>Anna / Tammudu / Akka / Chelli</strong>). Children of opposite-sex siblings (brother’s child to sister’s child) are <strong>cross</strong> and sit in the <em>in-law / marriageable</em> slot (<strong>Bawa / Maridi / Vadina / Maradalu</strong>).</p>
+      <h3>Which Age Comparison Decides the Term?</h3>
+      <p><strong>Parents’ generation (uncles &amp; aunts):</strong> Compared against your <strong>father (Prasad)</strong>. Older than Prasad = <strong>Peddananna</strong> (పెదనాన్న, wife <strong>Peddamma</strong> పెద్దమ్మ). Younger than Prasad = <strong>Chinnanna / Babai</strong> (చిన్నాన్న / బాబాయి, wife <strong>Pinni / Chinnamma</strong> పిన్ని / చిన్నమ్మ).<br>
+      <strong>Your generation (siblings, cousins, cross-cousins):</strong> Compared against <strong>you (Jaideep)</strong>. That separates <strong>Anna / Tammudu</strong>, <strong>Akka / Chelli</strong>, <strong>Bawa / Maridi</strong>, and <strong>Vadina / Maradalu</strong>.</p>
+      <h3>Odia (Ganjam / Berhampur) Household Terms</h3>
+      <p>Among Telugu Kalinga Vaishya families in Odisha, <strong>Dada / Doda</strong> is commonly used for a father’s younger brother (like <strong>P Krishna</strong>, who is <strong>Chinnanna</strong> in Telugu), while <strong>Badabapa</strong> is used for a father’s elder brother (<strong>Peddananna</strong>).</p>
+      <h3>Why P Gitanjali is Akka &amp; Prithviraj / Chandragupta are Menalludu</h3>
+      <p>In the same generation, marriage flips parity: the wife of your <strong>Bawa</strong> (like <strong>P Gitanjali</strong>, wife of <strong>P Ramarao</strong>) takes the sister slot — <strong>Akka</strong> (అక్క) if older. Their sons sit in your <strong>Menalludu</strong> (మేనల్లుడు, sister’s son) slot, meaning they traditionally address you as <strong>Mama / Mavayya</strong> (మామ / మావయ్య).</p>
+    </div>
+  </details>
+</section>
+
+<section id="people" class="wide" hidden=""></section>
+
+<section id="about" hidden="">
+  <div id="stats" class="card"></div>
+  <div class="card">
+    <h2>How GitHub Publishing, Sync &amp; Safety Work</h2>
+    <div class="sec-box">
+      <p style="margin:0 0 6px"><strong>Can the public edit my family tree?</strong><br>
+      No. Even if your GitHub site is public, visitors can only <em>read</em> it. Anyone can turn on Owner Mode in their own browser to test edits locally, but those changes stay strictly on their own device. Nobody can update the live GitHub site without your personal <strong>GitHub Personal Access Token</strong>.</p>
+      <p style="margin:0 0 6px"><strong>Why <code>data.json</code> is kept separate from <code>index.html</code>:</strong><br>
+      Your family records live in <code>data.json</code> while the app design and code live in <code>index.html</code>. That means upgrading <code>index.html</code> with new features later never overwrites your saved family edits.</p>
+      <p style="margin:0"><strong>Undo, Caution Popups &amp; Version History:</strong><br>
+      Every delete, unlink, revert, import, and publish is guarded by a custom Caution Popup showing the exact impact. You can Undo/Redo up to 30 steps locally, and browse or roll back to older GitHub commits of <code>data.json</code> anytime via <strong>History / Revert</strong>.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Our Family</h2>
+    <p>Caste: Kalinga Vaisya. Home name: Paidishetty. By P. Chidananda Subudhi, first edition 27 April 1994. Dedicated to all of my family.</p>
+    <h3>Sri Rameya Subudhi</h3>
+    <p>Born in the 19th century at Tandipur village, Ganjam district. He and his wife Chandrama had two sons, Bharat and Jagannath. Bharat left Tandipur and settled at Binika, Balangir district; he and Gunu had five sons and one daughter, Sitama, married at Berhampur. Jagannath and Sayama had no child and adopted Narayan Rao of Serankuda, Ganjam district.</p>
+    <p>Heartiest thanks to Sri Sriramulu Subudhi (Patrapur) and Sri Dinabandhu Subudhi (Binika). Information collector: P. Chidananda Subudhi, S/o Sri P. Subarao Subudhi, At/Po Patrapur, Dist. Ganjam, Orissa 761004, phone 203.</p>
+    <h3>Places</h3>
+    <p>Manikapur: near Sompeta, Srikakulam district, Andhra Pradesh, about 50 km from Patrapur. Chikiti Pentho: Ganjam district. Balipadar: 15 km from Aska. Jarada: 10 km from Patrapur. Mundamarai: on the Aska–Soroda line. Tikiri: Rayagada district. Harada Mara: near Tandipur. Baulajhuli: 2 km from Kukudakhandi. Turubudi: about 25 km from Patrapur.</p>
+    <h3>Statistics printed in 1994 (total / living)</h3>
+    <p>Narayan Rao 11 / 2, Lachhana 29 / 27, Kamaraju 41 / 37, Venketratna 23 / 21, Apana 32 / 30, Sriramulu 7 / 7. Grand total 143 / 124.</p>
+    <h3>Lastly but not leastly</h3>
+    <p>Chidananda asked: should we take special interest in the social, economic and other conditions of the sub-families of the great Rameya Subudhi family? Should we be happy with small families (green card)? Should we start anything that could bring us closer? He closed by praying for a happy, peaceful and successful life for all.</p>
+  </div>
+</section>
+
+<dialog id="box"></dialog>
+<dialog id="modal-panel"></dialog>
+<dialog id="caution"></dialog>
+<div id="toast"></div>
+
+<script type="application/json" id="data">{"v":1798820249722,"people":[{"i":1,"n":"Rameya","g":"m","l":1,"f":"","ms":"Married","pl":"Tandipur","ed":"","jb":"","nt":""},{"i":2,"n":"Chandrama","g":"f","l":1,"f":"","ms":"Married","pl":"","ed":"","jb":"","nt":"","s":1},{"i":3,"n":"Bharat","g":"m","l":1,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":1,"m":2},{"i":4,"n":"Gunu","g":"f","l":1,"f":"","ms":"Married","pl":"","ed":"","jb":"","nt":"","s":3},{"i":5,"n":"Balakrishna","g":"m","l":1,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":3,"m":4},{"i":6,"n":"Pata Devi","g":"f","l":1,"f":"","ms":"Married","pl":"Bhusandpur","ed":"","jb":"","nt":"","s":5},{"i":7,"n":"Chandramani","g":"m","l":1,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":5,"m":6},{"i":8,"n":"Name not recorded","g":"f","l":1,"f":"","ms":"Married","pl":"","ed":"","jb":"","nt":"","s":7},{"i":9,"n":"Bhubaneswar","g":"m","l":0,"f":"","ms":"Married","pl":"Bargarh","ed":"","jb":"","nt":"","p":7,"m":8},{"i":10,"n":"Rameswar","g":"m","l":0,"f":"","ms":"Married","pl":"","ed":"","jb":"","nt":"","p":7,"m":8},{"i":11,"n":"Satyabadi","g":"m","l":0,"f":"","ms":"Married","pl":"Bargarh","ed":"","jb":"","nt":"","p":7,"m":8},{"i":12,"n":"Narendra","g":"m","l":0,"f":"","ms":"Married","pl":"Bargarh","ed":"","jb":"","nt":"","p":7,"m":8},{"i":13,"n":"Rabindra","g":"m","l":0,"f":"","ms":"Married","pl":"Bargarh","ed":"","jb":"","nt":"","p":7,"m":8},{"i":14,"n":"Binodini","g":"f","l":0,"f":"","ms":"Married","pl":"Patnagada","ed":"","jb":"","nt":"","p":7,"m":8},{"i":15,"n":"Kumudini","g":"f","l":0,"f":"","ms":"Married","pl":"Bargarh","ed":"","jb":"","nt":"","p":7,"m":8},{"i":16,"n":"Sakuntala","g":"f","l":0,"f":"","ms":"Married","pl":"Gobora","ed":"","jb":"","nt":"","p":7,"m":8},{"i":17,"n":"Nilakantha","g":"m","l":1,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":5,"m":6},{"i":18,"n":"Santama","g":"f","l":0,"f":"","ms":"Married","pl":"Patnagada","ed":"","jb":"","nt":"","s":17},{"i":19,"n":"Kedar","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":17,"m":18},{"i":20,"n":"Binodini","g":"f","l":0,"f":"","ms":"Married","pl":"Ranapur","ed":"","jb":"","nt":"","s":19},{"i":21,"n":"Devasish","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":19,"m":20},{"i":22,"n":"Mantu","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":19,"m":20},{"i":23,"n":"Jhilli","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":19,"m":20},{"i":24,"n":"Namita","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":19,"m":20},{"i":25,"n":"Saroj","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":17,"m":18},{"i":26,"n":"Rani","g":"f","l":0,"f":"","ms":"Married","pl":"Bargarh","ed":"","jb":"","nt":"","s":25},{"i":27,"n":"Goutam","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":25,"m":26},{"i":28,"n":"Uttam","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":25,"m":26},{"i":29,"n":"Nitu","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":25,"m":26},{"i":30,"n":"Manini","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":25,"m":26},{"i":31,"n":"Prakash","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":17,"m":18},{"i":32,"n":"Usha Rani","g":"f","l":0,"f":"","ms":"Married","pl":"Bargarh","ed":"","jb":"","nt":"","s":31},{"i":33,"n":"Asutosh","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":31,"m":32},{"i":34,"n":"Prasanna","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":17,"m":18},{"i":35,"n":"Nandita","g":"f","l":0,"f":"","ms":"Married","pl":"Aska","ed":"","jb":"","nt":"","s":34},{"i":36,"n":"Son","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"name not recorded","p":34,"m":35},{"i":37,"n":"Kishori","g":"f","l":0,"f":"","ms":"Married","pl":"Belaguntha","ed":"","jb":"","nt":"","p":17,"m":18},{"i":38,"n":"Sumita","g":"f","l":0,"f":"","ms":"Married","pl":"Tili Singi","ed":"","jb":"","nt":"","p":17,"m":18},{"i":39,"n":"Suchitra","g":"f","l":0,"f":"","ms":"Married","pl":"Titlagarh","ed":"","jb":"","nt":"","p":17,"m":18},{"i":40,"n":"Jannaki","g":"f","l":0,"f":"","ms":"Married","pl":"Bargarh","ed":"","jb":"","nt":"","p":17,"m":18},{"i":41,"n":"Arati","g":"f","l":0,"f":"","ms":"Married","pl":"Burla","ed":"","jb":"","nt":"","p":17,"m":18},{"i":42,"n":"Kundan","g":"f","l":1,"f":"","ms":"Married","pl":"Patnagada","ed":"","jb":"","nt":"","p":5,"m":6},{"i":43,"n":"Hira Devi","g":"f","l":1,"f":"","ms":"Married","pl":"Patnagada","ed":"","jb":"","nt":"","p":5,"m":6},{"i":44,"n":"Aparti","g":"m","l":1,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":3,"m":4},{"i":45,"n":"Gunama","g":"f","l":1,"f":"","ms":"Married","pl":"Patnagada","ed":"","jb":"","nt":"","s":44},{"i":46,"n":"Bhagirathi","g":"m","l":1,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":44,"m":45},{"i":47,"n":"Kamal Devi","g":"f","l":1,"f":"","ms":"Married","pl":"Patnagada","ed":"","jb":"","nt":"","s":46},{"i":48,"n":"Sasi Bhusan","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":46,"m":47},{"i":49,"n":"Rukkumini","g":"f","l":0,"f":"","ms":"Married","pl":"Patnagada","ed":"","jb":"","nt":"","s":48},{"i":50,"n":"Ram Bilash","g":"m","l":0,"f":"","ms":"Married","pl":"","ed":"","jb":"","nt":"","p":48,"m":49},{"i":51,"n":"Saraswati","g":"f","l":0,"f":"","ms":"Married","pl":"Amba Dola","ed":"","jb":"","nt":"","s":50},{"i":52,"n":"Uma Kanta","g":"m","l":0,"f":"","ms":"Married","pl":"","ed":"","jb":"","nt":"","p":48,"m":49},{"i":53,"n":"Kalyani","g":"f","l":0,"f":"","ms":"Married","pl":"Telenga Padar","ed":"","jb":"","nt":"","s":52},{"i":54,"n":"Manoj","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":48,"m":49},{"i":55,"n":"Sundar Murty","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":46,"m":47},{"i":56,"n":"Sarojini","g":"f","l":0,"f":"","ms":"Married","pl":"Patnagada","ed":"","jb":"","nt":"","s":55},{"i":57,"n":"Manmohan","g":"m","l":0,"f":"","ms":"Married","pl":"","ed":"","jb":"","nt":"","p":55,"m":56},{"i":58,"n":"Gita","g":"f","l":0,"f":"","ms":"Married","pl":"Hirakud","ed":"","jb":"","nt":"","s":57},{"i":59,"n":"Tumi","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":55,"m":56},{"i":60,"n":"Manasi","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":55,"m":56},{"i":61,"n":"Biranchi","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":46,"m":47},{"i":62,"n":"Saraswati","g":"f","l":0,"f":"","ms":"Married","pl":"Brahman Padar","ed":"","jb":"","nt":"","s":61},{"i":63,"n":"Arun","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":61,"m":62},{"i":64,"n":"Jayanta","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":61,"m":62},{"i":65,"n":"Alaka","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":61,"m":62},{"i":66,"n":"Anita","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":61,"m":62},{"i":67,"n":"Umesh","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":46,"m":47},{"i":68,"n":"Jayanti","g":"f","l":0,"f":"","ms":"Married","pl":"Pathara","ed":"","jb":"","nt":"","s":67},{"i":69,"n":"Bikash","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":67,"m":68},{"i":70,"n":"Rajesh","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":67,"m":68},{"i":71,"n":"Gouri","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":46,"m":47},{"i":72,"n":"Rupa","g":"f","l":0,"f":"","ms":"Married","pl":"Hinjlicut","ed":"","jb":"","nt":"","s":71},{"i":73,"n":"Indira","g":"f","l":0,"f":"","ms":"Married","pl":"Patnagada","ed":"","jb":"","nt":"","p":46,"m":47},{"i":74,"n":"Snehalata","g":"f","l":0,"f":"","ms":"Married","pl":"","ed":"","jb":"","nt":"","p":46,"m":47},{"i":75,"n":"Haribandhu","g":"m","l":1,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":44,"m":45},{"i":76,"n":"Kantama","g":"f","l":1,"f":"","ms":"Married","pl":"Patnagada","ed":"","jb":"","nt":"","s":75},{"i":77,"n":"Nabkishore","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":75,"m":76},{"i":78,"n":"Binodini","g":"f","l":0,"f":"","ms":"Married","pl":"Patnagada","ed":"","jb":"","nt":"","s":77},{"i":79,"n":"Aswini","g":"m","l":0,"f":"","ms":"Married","pl":"","ed":"","jb":"","nt":"","p":77,"m":78},{"i":80,"n":"Padma","g":"f","l":0,"f":"","ms":"Married","pl":"Berhampur","ed":"","jb":"","nt":"","s":79},{"i":81,"n":"Dilip","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":77,"m":78},{"i":82,"n":"Dipak","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":77,"m":78},{"i":83,"n":"Mina","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":77,"m":78},{"i":84,"n":"Upendra","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":75,"m":76},{"i":85,"n":"Sanjukta","g":"f","l":0,"f":"","ms":"Married","pl":"Puri","ed":"","jb":"","nt":"","s":84},{"i":86,"n":"Kunu","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":84,"m":85},{"i":87,"n":"Golden","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":84,"m":85},{"i":88,"n":"Sarita","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":84,"m":85},{"i":89,"n":"Godabari","g":"m","l":0,"f":"","ms":"Married","pl":"Patnagada","ed":"","jb":"","nt":"adopted","p":75,"m":76},{"i":90,"n":"Soumitri","g":"m","l":0,"f":"","ms":"Married","pl":"Patnagada","ed":"","jb":"","nt":"","p":75,"m":76},{"i":91,"n":"Girija","g":"f","l":0,"f":"","ms":"Married","pl":"Berhampur","ed":"","jb":"","nt":"","s":90},{"i":92,"n":"Mithun","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":90,"m":91},{"i":93,"n":"Swopna","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":90,"m":91},{"i":94,"n":"Sandhya","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":90,"m":91},{"i":95,"n":"Purnamasi","g":"f","l":0,"f":"","ms":"Married","pl":"Polosora","ed":"","jb":"","nt":"","p":75,"m":76},{"i":96,"n":"Sarojini","g":"f","l":0,"f":"","ms":"Married","pl":"Burla","ed":"","jb":"","nt":"","p":75,"m":76},{"i":97,"n":"Ranjan","g":"f","l":0,"f":"","ms":"Married","pl":"Belaguntha","ed":"","jb":"","nt":"","p":75,"m":76},{"i":98,"n":"Baijayanti","g":"f","l":0,"f":"","ms":"Married","pl":"Bhubaneswar","ed":"","jb":"","nt":"","p":75,"m":76},{"i":99,"n":"Panchali","g":"f","l":0,"f":"","ms":"Married","pl":"Kot Pahad","ed":"","jb":"","nt":"","p":75,"m":76},{"i":100,"n":"Dina Bandhu","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":44,"m":45},{"i":101,"n":"Moti","g":"f","l":0,"f":"","ms":"Married","pl":"Titlagarh","ed":"","jb":"","nt":"","s":100},{"i":102,"n":"Kishore","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":100,"m":101},{"i":103,"n":"Saila Bala","g":"f","l":0,"f":"","ms":"Married","pl":"Nandighor","ed":"","jb":"","nt":"","s":102},{"i":104,"n":"Kanehya","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":102,"m":103},{"i":105,"n":"Rekha","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":102,"m":103},{"i":106,"n":"Niki","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":102,"m":103},{"i":107,"n":"Basant Kumar","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":100,"m":101},{"i":108,"n":"Sumati","g":"f","l":0,"f":"","ms":"Married","pl":"Tikrapara","ed":"","jb":"","nt":"","s":107},{"i":109,"n":"Siken","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":107,"m":108},{"i":110,"n":"Krishna","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":107,"m":108},{"i":111,"n":"Manjari","g":"f","l":0,"f":"","ms":"Married","pl":"Gopalpur","ed":"","jb":"","nt":"","p":100,"m":101},{"i":112,"n":"Krupa Sindhu","g":"m","l":1,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":44,"m":45},{"i":113,"n":"Beti Khai","g":"f","l":0,"f":"","ms":"Married","pl":"Patnagada","ed":"","jb":"","nt":"","s":112},{"i":114,"n":"Suresh","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":112,"m":113},{"i":115,"n":"Kaanehya","g":"f","l":0,"f":"","ms":"Married","pl":"Brahman Padar","ed":"","jb":"","nt":"","s":114},{"i":116,"n":"Sawan","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":114,"m":115},{"i":117,"n":"Sini","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":114,"m":115},{"i":118,"n":"Prasant","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":112,"m":113},{"i":119,"n":"Pooja","g":"f","l":0,"f":"","ms":"Married","pl":"Aska","ed":"","jb":"","nt":"","s":118},{"i":120,"n":"Son","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"name not recorded","p":118,"m":119},{"i":121,"n":"Kanchan","g":"f","l":0,"f":"","ms":"Married","pl":"Aska","ed":"","jb":"","nt":"","p":112,"m":113},{"i":122,"n":"Sulochana","g":"f","l":0,"f":"","ms":"Married","pl":"Banpur","ed":"","jb":"","nt":"","p":112,"m":113},{"i":123,"n":"Satya Bhama","g":"f","l":0,"f":"","ms":"Married","pl":"Bhubaneswar","ed":"","jb":"","nt":"","p":112,"m":113},{"i":124,"n":"Sabita","g":"f","l":0,"f":"","ms":"Married","pl":"Banpur","ed":"","jb":"","nt":"","p":112,"m":113},{"i":125,"n":"Pramila","g":"f","l":0,"f":"","ms":"Married","pl":"Tangi","ed":"","jb":"","nt":"","p":112,"m":113},{"i":126,"n":"Soudamini","g":"f","l":0,"f":"","ms":"Married","pl":"…npur (cut off in scan)","ed":"","jb":"","nt":"","p":112,"m":113},{"i":127,"n":"Mrutanjaya","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":44,"m":45},{"i":128,"n":"Kantama","g":"f","l":0,"f":"","ms":"Married","pl":"Madhyakhanda","ed":"","jb":"","nt":"","s":127},{"i":129,"n":"Janardan","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":127,"m":128},{"i":130,"n":"Sabita","g":"f","l":0,"f":"","ms":"Married","pl":"Aska","ed":"","jb":"","nt":"","s":129},{"i":131,"n":"Sonu","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":129,"m":130},{"i":132,"n":"Banti","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":129,"m":130},{"i":133,"n":"Tilotoma","g":"f","l":0,"f":"","ms":"Married","pl":"Nayagarh","ed":"","jb":"","nt":"","p":127,"m":128},{"i":134,"n":"Kalyani","g":"f","l":0,"f":"","ms":"Married","pl":"Bargarh","ed":"","jb":"","nt":"","p":127,"m":128},{"i":135,"n":"Brinda Bati","g":"f","l":0,"f":"","ms":"Married","pl":"Hinjlicut","ed":"","jb":"","nt":"","p":127,"m":128},{"i":136,"n":"Basanti","g":"f","l":0,"f":"","ms":"Married","pl":"Odagaon","ed":"","jb":"","nt":"","p":127,"m":128},{"i":137,"n":"Radha Mani","g":"f","l":0,"f":"","ms":"Married","pl":"Patnagada","ed":"","jb":"","nt":"","p":44,"m":45},{"i":138,"n":"Annapurna","g":"f","l":0,"f":"","ms":"Married","pl":"Patnagada","ed":"","jb":"","nt":"","p":44,"m":45},{"i":139,"n":"Padmabati","g":"f","l":1,"f":"","ms":"Married","pl":"Patrapur","ed":"","jb":"","nt":"","p":44,"m":45},{"i":140,"n":"Rengaya","g":"m","l":1,"f":"","ms":"Unmarried","pl":"Binika","ed":"","jb":"","nt":"","p":3,"m":4},{"i":141,"n":"Vimaya","g":"m","l":1,"f":"","ms":"Unmarried","pl":"Binika","ed":"","jb":"","nt":"","p":3,"m":4},{"i":142,"n":"Narsu","g":"m","l":1,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":3,"m":4},{"i":143,"n":"Ajji","g":"f","l":1,"f":"","ms":"Married","pl":"Yuba","ed":"","jb":"","nt":"","s":142},{"i":144,"n":"Somanath","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":142,"m":143},{"i":145,"n":"Kameswari","g":"f","l":0,"f":"","ms":"Married","pl":"Bar Gaon","ed":"","jb":"","nt":"","s":144},{"i":146,"n":"Birendra","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":144,"m":145},{"i":147,"n":"Kasturi","g":"f","l":0,"f":"","ms":"Married","pl":"Rourkela","ed":"","jb":"","nt":"","s":146},{"i":148,"n":"Devanand","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":144,"m":145},{"i":149,"n":"Tuni","g":"f","l":0,"f":"","ms":"Married","pl":"Phulbani","ed":"","jb":"","nt":"","s":148},{"i":150,"n":"Son","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"name not recorded","p":148,"m":149},{"i":151,"n":"Sanjiv","g":"m","l":0,"f":"","ms":"Unmarried","pl":"Binika","ed":"","jb":"","nt":"","p":144,"m":145},{"i":152,"n":"Jagya Seni","g":"f","l":0,"f":"","ms":"Married","pl":"Yuba","ed":"","jb":"","nt":"","p":144,"m":145},{"i":153,"n":"Puspanjali","g":"f","l":0,"f":"","ms":"Married","pl":"Dashapalla","ed":"","jb":"","nt":"","p":144,"m":145},{"i":154,"n":"Panchanan","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":142,"m":143},{"i":155,"n":"Sabitri","g":"f","l":0,"f":"","ms":"Married","pl":"Yuba","ed":"","jb":"","nt":"","s":154},{"i":156,"n":"Ashok","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":154,"m":155},{"i":157,"n":"Yamuna","g":"f","l":0,"f":"","ms":"Married","pl":"Patnagada","ed":"","jb":"","nt":"","s":156},{"i":158,"n":"Amit","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":156,"m":157},{"i":159,"n":"Aliva","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":156,"m":157},{"i":160,"n":"Anjana","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":156,"m":157},{"i":161,"n":"Ganesh","g":"m","l":0,"f":"","ms":"Married","pl":"Binika","ed":"","jb":"","nt":"","p":154,"m":155},{"i":162,"n":"Rita","g":"f","l":0,"f":"","ms":"Married","pl":"Khariaguda","ed":"","jb":"","nt":"","s":161},{"i":163,"n":"Amruta","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":161,"m":162},{"i":164,"n":"Chandini","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":161,"m":162},{"i":165,"n":"Tapaswini","g":"f","l":0,"f":"","ms":"Married","pl":"Puri","ed":"","jb":"","nt":"","p":154,"m":155},{"i":166,"n":"Siriama","g":"f","l":0,"f":"","ms":"Married","pl":"Patnagada","ed":"","jb":"","nt":"","p":142,"m":143},{"i":167,"n":"Phula Bati","g":"f","l":0,"f":"","ms":"Married","pl":"Patnagada","ed":"","jb":"","nt":"","p":142,"m":143},{"i":168,"n":"Sitama","g":"f","l":1,"f":"","ms":"Married","pl":"Berhampur","ed":"","jb":"","nt":"","p":3,"m":4},{"i":169,"n":"Jagannath","g":"m","l":1,"f":"","ms":"Married","pl":"Tandipur","ed":"","jb":"","nt":"","p":1,"m":2},{"i":170,"n":"Sayama","g":"f","l":1,"f":"","ms":"Married","pl":"","ed":"","jb":"","nt":"","s":169},{"i":171,"n":"Narayan Rao","g":"m","l":1,"f":"","ms":"Married","pl":"Tandipur","ed":"","jb":"","nt":"adopted","p":169,"m":170},{"i":172,"n":"Annapurna","g":"f","l":1,"f":"","ms":"Married","pl":"Patrapur","ed":"","jb":"","nt":"","s":171},{"i":173,"n":"Lachhana","g":"m","l":1,"f":"","ms":"Married","pl":"Patrapur","ed":"Primary","jb":"Grocery, contracting","nt":"","p":171,"m":172},{"i":174,"n":"Sundariama","g":"f","l":0,"f":"","ms":"Married","pl":"Patrapur","ed":"Primary","jb":"Housewife","nt":"","s":173},{"i":175,"n":"Subarao","g":"m","l":0,"f":"","ms":"Married","pl":"Patrapur","ed":"Under matric","jb":"Hotel, rice and flour mill","nt":"","p":173,"m":174},{"i":176,"n":"Sabitri","g":"f","l":0,"f":"","ms":"Married","pl":"Naryanpur","ed":"Primary","jb":"Housewife","nt":"","s":175},{"i":177,"n":"Anadi","g":"m","l":0,"f":"","ms":"Married","pl":"Patrapur","ed":"Matric","jb":"Iron hardware, cement, paints","nt":"","p":175,"m":176},{"i":178,"n":"Mamta","g":"f","l":0,"f":"","ms":"Married","pl":"Balipadar","ed":"Under matric","jb":"Housewife","nt":"","s":177},{"i":179,"n":"Asman","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"L.K.G.","jb":"Student","nt":"","p":177,"m":178},{"i":180,"n":"Niranjan","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"B.A","jb":"Building materials, Konark Asbestos","nt":"","p":175,"m":176},{"i":181,"n":"Chidananda","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"B.Sc (Hons), PGDCSA","jb":"Computer professional","nt":"","p":175,"m":176},{"i":182,"n":"Annapurna","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"+2 Arts","jb":"","nt":"","p":175,"m":176},{"i":183,"n":"Tripati","g":"m","l":0,"f":"","ms":"Married","pl":"Patrapur","ed":"Under matric","jb":"Medicine","nt":"","p":173,"m":174},{"i":184,"n":"Bharati","g":"f","l":0,"f":"","ms":"Married","pl":"Berhampur","ed":"Primary","jb":"Housewife, ice candy","nt":"","s":183},{"i":185,"n":"Chittaranjan","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"B.Pharma","jb":"Medicine","nt":"","p":183,"m":184},{"i":186,"n":"Sunita","g":"f","l":0,"f":"","ms":"Married","pl":"Padmanabhpur","ed":"Under matric","jb":"Housewife","nt":"","p":183,"m":184},{"i":187,"n":"Janaki","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"Under matric","jb":"","nt":"","p":183,"m":184},{"i":188,"n":"Sachidanand","g":"m","l":0,"f":"","ms":"Married","pl":"Patrapur","ed":"Under matric","jb":"V.L.W. (govt. employee)","nt":"","p":173,"m":174},{"i":189,"n":"Mala","g":"f","l":0,"f":"","ms":"Married","pl":"Tandipur","ed":"Primary","jb":"Housewife","nt":"","s":188},{"i":190,"n":"Dinabandhu","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"+2 Arts","jb":"Student","nt":"","p":188,"m":189},{"i":191,"n":"Santosh","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"High school","jb":"Student","nt":"","p":188,"m":189},{"i":192,"n":"Suresh","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"High school","jb":"Student","nt":"","p":188,"m":189},{"i":193,"n":"Devaki","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"Primary","jb":"Student","nt":"","p":188,"m":189},{"i":194,"n":"Alekh","g":"m","l":0,"f":"","ms":"Married","pl":"Patrapur","ed":"Under matric","jb":"Grocery","nt":"","p":173,"m":174},{"i":195,"n":"Bharati","g":"f","l":0,"f":"","ms":"Married","pl":"Chikiti Pentho","ed":"Under matric","jb":"Housewife","nt":"","s":194},{"i":196,"n":"Divyajyoti","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"Under matric","jb":"","nt":"","p":194,"m":195},{"i":197,"n":"Mahima","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"High school","jb":"Student","nt":"","p":194,"m":195},{"i":198,"n":"Gayatri","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"High school","jb":"Student","nt":"","p":194,"m":195},{"i":199,"n":"Sakuntala","g":"f","l":0,"f":"","ms":"Married","pl":"Manikpur","ed":"Primary","jb":"Housewife","nt":"","p":173,"m":174},{"i":200,"n":"Droupadi","g":"f","l":0,"f":"","ms":"Married","pl":"Patrapur","ed":"Primary","jb":"Housewife","nt":"","p":173,"m":174},{"i":201,"n":"Kumari","g":"f","l":1,"f":"","ms":"Married","pl":"Patrapur","ed":"Primary","jb":"Housewife","nt":"","p":173,"m":174},{"i":202,"n":"Kamaraju","g":"m","l":1,"f":"","ms":"Married","pl":"Tandipur","ed":"Primary","jb":"Business","nt":"","p":171,"m":172},{"i":203,"n":"Kannama","g":"f","l":1,"f":"","ms":"Married","pl":"Patrapur","ed":"Primary","jb":"Housewife","nt":"1st wife","s":202},{"i":204,"n":"Kantama","g":"f","l":1,"f":"","ms":"Married","pl":"Berhampur","ed":"Primary","jb":"Housewife","nt":"2nd wife","s":202},{"i":205,"n":"Bhaskar","g":"m","l":0,"f":"P Bhaskar Rao Subudhi","ms":"Married","pl":"Bhubaneswar","ed":"M.E","jb":"Grocery, brick industry","nt":"son of Kannama","p":202,"m":203},{"i":206,"n":"Haima","g":"f","l":1,"f":"","ms":"Married","pl":"Patrapur","ed":"Primary","jb":"Housewife","nt":"","s":205},{"i":207,"n":"Tripati","g":"m","l":0,"f":"","ms":"Married","pl":"Bhubaneswar","ed":"I.A","jb":"Grocery door supply","nt":"","p":205,"m":206},{"i":208,"n":"Bhagyalata","g":"f","l":0,"f":"","ms":"Married","pl":"Digapahandi","ed":"Under matric","jb":"Housewife","nt":"","s":207},{"i":209,"n":"Bijaya Laxmi","g":"f","l":0,"f":"","ms":"Married","pl":"Digapahandi","ed":"Under matric","jb":"Housewife","nt":"","p":205,"m":206},{"i":210,"n":"Anjan","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":205,"m":206},{"i":211,"n":"Babula","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"+3 Arts","jb":"Student","nt":"","p":205,"m":206},{"i":212,"n":"Babita","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"+3 Arts","jb":"Student","nt":"","p":205,"m":206},{"i":213,"n":"Mohan","g":"m","l":0,"f":"","ms":"Married","pl":"Berhampur","ed":"B.A","jb":"Baba Ketaki Masala","nt":"","p":202,"m":204},{"i":214,"n":"Sarojini","g":"f","l":0,"f":"","ms":"Married","pl":"Mundamarai","ed":"M.E","jb":"Housewife","nt":"","s":213},{"i":215,"n":"Dipti","g":"f","l":0,"f":"","ms":"Married","pl":"Chikiti","ed":"+2 Arts","jb":"Housewife","nt":"","p":213,"m":214},{"i":216,"n":"Trupti","g":"f","l":0,"f":"","ms":"Married","pl":"","ed":"+3 Arts","jb":"Housewife","nt":"","p":213,"m":214},{"i":217,"n":"Prapti","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"+2 Science","jb":"Student","nt":"","p":213,"m":214},{"i":218,"n":"Devendra","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"Public school","jb":"Student","nt":"","p":213,"m":214},{"i":219,"n":"Arati","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"Public school","jb":"Student","nt":"","p":213,"m":214},{"i":220,"n":"Lusi","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"Public school","jb":"Student","nt":"","p":213,"m":214},{"i":221,"n":"Ramendra","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"Public school","jb":"Student","nt":"","p":213,"m":214},{"i":222,"n":"Prakash","g":"m","l":0,"f":"","ms":"Married","pl":"Tandipur","ed":"B.A","jb":"Grocery, transport","nt":"","p":202,"m":204},{"i":223,"n":"Kantama","g":"f","l":0,"f":"","ms":"Married","pl":"Tandipur","ed":"M.E","jb":"Housewife","nt":"","s":222},{"i":224,"n":"Sanjay","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"Matric","jb":"Transport","nt":"","p":222,"m":223},{"i":225,"n":"Anita","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"Matric","jb":"","nt":"","p":222,"m":223},{"i":226,"n":"Sunita","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"School","jb":"Student","nt":"","p":222,"m":223},{"i":227,"n":"Koti","g":"m","l":0,"f":"","ms":"Married","pl":"Berhampur","ed":"B.A, B.Ed.","jb":"Head teacher, Govt. M.E. School","nt":"","p":202,"m":204},{"i":228,"n":"Laxmikantama","g":"f","l":0,"f":"","ms":"Married","pl":"Berhampur","ed":"Under matric","jb":"Housewife","nt":"","s":227},{"i":229,"n":"Nachiketa","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"Public school","jb":"Student","nt":"","p":227,"m":228},{"i":230,"n":"Debajani","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"Public school","jb":"Student","nt":"","p":227,"m":228},{"i":231,"n":"Chandini","g":"m","l":0,"f":"","ms":"Married","pl":"Berhampur","ed":"I.A","jb":"Siva Masala, Jayaguru curry powder","nt":"","p":202,"m":204},{"i":232,"n":"Gayatri","g":"f","l":0,"f":"","ms":"Married","pl":"Balangir","ed":"Matric","jb":"Housewife","nt":"","s":231},{"i":233,"n":"Devajyoti","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"De Paul School","jb":"Student","nt":"","p":231,"m":232},{"i":234,"n":"Vanashri","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"De Paul School","jb":"Student","nt":"","p":231,"m":232},{"i":235,"n":"Prasad","g":"m","l":0,"f":"Paidishetty Prasad Rao Subudhi","ms":"Married","pl":"Berhampur","ed":"M.Sc.","jb":"DFO (Retd.)","nt":"","p":202,"m":204},{"i":236,"n":"Sabita","g":"f","l":0,"f":"","ms":"Married","pl":"Balipadar","ed":"I.A","jb":"Housewife","nt":"","s":235},{"i":237,"n":"Jaideep","g":"m","l":0,"f":"Jaideep Subudhi","ms":"Unmarried","pl":"","ed":"LL. M.","jb":"Advocate","nt":"Spelt Jayadip in the book","p":235,"m":236},{"i":238,"n":"Krishna","g":"m","l":0,"f":"","ms":"Married","pl":"Berhampur","ed":"Under matric","jb":"Konark Industries (spices)","nt":"Addressed as Dada (Odia) / Chinnanna (Telugu); younger brother of Prasad","p":202,"m":204,"odia":"Dada","relAge":{"235":"younger"},"kt":{"237":"Chinnanna"}},{"i":239,"n":"Indira","g":"f","l":0,"f":"","ms":"Married","pl":"Berhampur","ed":"B.A, B.Ed.","jb":"Housewife","nt":"","s":238},{"i":240,"n":"Priyasa","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":238,"m":239},{"i":241,"n":"Kasturi","g":"f","l":0,"f":"","ms":"Married","pl":"Jarada","ed":"Primary","jb":"Housewife","nt":"","p":202,"m":204},{"i":242,"n":"Bhagyam","g":"f","l":0,"f":"","ms":"Married","pl":"Patrapur","ed":"M.E","jb":"Housewife","nt":"","p":202,"m":204},{"i":243,"n":"Venketratna","g":"m","l":1,"f":"","ms":"Married","pl":"Tandipur","ed":"","jb":"","nt":"","p":171,"m":172},{"i":244,"n":"Saraswati","g":"f","l":1,"f":"","ms":"Married","pl":"Jagannathpur","ed":"","jb":"","nt":"","s":243},{"i":245,"n":"Narsinghulu","g":"m","l":0,"f":"","ms":"Married","pl":"Tikiri","ed":"","jb":"","nt":"","p":243,"m":244},{"i":246,"n":"Sabitri","g":"f","l":0,"f":"","ms":"Married","pl":"Manikpur","ed":"","jb":"","nt":"","s":245},{"i":247,"n":"Sujata","g":"f","l":0,"f":"","ms":"Married","pl":"Tikiri","ed":"","jb":"","nt":"","p":245,"m":246},{"i":248,"n":"Simanchal","g":"m","l":0,"f":"","ms":"Married","pl":"Tikiri","ed":"","jb":"","nt":"","p":245,"m":246},{"i":249,"n":"Maheswari","g":"f","l":0,"f":"","ms":"Married","pl":"Tikiri","ed":"","jb":"","nt":"","p":245,"m":246},{"i":250,"n":"Jagannath","g":"m","l":0,"f":"","ms":"Married","pl":"Tikiri","ed":"","jb":"","nt":"","p":245,"m":246},{"i":251,"n":"Santosh","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":245,"m":246},{"i":252,"n":"Renu","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":245,"m":246},{"i":253,"n":"Sarada","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":245,"m":246},{"i":254,"n":"Mamata","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":245,"m":246},{"i":255,"n":"Dandasi","g":"m","l":0,"f":"","ms":"Married","pl":"Bhubaneswar","ed":"","jb":"","nt":"","p":243,"m":244},{"i":256,"n":"Bhanumati","g":"f","l":0,"f":"","ms":"Married","pl":"Surangi","ed":"","jb":"","nt":"","s":255},{"i":257,"n":"Gobinda","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":255,"m":256},{"i":258,"n":"Sunil","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":255,"m":256},{"i":259,"n":"Mangama","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":255,"m":256},{"i":260,"n":"Narayan Rao","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":255,"m":256},{"i":261,"n":"Sabitri","g":"f","l":0,"f":"","ms":"Married","pl":"Berhampur","ed":"","jb":"","nt":"","p":243,"m":244},{"i":262,"n":"Kumari","g":"f","l":0,"f":"","ms":"Married","pl":"Harada Mara","ed":"","jb":"","nt":"","p":243,"m":244},{"i":263,"n":"Jagadamba","g":"f","l":0,"f":"","ms":"Married","pl":"Sunabeda","ed":"","jb":"","nt":"","p":243,"m":244},{"i":264,"n":"Jyoti","g":"f","l":0,"f":"","ms":"Married","pl":"Tandipur","ed":"","jb":"","nt":"","p":243,"m":244},{"i":265,"n":"Apana","g":"m","l":0,"f":"","ms":"Married","pl":"Bhubaneswar","ed":"Primary","jb":"Hotel, cycle hospital","nt":"","p":171,"m":172},{"i":266,"n":"Ratnam","g":"f","l":1,"f":"","ms":"Married","pl":"Altara","ed":"Primary","jb":"Housewife","nt":"","s":265},{"i":267,"n":"Narsingulu","g":"m","l":0,"f":"","ms":"Married","pl":"Bhubaneswar","ed":"High school","jb":"OSEB employee","nt":"","p":265,"m":266},{"i":268,"n":"Kasturi","g":"f","l":0,"f":"","ms":"Married","pl":"Antarpada","ed":"High school","jb":"Housewife","nt":"","s":267},{"i":269,"n":"Muna","g":"","l":0,"f":"","ms":"Unmarried","pl":"","ed":"High school","jb":"Student","nt":"","p":267,"m":268},{"i":270,"n":"Tuna","g":"","l":0,"f":"","ms":"Unmarried","pl":"","ed":"High school","jb":"Student","nt":"","p":267,"m":268},{"i":271,"n":"Kuna","g":"","l":0,"f":"","ms":"Unmarried","pl":"","ed":"High school","jb":"Student","nt":"","p":267,"m":268},{"i":272,"n":"Rina","g":"","l":0,"f":"","ms":"Unmarried","pl":"","ed":"High school","jb":"Student","nt":"","p":267,"m":268},{"i":273,"n":"Lokesh","g":"m","l":0,"f":"","ms":"Married","pl":"Bhubaneswar","ed":"High school","jb":"Hotel","nt":"","p":265,"m":266},{"i":274,"n":"S. Kumari","g":"f","l":0,"f":"Saroj Kumari","ms":"Married","pl":"Gopalpur","ed":"High school","jb":"Housewife","nt":"","s":273},{"i":275,"n":"Bijayalaxmi","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"High school","jb":"Student","nt":"","p":273,"m":274},{"i":276,"n":"Ranjan","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"High school","jb":"Student","nt":"","p":273,"m":274},{"i":277,"n":"Santoshi","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"High school","jb":"Student","nt":"","p":273,"m":274},{"i":278,"n":"Sasmita","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":273,"m":274},{"i":279,"n":"Sankar","g":"m","l":0,"f":"","ms":"Married","pl":"Bhubaneswar","ed":"High school","jb":"Grocery","nt":"","p":265,"m":266},{"i":280,"n":"Gita","g":"f","l":0,"f":"","ms":"Married","pl":"Chikiti","ed":"High school","jb":"Housewife","nt":"","s":279},{"i":281,"n":"Sanjukta","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"High school","jb":"Housewife","nt":"","p":279,"m":280},{"i":282,"n":"Sudama","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"High school","jb":"Student","nt":"","p":279,"m":280},{"i":283,"n":"Prakash","g":"m","l":0,"f":"","ms":"Married","pl":"Bhubaneswar","ed":"High school","jb":"Hotel","nt":"","p":265,"m":266},{"i":284,"n":"Hara Devi","g":"f","l":0,"f":"","ms":"Married","pl":"Pailipara","ed":"High school","jb":"Housewife","nt":"Also spelt Hira Devi","s":283},{"i":285,"n":"Rajesh","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"Public school","jb":"Student","nt":"","p":283,"m":284},{"i":286,"n":"Rakesh","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"Public school","jb":"Student","nt":"","p":283,"m":284},{"i":287,"n":"Rama Rao","g":"m","l":0,"f":"","ms":"Married","pl":"Bhubaneswar","ed":"High school","jb":"Cycle hospital","nt":"","p":265,"m":266},{"i":288,"n":"Susuma","g":"f","l":0,"f":"","ms":"Married","pl":"Seragada","ed":"+2 Arts","jb":"Housewife","nt":"","s":287},{"i":289,"n":"Rajsekhar","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":287,"m":288},{"i":290,"n":"Rasmi","g":"f","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"Spelt Resma in the education table","p":287,"m":288},{"i":291,"n":"Lingaraj","g":"m","l":0,"f":"","ms":"Married","pl":"Bhubaneswar","ed":"High school","jb":"Vehicle spare parts","nt":"","p":265,"m":266},{"i":292,"n":"Roja","g":"f","l":0,"f":"Roja Kumari","ms":"Married","pl":"Maribadu","ed":"High school","jb":"Housewife","nt":"","s":291},{"i":293,"n":"Suresh","g":"m","l":0,"f":"","ms":"Unmarried","pl":"","ed":"","jb":"","nt":"","p":291,"m":292},{"i":294,"n":"Sarashati","g":"f","l":0,"f":"","ms":"Married","pl":"Chikiti","ed":"Primary","jb":"Housewife","nt":"","p":265,"m":266},{"i":295,"n":"Kasturi","g":"f","l":0,"f":"","ms":"Married","pl":"Kholi","ed":"Primary","jb":"Housewife","nt":"","p":265,"m":266},{"i":296,"n":"Chandralekha","g":"f","l":0,"f":"","ms":"Married","pl":"Balangir","ed":"Primary","jb":"Housewife","nt":"","p":265,"m":266},{"i":297,"n":"Sriramulu","g":"m","l":0,"f":"","ms":"Married","pl":"Patrapur","ed":"Primary","jb":"Ayurvedic clinic","nt":"","p":171,"m":172},{"i":298,"n":"Sakuntala","g":"f","l":0,"f":"","ms":"Married","pl":"Turubudi","ed":"Primary","jb":"Housewife","nt":"","s":297},{"i":299,"n":"Bharati","g":"f","l":0,"f":"","ms":"Unmarried","pl":"Patrapur","ed":"Under matric","jb":"","nt":"","p":297,"m":298},{"i":300,"n":"Gita","g":"f","l":0,"f":"","ms":"Married","pl":"Bhanjanagar","ed":"Under matric","jb":"Housewife","nt":"","p":297,"m":298},{"i":301,"n":"Devendra","g":"m","l":0,"f":"","ms":"Unmarried","pl":"Patrapur","ed":"Under matric","jb":"Stationery and pan","nt":"","p":297,"m":298},{"i":302,"n":"Surendra","g":"m","l":0,"f":"","ms":"Unmarried","pl":"Patrapur","ed":"Matric","jb":"Stationery and pan","nt":"","p":297,"m":298},{"i":303,"n":"Puspanjali","g":"f","l":0,"f":"","ms":"Married","pl":"Baulajhuli","ed":"Under matric","jb":"Housewife","nt":"","p":297,"m":298},{"i":304,"n":"Kannama","g":"f","l":1,"f":"","ms":"Married","pl":"Manikapur","ed":"","jb":"","nt":"","p":171,"m":172},{"i":305,"n":"Santama","g":"f","l":1,"f":"Patamu Santamu","ms":"Married","pl":"Chikiti Pentho","ed":"","jb":"","nt":"","p":171,"m":172},{"i":306,"n":"Sridevi","g":"f","l":1,"f":"","ms":"Married","pl":"Rajapur (Digapahandi)","ed":"","jb":"","nt":"","p":171,"m":172},{"i":307,"n":"Kantama","g":"f","l":1,"f":"","ms":"Married","pl":"Khariaguda","ed":"","jb":"","nt":"","p":171,"m":172},{"i":308,"n":"P Kureshu","g":"m","l":1,"f":"Patamu Kureshu Subudhi","ms":"","pl":"Chikiti Pentho","ed":"","jb":"","nt":"","p":305},{"i":309,"n":"P Ramarao","g":"m","l":0,"f":"","ms":"","pl":"","ed":"","jb":"","nt":"","p":308,"kt":{"237":"Bawa (elder)"}},{"i":310,"n":"P Gitanjali","g":"f","l":0,"f":"","ms":"Married","pl":"","ed":"","jb":"","nt":"","s":309,"kt":{"237":"Akka (elder)"}},{"i":311,"n":"Prithviraj","g":"m","l":0,"f":"","ms":"","pl":"1989, Bengaluru","by":1989,"ed":"","jb":"Engineer","nt":"","p":309,"m":310},{"i":312,"n":"N Bhanumati","g":"f","l":0,"f":"Narayinishinti Bhanumati Chaudhury","ms":"","pl":"","ed":"","jb":"","nt":"","p":308},{"i":313,"n":"N Chandtasekhar","g":"m","l":0,"f":"","ms":"Married","pl":"","ed":"","jb":"","nt":"","s":312},{"i":314,"n":"P Nageswar","g":"m","l":0,"f":"","ms":"Married","pl":"","ed":"","jb":"","nt":"","p":308},{"i":315,"n":"Bobby Akka","g":"f","l":0,"f":"","ms":"Married","pl":"","ed":"","jb":"","nt":"Daughter of P Bhaskar Rao Subudhi; married P Nageswar","s":314,"bp":205,"kt":{"237":"Akka (elder)"}},{"i":316,"n":"P Tejeswar Rao","g":"m","l":1,"f":"","ms":"","pl":"","ed":"","jb":"","nt":"","p":308},{"i":317,"n":"E Kuni","g":"f","l":0,"f":"Epari Kuni","ms":"","pl":"","ed":"","jb":"","nt":"","p":308},{"i":318,"n":"E Balraju","g":"m","l":0,"f":"","ms":"Married","pl":"","ed":"","jb":"","nt":"","s":317},{"i":319,"n":"Chandragupta","g":"m","l":0,"f":"","ms":"","pl":"1996","by":1996,"ed":"","jb":"CA","nt":"","p":309,"m":310}]}</script>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const embeddedData=JSON.parse($('data').textContent);
+
+let baseD=clone(embeddedData);
+try{
+  const sb=JSON.parse(localStorage.ft_base||'null');
+  if(sb&&Array.isArray(sb.people))baseD=sb;
+}catch(e){}
+
+let D=clone(baseD);
+try{
+  const sd=JSON.parse(localStorage.ft||'null');
+  if(sd&&Array.isArray(sd.people)&&sd.v>=baseD.v)D=sd;
+}catch(e){}
+
+let owner=false,edit=false,cur=null,open=null,fromId=237,toId=238;
+let undoStack=[],redoStack=[],MAX_UNDO=30;
+let liveSyncStatus='embedded',liveLoadedAt=null,pendingLiveData=null;
+
+const DEFAULT_PREFS={
+  showRelations:false,refId:237,mode:'all',
+  cats:{direct:true,uncles:true,siblings:true,cross:true,extended:false},
+  showTeluguScript:false,showOdia:true,showCrossRefs:true,
+  peopleCols:{by:true,telugu:true,script:false,odia:true,english:false},
+  peopleFilter:'all'
+};
+let prefs=clone(DEFAULT_PREFS);
+try{
+  const sprefs=JSON.parse(localStorage.ftPrefs||'{}');
+  prefs={...DEFAULT_PREFS,...sprefs,cats:{...DEFAULT_PREFS.cats,...(sprefs.cats||{})},peopleCols:{...DEFAULT_PREFS.peopleCols,...(sprefs.peopleCols||{})}};
+}catch(e){}
+const savePrefs=()=>{try{localStorage.ftPrefs=JSON.stringify(prefs)}catch(e){}};
+
+const byId=(i,arr=D.people)=>arr.find(p=>p.i===i);
+const sp=p=>p?D.people.filter(x=>x.s===p.i):[];
+const kids=p=>p?D.people.filter(x=>x.p===p.i):[];
+const birthKids=p=>p?D.people.filter(x=>x.bp===p.i):[];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const toast=msg=>{const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('show'),2600)};
+const full=p=>p.f||(p.s&&byId(p.s)?p.n+', '+(p.g==='f'?'wife':'husband')+' of '+byId(p.s).n:p.g==='f'?p.n+' (born Paidishetty Subudhi)':'Paidishetty '+p.n+' Subudhi');
+const sexNum=p=>p.g==='m'?0:p.g==='f'?1:null;
+const ord=n=>n===1?'1st':n===2?'2nd':n===3?'3rd':n+'th';
+const validYear=y=>{const n=Number(y);return Number.isInteger(n)&&n>=1800&&n<=2027?n:null};
+const utf8ToB64=str=>{let bin='';new TextEncoder().encode(str).forEach(b=>bin+=String.fromCharCode(b));return btoa(bin)};
+const b64ToUtf8=b64=>{const bin=atob(b64.replace(/\s/g,'')),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes)};
+
+// =========================================================================
+// GITHUB CONFIG & TOKEN STORAGE (NEVER EMBEDDED IN HTML OR data.json)
+// =========================================================================
+function getGhConfig(){
+  return{
+    repo:localStorage.gh_repo||'',
+    branch:localStorage.gh_branch||'main',
+    tokenStore:localStorage.gh_tok_store||'session',
+    token:localStorage.gh_tok_store==='local'?(localStorage.getItem('gh_tok')||''):(sessionStorage.getItem('gh_tok')||'')
+  };
+}
+function saveGhConfig({repo,branch,token,tokenStore}){
+  if(repo!==undefined)localStorage.gh_repo=repo.trim();
+  if(branch!==undefined)localStorage.gh_branch=branch.trim()||'main';
+  if(tokenStore!==undefined){
+    localStorage.gh_tok_store=tokenStore;
+    if(tokenStore==='session')localStorage.removeItem('gh_tok');
+    else sessionStorage.removeItem('gh_tok');
+  }
+  const st=(tokenStore||localStorage.gh_tok_store||'session')==='local'?localStorage:sessionStorage;
+  if(token!==undefined){
+    if(token.trim())st.setItem('gh_tok',token.trim());
+    else st.removeItem('gh_tok');
+  }
+}
+function clearGhToken(){
+  sessionStorage.removeItem('gh_tok');
+  localStorage.removeItem('gh_tok');
+}
+
+// =========================================================================
+// DIFF ENGINE & UNDO/REDO STACK
+// =========================================================================
+function normPerson(p){
+  const o={};
+  Object.keys(p).sort().forEach(k=>{
+    const v=p[k];
+    if(v===undefined||v===null||v===''||v===false)return;
+    o[k]=v;
+  });
+  return JSON.stringify(o);
+}
+function computeDiff(oldD,newD){
+  const oldMap=new Map((oldD?.people||[]).map(p=>[p.i,p]));
+  const newMap=new Map((newD?.people||[]).map(p=>[p.i,p]));
+  const added=[],edited=[],deleted=[];
+  for(const [id,np] of newMap){
+    if(!oldMap.has(id))added.push(np);
+    else if(normPerson(oldMap.get(id))!==normPerson(np))edited.push(np);
+  }
+  for(const [id,op] of oldMap){
+    if(!newMap.has(id))deleted.push(op);
+  }
+  return{added,edited,deleted,total:added.length+edited.length+deleted.length};
+}
+function diffSummaryHtml(diff){
+  if(!diff.total)return'<p class="g" style="margin:0">No differences detected.</p>';
+  const parts=[];
+  if(diff.added.length)parts.push(`<span class="badge ok">+${diff.added.length} added</span>`);
+  if(diff.edited.length)parts.push(`<span class="badge auto">~${diff.edited.length} edited</span>`);
+  if(diff.deleted.length)parts.push(`<span class="badge danger">-${diff.deleted.length} deleted</span>`);
+  const samples=[
+    ...diff.added.map(p=>`+ ${esc(p.n)} (#${p.i})`),
+    ...diff.edited.map(p=>`~ ${esc(p.n)} (#${p.i})`),
+    ...diff.deleted.map(p=>`- ${esc(p.n)} (#${p.i})`)
+  ].slice(0,10);
+  const more=diff.total>10?`<li><small>…and ${diff.total-10} more</small></li>`:'';
+  return`<div>${parts.join(' ')}</div><ul class="diff-list">${samples.map(s=>`<li>${s}</li>`).join('')}${more}</ul>`;
+}
+function hasLocalChanges(){return computeDiff(baseD,D).total>0}
+
+function pushUndo(){
+  undoStack.push(JSON.stringify(D));
+  if(undoStack.length>MAX_UNDO)undoStack.shift();
+  redoStack=[];
+  try{sessionStorage.ft_undo=JSON.stringify(undoStack.slice(-10))}catch(e){}
+  updateOwnerBar();
+}
+function doUndo(){
+  if(!undoStack.length)return;
+  redoStack.push(JSON.stringify(D));
+  D=JSON.parse(undoStack.pop());
+  saveNoUndo();
+  toast('Undid last change');
+}
+function doRedo(){
+  if(!redoStack.length)return;
+  undoStack.push(JSON.stringify(D));
+  D=JSON.parse(redoStack.pop());
+  saveNoUndo();
+  toast('Redid change');
+}
+function saveNoUndo(){
+  try{localStorage.ft=JSON.stringify(D)}catch(e){}
+  render();
+}
+function saveBase(data){
+  baseD=clone(data);
+  try{localStorage.ft_base=JSON.stringify(baseD);localStorage.ft_base_v=String(baseD.v||0)}catch(e){}
+}
+function saveWithUndo(){
+  pushUndo();
+  saveNoUndo();
+}
+
+// =========================================================================
+// CUSTOM CAUTION MODAL (NO BROWSER alert() OR confirm())
+// =========================================================================
+function cautionModal({title,level='warn',summaryHtml='',detailsList=[],confirmText='Confirm',cancelText='Cancel',requireCheckText='',requireTypeWord=''}){
+  return new Promise(resolve=>{
+    const dlg=$('caution');
+    const barCls=level==='danger'?'danger':level==='info'?'info':'';
+    const icon=level==='danger'?'⚠️':level==='info'?'ℹ️':'⚠️';
+    const impact=summaryHtml||detailsList.length
+      ?`<div class="caution-impact">${summaryHtml}${detailsList.length?`<ul class="diff-list">${detailsList.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>`:'';
+    const chkHtml=requireCheckText
+      ?`<label class="inline" style="margin-top:8px;font-weight:bold"><input type="checkbox" id="c-chk">${esc(requireCheckText)}</label>`:'';
+    const typeHtml=requireTypeWord
+      ?`<label style="margin-top:8px;font-weight:bold">Type <code>${esc(requireTypeWord)}</code> to confirm:<input id="c-word" type="text" autocomplete="off" placeholder="${esc(requireTypeWord)}"></label>`:'';
+    const btnCls=level==='danger'?'btn-danger':level==='info'?'btn-primary':'btn-warn';
+
+    dlg.innerHTML=`<div class="caution-bar ${barCls}"></div>
+      <div class="caution-body">
+        <div class="caution-head"><span style="font-size:1.35rem">${icon}</span><h2>${esc(title)}</h2></div>
+        ${impact}${chkHtml}${typeHtml}
+        <div class="actions" style="justify-content:flex-end">
+          <button id="c-cancel" type="button">${esc(cancelText)}</button>
+          <button id="c-ok" type="button" class="${btnCls}" ${(requireCheckText||requireTypeWord)?'disabled':''}>${esc(confirmText)}</button>
+        </div>
+      </div>`;
+
+    const checkReady=()=>{
+      const okChk=!requireCheckText||$('c-chk').checked;
+      const okWord=!requireTypeWord||$('c-word').value.trim().toUpperCase()===requireTypeWord.toUpperCase();
+      $('c-ok').disabled=!(okChk&&okWord);
+    };
+    if(requireCheckText)$('c-chk').onchange=checkReady;
+    if(requireTypeWord)$('c-word').oninput=checkReady;
+
+    const finish=val=>{dlg.close();dlg.oncancel=null;resolve(val)};
+    $('c-cancel').onclick=()=>finish(false);
+    $('c-ok').onclick=()=>finish(true);
+    dlg.oncancel=e=>{e.preventDefault();finish(false)};
+    dlg.showModal();
+    setTimeout(()=>$('c-cancel').focus(),20);
+  });
+}
+
+// =========================================================================
+// LIVE SYNC WITH data.json
+// =========================================================================
+async function checkLiveData(manual=false){
+  try{
+    const r=await fetch('./data.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const live=await r.json();
+    if(!live||!Array.isArray(live.people))throw new Error('Invalid data.json');
+    const localDirty=hasLocalChanges();
+    const isNewer=(live.v||0)>(baseD.v||0)||computeDiff(baseD,live).total>0;
+
+    if(!localDirty){
+      saveBase(live);
+      D=clone(live);
+      try{localStorage.ft=JSON.stringify(D)}catch(e){}
+      liveSyncStatus='live';
+      liveLoadedAt=live.savedAt?new Date(live.savedAt).toLocaleString():(live.v?new Date(live.v).toLocaleString():'live');
+      $('sync-banner').hidden=true;
+      render();
+      if(manual)toast('Loaded latest live data.json ('+live.people.length+' people).');
+    }else if(isNewer){
+      pendingLiveData=live;
+      liveSyncStatus='conflict';
+      const dStr=live.savedAt?new Date(live.savedAt).toLocaleString():'newer version';
+      $('sync-banner').innerHTML=`<div><strong>Live data.json updated (${esc(dStr)})</strong> while you have unpublished local edits. Your draft was NOT overwritten.</div>
+        <div class="actions">
+          <button id="sb-load-live" class="btn-warn">Load live data (discard draft)</button>
+          <button id="sb-dl-draft">Download my draft backup first</button>
+          <button id="sb-keep">Keep working on draft</button>
+        </div>`;
+      $('sync-banner').hidden=false;
+      $('sb-load-live').onclick=async()=>{
+        const diff=computeDiff(baseD,D);
+        const ok=await cautionModal({
+          title:'Discard local draft & load live data?',
+          level:'warn',
+          summaryHtml:`Loading live <code>data.json</code> (${live.people.length} people) will discard your unpublished changes:`+diffSummaryHtml(diff),
+          confirmText:'Load live data',
+          requireCheckText:'I understand my unpublished edits will be discarded'
+        });
+        if(!ok)return;
+        pushUndo();
+        saveBase(pendingLiveData);
+        D=clone(pendingLiveData);
+        pendingLiveData=null;
+        $('sync-banner').hidden=true;
+        saveNoUndo();
+        toast('Loaded latest live data.json.');
+      };
+      $('sb-dl-draft').onclick=downloadDataJson;
+      $('sb-keep').onclick=()=>{$('sync-banner').hidden=true};
+      if(manual)toast('Newer live data.json found — see banner above.');
+    }else if(manual){
+      toast('Live data.json matches your base copy.');
+    }
+  }catch(e){
+    if(manual)toast('No live data.json found (offline or preview mode).');
+  }
+  updateOwnerBar();
+}
+
+// =========================================================================
+// BACKUP / IMPORT / DOWNLOAD HELPERS
+// =========================================================================
+function downloadDataJson(){
+  const payload=JSON.stringify({...D,v:Date.now(),savedAt:new Date().toISOString()},null,2);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([payload],{type:'application/json'}));
+  a.download='data.json';a.click();
+  toast('Downloaded data.json backup');
+}
+function page(){
+  const c=document.documentElement.cloneNode(true);
+  ['tree','people','stats','box','modal-panel','caution','kin-out'].forEach(x=>{const el=c.querySelector('#'+x);if(el)el.innerHTML=''});
+  ['box','modal-panel','caution'].forEach(x=>{const el=c.querySelector('#'+x);if(el)el.removeAttribute('open')});
+  const ob=c.querySelector('#owner-bar');if(ob)ob.hidden=true;
+  const sb=c.querySelector('#sync-banner');if(sb)sb.hidden=true;
+  const ot=c.querySelector('#owner-toggle');if(ot){ot.setAttribute('aria-pressed','false');ot.textContent='🔒 Owner mode'}
+  const ed=c.querySelector('#ed');if(ed)ed.textContent='Edit';
+  c.querySelector('#data').textContent=JSON.stringify({...D,v:Date.now()}).replace(/</g,'\\u003c');
+  return'<!doctype html>'+c.outerHTML;
+}
+function downloadStandaloneHtml(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([page()],{type:'text/html'}));
+  a.download='index.html';a.click();
+  toast('Downloaded standalone index.html');
+}
+async function handleImportFile(file){
+  if(!file)return;
+  try{
+    const text=await file.text();
+    let parsed=null;
+    if(file.name.toLowerCase().endsWith('.html')||text.trim().startsWith('<')){
+      const m=text.match(/<script[^>]*id=["']data["'][^>]*>([\s\S]*?)<\/script>/i);
+      if(!m)throw new Error('No embedded #data JSON block found in HTML file.');
+      parsed=JSON.parse(m[1]);
+    }else{
+      parsed=JSON.parse(text);
+    }
+    if(!parsed||!Array.isArray(parsed.people)||!parsed.people.every(p=>typeof p.i==='number'&&typeof p.n==='string')){
+      throw new Error('Invalid family tree schema (expected { people: [{ i, n, ... }] }).');
+    }
+    const diff=computeDiff(D,parsed);
+    const ok=await cautionModal({
+      title:'Import backup file?',
+      level:'warn',
+      summaryHtml:`File: <strong>${esc(file.name)}</strong><br>Current records: <strong>${D.people.length}</strong> → Imported records: <strong>${parsed.people.length}</strong><div style="margin-top:6px">${diffSummaryHtml(diff)}</div>`,
+      confirmText:'Replace current draft',
+      requireCheckText:'I understand importing will replace my current draft'
+    });
+    if(!ok)return;
+    pushUndo();
+    D=parsed;
+    saveNoUndo();
+    if($('modal-panel').open)$('modal-panel').close();
+    toast('Imported '+parsed.people.length+' people into draft.');
+  }catch(err){
+    await cautionModal({
+      title:'Import failed',
+      level:'danger',
+      summaryHtml:esc(err.message||String(err)),
+      confirmText:'OK',cancelText:'Close'
+    });
+  }
+}
+
+// =========================================================================
+// OWNER MODAL DIALOGS: GITHUB SETUP, PUBLISH, HISTORY/REVERT, BACKUP
+// =========================================================================
+function openGhSetup(){
+  const cfg=getGhConfig();
+  const dlg=$('modal-panel');
+  dlg.innerHTML=`<h2>⚙ GitHub Setup &amp; Security</h2>
+    <div class="sec-box">
+      <strong>Security notes:</strong>
+      <ul class="diff-list">
+        <li>Your token is <strong>never</strong> saved inside <code>index.html</code>, <code>data.json</code>, or committed to GitHub.</li>
+        <li>Use a fine-grained Personal Access Token scoped to <strong>only this repository</strong> with <strong>Contents: Read &amp; write</strong>.</li>
+        <li>Public visitors can read your site, but cannot publish changes without your token.</li>
+      </ul>
+    </div>
+    <label>Repository (<code>owner/repo</code>)<input id="gh-repo" value="${esc(cfg.repo)}" placeholder="e.g. jaideep/family-tree"></label>
+    <label>Branch<input id="gh-branch" value="${esc(cfg.branch)}" placeholder="main"></label>
+    <label>GitHub Personal Access Token<input id="gh-tok" type="password" value="${esc(cfg.token)}" placeholder="github_pat_…"></label>
+    <label>Where to remember token?
+      <select id="gh-store">
+        <option value="session" ${cfg.tokenStore==='session'?'selected':''}>This browser tab only (sessionStorage — recommended)</option>
+        <option value="local" ${cfg.tokenStore==='local'?'selected':''}>This device (localStorage)</option>
+      </select>
+    </label>
+    <div class="actions">
+      <button id="gh-save" class="btn-primary">Save settings</button>
+      <button id="gh-clear" class="btn-danger">Clear saved token</button>
+      <button id="mp-close">Close</button>
+    </div>`;
+  $('gh-save').onclick=()=>{
+    saveGhConfig({repo:$('gh-repo').value,branch:$('gh-branch').value,token:$('gh-tok').value,tokenStore:$('gh-store').value});
+    dlg.close();toast('GitHub settings saved locally.');
+  };
+  $('gh-clear').onclick=async()=>{
+    const ok=await cautionModal({
+      title:'Clear saved GitHub token?',
+      level:'warn',
+      summaryHtml:'This removes your token from browser storage. You will need to re-enter it to publish.',
+      confirmText:'Clear token'
+    });
+    if(!ok)return;
+    clearGhToken();$('gh-tok').value='';toast('Saved token cleared.');
+  };
+  $('mp-close').onclick=()=>dlg.close();
+  dlg.showModal();
+}
+
+function openBackupModal(){
+  const diff=computeDiff(baseD,D);
+  const dlg=$('modal-panel');
+  dlg.innerHTML=`<h2>Backup / Import / Sync</h2>
+    <div class="diff-box">
+      <strong>Status vs. base snapshot:</strong> ${diff.total?diffSummaryHtml(diff):'In sync (no unpublished edits).'}
+    </div>
+    <div class="actions">
+      <button id="bk-json" class="btn-primary">Download data.json</button>
+      <button id="bk-html">Download standalone index.html</button>
+      <button id="bk-sync">↻ Check live data.json</button>
+    </div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+    <label><strong>Import backup (<code>data.json</code> or standalone <code>.html</code>)</strong>
+      <input id="bk-file" type="file" accept=".json,.html,application/json,text/html">
+    </label>
+    <div class="actions"><button id="mp-close">Close</button></div>`;
+  $('bk-json').onclick=downloadDataJson;
+  $('bk-html').onclick=downloadStandaloneHtml;
+  $('bk-sync').onclick=()=>checkLiveData(true);
+  $('bk-file').onchange=e=>handleImportFile(e.target.files[0]);
+  $('mp-close').onclick=()=>dlg.close();
+  dlg.showModal();
+}
+
+async function publishToGitHub({commitMsgOverride=null,dataOverride=null}={}){
+  const cfg=getGhConfig();
+  const payloadData=dataOverride||D;
+  const diff=computeDiff(baseD,payloadData);
+  const dlg=$('modal-panel');
+  const defMsg=commitMsgOverride||(diff.total?`Update family tree (${diff.total} change${diff.total===1?'':'s'})`:'Update family tree data');
+
+  dlg.innerHTML=`<h2>Publish to GitHub</h2>
+    <p class="g" style="margin:0 0 8px">Commits clean JSON to <strong>data.json</strong> (recommended — creates it if missing so future <code>index.html</code> upgrades never overwrite your edits).</p>
+    <label>Repository (<code>owner/repo</code>)<input id="pb-repo" value="${esc(cfg.repo)}" placeholder="username/repo"></label>
+    <label>Branch<input id="pb-branch" value="${esc(cfg.branch)}" placeholder="main"></label>
+    <label>GitHub Personal Access Token<input id="pb-tok" type="password" value="${esc(cfg.token)}" placeholder="github_pat_…"></label>
+    <label class="inline"><input id="pb-html" type="checkbox">Also commit standalone <code>index.html</code> (optional)</label>
+    <div class="diff-box"><strong>Changes to publish:</strong><div style="margin-top:4px">${diffSummaryHtml(diff)}</div></div>
+    <label>Commit message<input id="pb-msg" value="${esc(defMsg)}"></label>
+    <div class="actions">
+      <button id="pb-go" class="btn-primary">Confirm &amp; Publish</button>
+      <button id="mp-close">Cancel</button>
+    </div>`;
+  $('mp-close').onclick=()=>dlg.close();
+  $('pb-go').onclick=async()=>{
+    const repo=$('pb-repo').value.trim(),branch=$('pb-branch').value.trim()||'main',tok=$('pb-tok').value.trim(),msg=$('pb-msg').value.trim()||'Update family tree';
+    const alsoHtml=$('pb-html').checked;
+    if(!repo||!tok){toast('Enter both repository name and GitHub token.');return}
+    saveGhConfig({repo,branch,token:tok});
+    $('pb-go').disabled=true;$('pb-go').textContent='Publishing…';
+    const headers={Authorization:'Bearer '+tok,'Content-Type':'application/json'};
+
+    const putFile=async(path,contentStr)=>{
+      const url=`https://api.github.com/repos/${repo}/contents/${path}`;
+      let sha;
+      const gr=await fetch(`${url}?ref=${encodeURIComponent(branch)}`,{headers,cache:'no-store'});
+      if(gr.status===200){const j=await gr.json();sha=j.sha}
+      else if(gr.status!==404)throw new Error(`GET ${path} failed (${gr.status})`);
+      const body={message:msg,content:utf8ToB64(contentStr),branch};
+      if(sha)body.sha=sha;
+      const pr=await fetch(url,{method:'PUT',headers,body:JSON.stringify(body)});
+      if(pr.status===409)throw new Error('409 Conflict: live file changed elsewhere. Refresh live data before republishing.');
+      if(!pr.ok)throw new Error(`PUT ${path} failed (${pr.status})`);
+    };
+
+    try{
+      const savedAt=new Date().toISOString();
+      const nextData={...payloadData,v:Date.now(),savedAt};
+      await putFile('data.json',JSON.stringify(nextData,null,2));
+      if(alsoHtml)await putFile('index.html',page());
+      saveBase(nextData);
+      D=clone(nextData);
+      try{localStorage.ft=JSON.stringify(D)}catch(e){}
+      liveSyncStatus='live';
+      liveLoadedAt=new Date(savedAt).toLocaleString();
+      dlg.close();
+      render();
+      toast('Published to GitHub ✓');
+    }catch(err){
+      $('pb-go').disabled=false;$('pb-go').textContent='Confirm & Publish';
+      await cautionModal({
+        title:'Publish failed',
+        level:'danger',
+        summaryHtml:esc(err.message||String(err)),
+        confirmText:'OK',cancelText:'Close'
+      });
+    }
+  };
+  dlg.showModal();
+}
+
+async function openHistoryModal(targetPath='data.json'){
+  const cfg=getGhConfig();
+  const dlg=$('modal-panel');
+  dlg.innerHTML=`<h2>History / Revert (${esc(targetPath)})</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+      <button id="h-tab-data" class="${targetPath==='data.json'?'on':''}">data.json commits</button>
+      <button id="h-tab-html" class="${targetPath==='index.html'?'on':''}">index.html commits (info)</button>
+    </div>
+    <div id="h-body"><p class="g">Loading commit history…</p></div>
+    <div class="actions"><button id="mp-close">Close</button></div>`;
+  $('h-tab-data').onclick=()=>openHistoryModal('data.json');
+  $('h-tab-html').onclick=()=>openHistoryModal('index.html');
+  $('mp-close').onclick=()=>dlg.close();
+  if(!dlg.open)dlg.showModal();
+
+  if(!cfg.repo){
+    $('h-body').innerHTML=`<p class="g">Set your GitHub repository in <strong>⚙ GitHub setup</strong> first to view commit history.</p>`;
+    return;
+  }
+  const headers=cfg.token?{Authorization:'Bearer '+cfg.token}:{};
+  try{
+    const url=`https://api.github.com/repos/${cfg.repo}/commits?path=${encodeURIComponent(targetPath)}&sha=${encodeURIComponent(cfg.branch)}&per_page=15`;
+    const r=await fetch(url,{headers,cache:'no-store'});
+    if(!r.ok)throw new Error(`GitHub returned ${r.status}`);
+    const commits=await r.json();
+    if(!commits.length){$('h-body').innerHTML=`<p class="g">No commits found for <code>${esc(targetPath)}</code>.</p>`;return}
+
+    const fetchCommitData=async sha=>{
+      const cr=await fetch(`https://api.github.com/repos/${cfg.repo}/contents/data.json?ref=${sha}`,{headers,cache:'no-store'});
+      if(!cr.ok)throw new Error(`Failed to fetch version (${cr.status})`);
+      const cj=await cr.json();
+      return JSON.parse(b64ToUtf8(cj.content));
+    };
+
+    $('h-body').innerHTML=commits.map(c=>{
+      const sha=c.sha.slice(0,7);
+      const dt=new Date(c.commit.author.date).toLocaleString();
+      const msg=c.commit.message.split('\n')[0];
+      const author=c.commit.author.name||'Unknown';
+      return`<div class="commit-item">
+        <div><strong>${esc(msg)}</strong></div>
+        <div class="g">${esc(dt)} &middot; ${esc(author)} &middot; <code>${sha}</code></div>
+        ${targetPath==='data.json'?`<div class="actions" style="margin-top:6px">
+          <button data-hprev="${c.sha}" data-hmsg="${esc(msg)}">Preview</button>
+          <button data-hrest="${c.sha}" data-hmsg="${esc(msg)}" data-hdt="${esc(dt)}" class="btn-warn">Restore</button>
+        </div><div id="hp-${c.sha}" style="margin-top:6px"></div>`:''}
+      </div>`;
+    }).join('');
+
+    $('h-body').querySelectorAll('[data-hprev]').forEach(btn=>{
+      btn.onclick=async()=>{
+        const sha=btn.dataset.hprev,box=$('hp-'+sha);
+        box.innerHTML='<small>Loading snapshot…</small>';
+        try{
+          const snap=await fetchCommitData(sha);
+          const diff=computeDiff(D,snap);
+          box.innerHTML=`<div class="diff-box"><strong>Total people: ${snap.people.length}</strong> (vs current draft: ${D.people.length})<div style="margin-top:4px">${diffSummaryHtml(diff)}</div></div>`;
+        }catch(e){box.innerHTML=`<small style="color:var(--danger)">${esc(e.message)}</small>`}
+      };
+    });
+
+    $('h-body').querySelectorAll('[data-hrest]').forEach(btn=>{
+      btn.onclick=async()=>{
+        const sha=btn.dataset.hrest,dt=btn.dataset.hdt,msg=btn.dataset.hmsg;
+        try{
+          const snap=await fetchCommitData(sha);
+          const diff=computeDiff(D,snap);
+          const ok=await cautionModal({
+            title:'Restore older GitHub version?',
+            level:'warn',
+            summaryHtml:`Commit: <strong>${esc(msg)}</strong> (${esc(dt)}, <code>${sha.slice(0,7)}</code>)<br>Restoring loads this snapshot safely into your draft. History is never erased — you can publish a new rollback commit and always roll forward again.<div style="margin-top:6px">${diffSummaryHtml(diff)}</div>`,
+            confirmText:'Restore to draft',
+            requireCheckText:'I understand this will replace my current draft with the selected snapshot'
+          });
+          if(!ok)return;
+          pushUndo();
+          D=snap;
+          saveNoUndo();
+          toast('Restored commit '+sha.slice(0,7)+' to draft.');
+          publishToGitHub({commitMsgOverride:`Revert data.json to ${sha.slice(0,7)} (${msg})`,dataOverride:snap});
+        }catch(e){
+          await cautionModal({title:'Restore failed',level:'danger',summaryHtml:esc(e.message),confirmText:'OK',cancelText:'Close'});
+        }
+      };
+    });
+  }catch(err){
+    $('h-body').innerHTML=`<p style="color:var(--danger)">Could not load commits: ${esc(err.message)}</p>`;
+  }
+}
+
+// =========================================================================
+// GENERATION & AUTOMATIC BIRTH-YEAR AGE ENGINE
+// =========================================================================
+const up=p=>{
+  const a=[],seen=new Set();
+  let x=p&&p.s&&!p.p?byId(p.s):p;
+  while(x&&!seen.has(x.i)){seen.add(x.i);a.unshift(x);x=x.p?byId(x.p):null}
+  return a;
+};
+const upBirth=p=>{
+  if(!p||!p.bp)return[];
+  const a=[p],seen=new Set([p.i]);
+  let x=byId(p.bp);
+  while(x&&!seen.has(x.i)){seen.add(x.i);a.unshift(x);x=x.p?byId(x.p):null}
+  return a;
+};
+function getLineageGen(p){
+  if(!p)return 0;
+  const seen=new Set();let curP=p,gen=0;
+  if(!curP.p&&!curP.bp&&curP.s&&byId(curP.s))curP=byId(curP.s);
+  while(curP&&!seen.has(curP.i)){
+    seen.add(curP.i);
+    const parentId=curP.bp||curP.p;
+    if(!parentId)break;
+    curP=byId(parentId);gen++;
+  }
+  return gen;
+}
+function findAgeAnchor(person,ref){
+  if(!person||!ref||person.i===ref.i)return null;
+  const diff=getLineageGen(person)-getLineageGen(ref);
+  if(diff===0)return ref;
+  if(diff>=1)return null;
+  let anc=ref,seen=new Set([ref.i]);
+  for(let k=0;k<Math.abs(diff);k++){
+    const pid=anc.p||anc.bp;
+    if(!pid||seen.has(pid))return null;
+    anc=byId(pid);if(!anc)return null;seen.add(anc.i);
+  }
+  return anc;
+}
+function getRelativeAge(person,anchor){
+  if(!person||!anchor||person.i===anchor.i)return{dir:null,source:'self',label:''};
+  let effectiveP=person;
+  const diff=getLineageGen(person)-getLineageGen(anchor);
+  if(person.s&&!person.p&&!person.bp&&diff===0&&byId(person.s)){
+    const pYear=validYear(person.by),mDir=person.relAge&&person.relAge[String(anchor.i)];
+    if(!pYear&&!mDir)effectiveP=byId(person.s);
+  }
+  const py=validYear(effectiveP.by),ay=validYear(anchor.by);
+  if(py!==null&&ay!==null&&py!==ay){
+    return{dir:py<ay?'older':'younger',source:'birthYear',label:`Auto-calculated from birth years (${py} vs ${ay})${effectiveP.i!==person.i?' via '+effectiveP.n:''}`};
+  }
+  if(py!==null&&ay!==null&&py===ay){
+    const mDir=(person.relAge&&person.relAge[String(anchor.i)])||(anchor.relAge&&anchor.relAge[String(person.i)]?(anchor.relAge[String(person.i)]==='older'?'younger':'older'):null);
+    if(mDir)return{dir:mDir,source:'manual',label:`Same birth year (${py}) — using manual order`};
+    return{dir:null,source:'sameYear',label:`Same birth year (${py}) — pick older/younger manually`};
+  }
+  const manual=(person.relAge&&person.relAge[String(anchor.i)])||(anchor.relAge&&anchor.relAge[String(person.i)]?(anchor.relAge[String(person.i)]==='older'?'younger':'older'):null)||(effectiveP.relAge&&effectiveP.relAge[String(anchor.i)]);
+  if(manual)return{dir:manual,source:'manual',label:`Manually set vs ${anchor.n}${effectiveP.i!==person.i?' via '+effectiveP.n:''} (enter both birth years to auto-calculate)`};
+  return{dir:null,source:'unknown',label:'Age order unknown — enter birth year or choose manually'};
+}
+
+// =========================================================================
+// KALINGA VAISHYA / TELUGU & ODIA KINSHIP ENGINE
+// =========================================================================
+const SCRIPT_MAP={
+  'Chinnanna':'చిన్నాన్న','Babai':'బాబాయి','Peddananna':'పెదనాన్న',
+  'Pinni / Chinnamma':'పిన్ని / చిన్నమ్మ','Peddamma':'పెద్దమ్మ',
+  'Bawa':'బావ','Bawa (elder)':'బావ','Maridi':'మరిది','Bawa / Maridi':'బావ / మరిది',
+  'Akka':'అక్క','Akka (elder)':'అక్క','Chelli':'చెల్లి','Akka / Chelli':'అక్క / చెల్లి',
+  'Vadina':'వదిన','Maradalu':'మరదలు','Vadina / Maradalu':'వదిన / మరదలు',
+  'Anna':'అన్న','Tammudu':'తమ్ముడు','Anna / Tammudu':'అన్న / తమ్ముడు',
+  'Menalludu':'మేనల్లుడు','Menakodalu':'మేనకోడలు',
+  'Mama / Mavayya':'మామ / మావయ్య','Atta':'అత్త',
+  'Nanna':'నాన్న','Amma':'అమ్మ',
+  'Tata / Thatha':'తాత','Nanamma / Avva':'నానమ్మ','Ammamma':'అమ్మమ్మ',
+  'Muttatha':'ముత్తాత','Muttavva':'ముత్తవ్వ',
+  'Koduku':'కొడుకు','Kuthuru':'కూతురు',
+  'Manamadu':'మనవడు','Manamaralu':'మనవరాలు',
+  'Munimanamadu':'మునిమనవడు','Munimanamaralu':'మునిమనవరాలు',
+  'Bharya':'భార్య','Bharta':'భర్త'
+};
+
+function getKtOverride(person,speakerId){
+  if(!person||!person.kt||typeof person.kt!=='object')return null;
+  const ov=person.kt[String(speakerId)];
+  if(!ov)return null;
+  if(typeof ov==='string')return{term:ov,sc:SCRIPT_MAP[ov]||'',odia:person.odia||'',ok:true,note:''};
+  return{term:ov.te||ov.term||'',sc:ov.sc||ov.script||SCRIPT_MAP[ov.te||ov.term||'']||'',odia:ov.odia||'',ok:ov.ok!==false,note:ov.note||''};
+}
+
+function entryRoutes(person){
+  const routes=[];if(!person)return routes;
+  if(person.bp&&byId(person.bp))routes.push({kind:'birth',bloodId:person.i,viaSpouse:false,parentId:person.bp,motherId:person.bm||null,label:'Birth line (via '+byId(person.bp).n+')'});
+  if(person.p&&byId(person.p))routes.push({kind:'lineage',bloodId:person.i,viaSpouse:false,parentId:person.p,motherId:person.m||null,label:person.bp?'Lineage line':'Blood line'});
+  if(person.s&&byId(person.s))routes.push({kind:'spouse',bloodId:person.s,viaSpouse:true,spouseId:person.i,label:'By marriage to '+byId(person.s).n});
+  if(!routes.length)routes.push({kind:'root',bloodId:person.i,viaSpouse:false,label:'Lineage root'});
+  return routes;
+}
+function buildAncestorChain(bloodId,firstParentId,firstMotherId){
+  const chain=[],seen=new Set(),start=byId(bloodId);if(!start)return chain;
+  chain.push({p:start,parentId:firstParentId!==undefined?firstParentId:(start.p||null),motherId:firstMotherId!==undefined?firstMotherId:(start.m||null)});
+  seen.add(start.i);
+  let nextId=firstParentId!==undefined?firstParentId:start.p;
+  while(nextId&&!seen.has(nextId)){
+    const anc=byId(nextId);if(!anc)break;seen.add(anc.i);
+    chain.push({p:anc,parentId:anc.p||null,motherId:anc.m||null});
+    nextId=anc.p||null;
+  }
+  return chain;
+}
+function calcSameDepthCross(chainA,idxA,chainB,idxB){
+  const k=(chainA.length-1)-idxA;
+  if(k<=1)return 0;
+  const prevCross=calcSameDepthCross(chainA,idxA+1,chainB,idxB+1);
+  if(prevCross===null)return null;
+  const sA=sexNum(chainA[idxA+1].p),sB=sexNum(chainB[idxB+1].p);
+  if(sA===null||sB===null)return null;
+  return(prevCross+sA+sB)%2;
+}
+function englishLabel(dA,dB,toP,toIsSpouse,fromIsSpouse,isHalf){
+  const pre=isHalf?'Half-':'',f=toP.g==='f',m=toP.g==='m';
+  if(dA===0&&dB===0)return toIsSpouse||fromIsSpouse?(f?'Wife':m?'Husband':'Spouse'):'Self';
+  if(dB===0){
+    if(dA===1)return f?'Mother':m?'Father':'Parent';
+    if(dA===2)return f?'Grandmother':m?'Grandfather':'Grandparent';
+    if(dA===3)return f?'Great-grandmother':m?'Great-grandfather':'Great-grandparent';
+    return`${dA-2}× great-grand${f?'mother':m?'father':'parent'}`;
+  }
+  if(dA===0){
+    if(dB===1)return f?'Daughter':m?'Son':'Child';
+    if(dB===2)return f?'Granddaughter':m?'Grandson':'Grandchild';
+    if(dB===3)return f?'Great-granddaughter':m?'Great-grandson':'Great-grandchild';
+    return`${dB-2}× great-grand${f?'daughter':m?'son':'child'}`;
+  }
+  if(dA===1&&dB===1)return pre+(f?'Sister':m?'Brother':'Sibling')+(toIsSpouse?'-in-law':'');
+  if(dB===1){
+    const u=f?'aunt':m?'uncle':'aunt/uncle';
+    return pre+(dA===2?u[0].toUpperCase()+u.slice(1):dA===3?`Great-${u}`:`${dA-2}× great-${u}`)+(toIsSpouse?' (by marriage)':'');
+  }
+  if(dA===1){
+    const n=f?'niece':m?'nephew':'niece/nephew';
+    return pre+(dB===2?n[0].toUpperCase()+n.slice(1):dB===3?`Great-${n}`:`${dB-2}× great-${n}`)+(toIsSpouse?' (by marriage)':'');
+  }
+  const deg=Math.min(dA,dB)-1,rem=Math.abs(dA-dB);
+  const c=`${pre}${ord(deg)[0].toUpperCase()+ord(deg).slice(1)} cousin`;
+  return c+(rem?` ${rem}× removed`:'')+(toIsSpouse?'-in-law':'');
+}
+function relationCategory(dA,dB,genDiff,cross){
+  if(dA===0||dB===0)return'direct';
+  const rem=Math.abs(genDiff),deg=Math.min(dA,dB)-1;
+  if(deg>=3||rem>=2)return'extended';
+  if(genDiff===1)return dA<=3?'uncles':'extended';
+  if(genDiff===-1)return'extended';
+  if(genDiff===0){if(deg>=2)return'extended';return cross===1?'cross':'siblings';}
+  return'extended';
+}
+function teluguResult(genDiff,cross,fromP,toP,dA,dB,toIsSpouse,fromIsSpouse,subA){
+  const m=toP.g==='m',f=toP.g==='f';
+  const pack=(term,script,extra='',ageInfo=null)=>({term,script:script||SCRIPT_MAP[term]||'',extra,ageInfo});
+  if(dA===0&&dB===0){
+    if(toIsSpouse||fromIsSpouse)return f?pack('Bharya','భార్య'):m?pack('Bharta','భర్త'):pack('Spouse','');
+    return pack('Self','');
+  }
+  if(dB===0){
+    if(dA===1)return f?pack('Amma','అమ్మ'):m?pack('Nanna','నాన్న'):pack('Parent','');
+    if(dA===2){if(m)return pack('Tata / Thatha','తాత');return(subA.length>=2&&subA[1].p.g==='f')?pack('Ammamma','అమ్మమ్మ'):pack('Nanamma / Avva','నానమ్మ');}
+    if(dA===3)return m?pack('Muttatha','ముత్తాత'):pack('Muttavva','ముత్తవ్వ');
+    return pack(m?'Muni-muttatha':'Muni-muttavva','');
+  }
+  if(dA===0){
+    if(dB===1)return m?pack('Koduku','కొడుకు'):f?pack('Kuthuru','కూతురు'):pack('Child','');
+    if(dB===2)return m?pack('Manamadu','మనవడు'):f?pack('Manamaralu','మనవరాలు'):pack('Grandchild','');
+    return pack(m?'Munimanamadu':'Munimanamaralu','');
+  }
+  if(genDiff===0){
+    const ageInfo=getRelativeAge(toP,fromP),age=ageInfo.dir;
+    if(cross===null)return m?pack('Anna / Tammudu or Bawa / Maridi','','',ageInfo):f?pack('Akka / Chelli or Vadina / Maradalu','','',ageInfo):pack('Sibling / Cousin','','',ageInfo);
+    if(cross===0){
+      if(m)return age==='older'?pack('Anna','అన్న','',ageInfo):age==='younger'?pack('Tammudu','తమ్ముడు','',ageInfo):pack('Anna / Tammudu','అన్న / తమ్ముడు','',ageInfo);
+      if(f)return age==='older'?pack('Akka','అక్క','',ageInfo):age==='younger'?pack('Chelli','చెల్లి','',ageInfo):pack('Akka / Chelli','అక్క / చెల్లి','',ageInfo);
+      return pack('Sibling','','',ageInfo);
+    }
+    if(m)return age==='older'?pack('Bawa','బావ','',ageInfo):age==='younger'?pack('Maridi','మరిది','',ageInfo):pack('Bawa / Maridi','బావ / మరిది','',ageInfo);
+    if(f)return age==='older'?pack('Vadina','వదిన','',ageInfo):age==='younger'?pack('Maradalu','మరదలు','',ageInfo):pack('Vadina / Maradalu','వదిన / మరదలు','',ageInfo);
+    return pack('Cross-cousin','','',ageInfo);
+  }
+  if(genDiff===1){
+    if(cross===0){
+      const parentNode=subA.length>=2?subA[1].p:null;
+      const uncleRef=toIsSpouse?byId(toP.s):toP;
+      const ageInfo=parentNode?getRelativeAge(uncleRef,parentNode):{dir:null,source:'unknown',label:''};
+      const age=ageInfo.dir;
+      if(m){
+        if(age==='younger')return pack('Chinnanna','చిన్నాన్న','alt: Babai (బాబాయి)',ageInfo);
+        if(age==='older')return pack('Peddananna','పెదనాన్న','',ageInfo);
+        return pack('Peddananna / Chinnanna','పెదనాన్న / చిన్నాన్న','age order vs '+(parentNode?.n||'parent')+' unknown',ageInfo);
+      }
+      if(f){
+        if(age==='younger')return pack('Pinni / Chinnamma','పిన్ని / చిన్నమ్మ','father’s younger brother’s wife',ageInfo);
+        if(age==='older')return pack('Peddamma','పెద్దమ్మ','',ageInfo);
+        return pack('Peddamma / Pinni','పెద్దమ్మ / పిన్ని','age order vs '+(parentNode?.n||'parent')+' unknown',ageInfo);
+      }
+      return pack('Uncle / Aunt','','',ageInfo);
+    }
+    return m?pack('Mama / Mavayya','మామ / మావయ్య'):f?pack('Atta','అత్త'):pack('Cross-uncle / Cross-aunt','');
+  }
+  if(genDiff===-1){
+    if(cross===0)return m?pack('Koduku','కొడుకు','parallel nephew'):f?pack('Kuthuru','కూతురు','parallel niece'):pack('Nephew / Niece','');
+    return m?pack('Menalludu','మేనల్లుడు','they traditionally call you Mama (మామ)'):f?pack('Menakodalu','మేనకోడలు','cross-niece'):pack('Cross-nephew / Cross-niece','');
+  }
+  if(genDiff===2)return m?pack('Tata / Thatha','తాత'):pack('Nanamma / Avva','నానమ్మ');
+  if(genDiff>=3)return m?pack('Muttatha','ముత్తాత'):pack('Muttavva','ముత్తవ్వ');
+  if(genDiff===-2)return m?pack('Manamadu','మనవడు'):pack('Manamaralu','మనవరాలు');
+  return pack(m?'Munimanamadu':'Munimanamaralu','');
+}
+function evaluateRoute(fromP,toP,rA,rB){
+  if(fromP.i===toP.i)return{term:'Self',script:'',extra:'',odia:'',eng:'Self',cross:0,genDiff:0,dA:0,dB:0,cat:'direct',lca:fromP,viaSpouse:false,routeLabel:'Same person',chainA:[],chainB:[],viaAdoption:false,isHalf:false,parityNote:'Same person',confirmed:false,ageInfo:null};
+  if(fromP.s===toP.i||toP.s===fromP.i){
+    const tr=teluguResult(0,1,fromP,toP,0,0,true,false,[]);
+    return{...tr,odia:toP.odia||'',eng:toP.g==='f'?'Wife':toP.g==='m'?'Husband':'Spouse',cross:1,genDiff:0,dA:0,dB:0,cat:'direct',lca:fromP,viaSpouse:true,routeLabel:'Direct marriage',chainA:[],chainB:[],viaAdoption:false,isHalf:false,parityNote:'Direct spouse',confirmed:true};
+  }
+  const cA=buildAncestorChain(rA.bloodId,rA.parentId,rA.motherId);
+  const cB=buildAncestorChain(rB.bloodId,rB.parentId,rB.motherId);
+  const mapB=new Map();cB.forEach((s,idx)=>mapB.set(s.p.i,idx));
+  let idxA=-1,idxB=-1;
+  for(let i=0;i<cA.length;i++){if(mapB.has(cA[i].p.i)){idxA=i;idxB=mapB.get(cA[i].p.i);break}}
+  if(idxA===-1)return null;
+
+  const subA=cA.slice(0,idxA+1),subB=cB.slice(0,idxB+1);
+  const dA=idxA,dB=idxB,genDiff=dA-dB,lca=subA[subA.length-1].p;
+  let isHalf=false;
+  if(dA>=1&&dB>=1){const mA=subA[dA-1].motherId||null,mB=subB[dB-1].motherId||null;if(mA&&mB&&mA!==mB)isHalf=true}
+  const viaAdoption=(subA.some(x=>x.p.i===171)&&subA.some(x=>x.p.i===169||x.p.i===170))||(subB.some(x=>x.p.i===171)&&subB.some(x=>x.p.i===169||x.p.i===170));
+
+  let cross=0,parityNote='';
+  if(dB===0){cross=0;parityNote='Direct ancestor line';}
+  else if(dA===0){cross=0;parityNote='Direct descendant line';}
+  else if(genDiff===0){
+    cross=calcSameDepthCross(subA,0,subB,0);
+    parityNote=cross===0?'Parallel cousin (sibling slot)':cross===1?'Cross-cousin (Bawa / Vadina slot)':'Parity ambiguous';
+  }else if(genDiff===1){
+    if(dB===1){const sA=sexNum(subA[1].p),sB=sexNum(subB[0].p);cross=(sA===null||sB===null)?null:(sA+sB)%2;}
+    else{const prev=calcSameDepthCross(subA,1,subB,0),sA=sexNum(subA[1].p),sB=sexNum(subB[0].p);cross=(prev===null||sA===null||sB===null)?null:(prev+sA+sB)%2;}
+    parityNote=cross===0?'Parallel elder generation':cross===1?'Cross elder generation (Mama / Atta)':'Parity ambiguous';
+  }else if(genDiff===-1){
+    if(dA===1){const sA=sexNum(subA[0].p),sB=sexNum(subB[1].p);cross=(sA===null||sB===null)?null:(sA+sB)%2;}
+    else{const prev=calcSameDepthCross(subA,0,subB,1),sA=sexNum(subA[0].p),sB=sexNum(subB[1].p);cross=(prev===null||sA===null||sB===null)?null:(prev+sA+sB)%2;}
+    parityNote=cross===0?'Parallel younger generation':cross===1?'Cross younger generation (Menalludu / Menakodalu)':'Parity ambiguous';
+  }else{cross=0;parityNote=`${Math.abs(genDiff)} generations apart`;}
+
+  if(rB.viaSpouse&&cross!==null&&genDiff===0){const old=cross;cross=1-cross;parityNote=`Marriage flips same-gen parity (${old===1?'cross → parallel':'parallel → cross'})`;}
+  else if(rA.viaSpouse&&cross!==null&&genDiff===0){const old=cross;cross=1-cross;parityNote=`Speaker’s marriage flips parity (${old===1?'cross → parallel':'parallel → cross'})`;}
+
+  const tr=teluguResult(genDiff,cross,fromP,toP,dA,dB,rB.viaSpouse,rA.viaSpouse,subA);
+  const ov=getKtOverride(toP,fromP.i);
+  const eng=englishLabel(dA,dB,toP,rB.viaSpouse,rA.viaSpouse,isHalf);
+  const cat=ov?(genDiff===1?'uncles':genDiff===0?(toP.g==='m'?'cross':'siblings'):relationCategory(dA,dB,genDiff,cross)):relationCategory(dA,dB,genDiff,cross);
+  return{
+    term:(ov&&ov.term)?ov.term:tr.term,
+    script:(ov&&ov.sc)?ov.sc:tr.script,
+    extra:tr.extra,
+    odia:(ov&&ov.odia)?ov.odia:(toP.odia||''),
+    eng,cross,genDiff,dA,dB,cat,lca,
+    viaSpouse:rB.viaSpouse,routeLabel:rB.label,
+    chainA:subA,chainB:subB,viaAdoption,isHalf,parityNote,
+    confirmed:Boolean(ov&&ov.ok),ageInfo:tr.ageInfo
+  };
+}
+function computeAllPaths(fId,tId){
+  const fromP=byId(fId),toP=byId(tId);if(!fromP||!toP)return[];
+  if(fromP.i===toP.i||fromP.s===toP.i||toP.s===fromP.i)return[evaluateRoute(fromP,toP,{bloodId:fromP.i},{bloodId:toP.i})];
+  const rAs=entryRoutes(fromP),rBs=entryRoutes(toP),out=[],seen=new Set();
+  for(const rA of rAs){
+    for(const rB of rBs){
+      const res=evaluateRoute(fromP,toP,rA,rB);if(!res)continue;
+      const key=`${res.lca.i}|${res.dA}|${res.dB}|${res.cross}|${rB.kind}|${rB.viaSpouse}`;
+      if(!seen.has(key)){seen.add(key);out.push(res)}
+    }
+  }
+  out.sort((a,b)=>(a.dA+a.dB)-(b.dA+b.dB));
+  return out;
+}
+
+function shouldShowPill(p){
+  if(!prefs.showRelations||!p||p.hideRel)return null;
+  if(p.i===prefs.refId)return prefs.cats.direct?{term:'You',script:'',odia:'',confirmed:true,eng:'Self',cat:'direct'}:null;
+  const paths=computeAllPaths(prefs.refId,p.i);if(!paths.length)return null;
+  const r=paths[0];
+  if(prefs.mode==='confirmed'&&!r.confirmed)return null;
+  if(!prefs.cats[r.cat])return null;
+  return r;
+}
+function pillHtml(p){
+  const r=shouldShowPill(p);if(!r)return'';
+  const parts=[r.term];
+  if(prefs.showOdia&&r.odia)parts.push(r.odia.replace(' (Odia)',''));
+  if(prefs.showTeluguScript&&r.script)parts.push(r.script);
+  return`<span class="rel-pill ${r.confirmed?'conf':''}" title="${esc(r.term+(r.script?' ('+r.script+')':'')+' · '+r.eng)}">${r.confirmed?'✓ ':''}${esc(parts.join(' · '))}</span>`;
+}
+
+// =========================================================================
+// UI RENDERERS
+// =========================================================================
+function updateOwnerBar(){
+  const ob=$('owner-bar'),ot=$('owner-toggle');
+  ob.hidden=!owner;
+  ot.setAttribute('aria-pressed',String(owner));
+  ot.textContent=owner?'🔓 Owner mode ON':'🔒 Owner mode';
+  $('ed').textContent=edit?'Stop editing':'Edit';
+  $('ed').classList.toggle('on',edit);
+  $('undo-btn').disabled=!undoStack.length;
+  $('redo-btn').disabled=!redoStack.length;
+
+  const diff=computeDiff(baseD,D);
+  const pill=$('sync-pill');
+  if(diff.total){
+    pill.textContent=`${diff.total} unpublished change${diff.total===1?'':'s'}`;
+    pill.className='live-badge dirty';
+    $('revert-local-btn').disabled=false;
+  }else if(liveSyncStatus==='live'){
+    pill.textContent=`Loaded live data.json${liveLoadedAt?' ('+liveLoadedAt+')':''}`;
+    pill.className='live-badge';
+    $('revert-local-btn').disabled=true;
+  }else{
+    pill.textContent='In sync with embedded data';
+    pill.className='live-badge info';
+    $('revert-local-btn').disabled=true;
+  }
+}
+
+function syncToggleUI(){
+  const btn=$('rel-toggle');
+  btn.setAttribute('aria-pressed',String(prefs.showRelations));
+  if(!prefs.showRelations)btn.textContent='Relations: OFF';
+  else if(prefs.mode==='confirmed')btn.textContent='Relations: ON (Confirmed)';
+  else btn.textContent=`Relations: ON (${Object.values(prefs.cats).filter(Boolean).length}/5)`;
+
+  document.querySelectorAll('input[name="p-mode"]').forEach(r=>r.checked=r.value===prefs.mode);
+  document.querySelectorAll('input[data-cat]').forEach(c=>c.checked=Boolean(prefs.cats[c.dataset.cat]));
+  $('p-showTeluguScript').checked=prefs.showTeluguScript;
+  $('p-showOdia').checked=prefs.showOdia;
+  $('p-showCrossRefs').checked=prefs.showCrossRefs;
+
+  const refSel=$('p-refId');
+  refSel.innerHTML=D.people.map(p=>`<option value="${p.i}">${esc(p.n)} (#${p.i})</option>`).join('');
+  refSel.value=prefs.refId;
+
+  const hc=D.people.filter(p=>p.hideRel).length;
+  $('p-hiddenCount').textContent=`Individually hidden: ${hc}`;
+  $('p-unhideAll').disabled=hc===0;
+  document.querySelectorAll('[data-rp]').forEach(b=>{
+    const rp=b.dataset.rp;
+    let act=false;
+    if(rp==='off')act=!prefs.showRelations;
+    else if(rp==='confirmed')act=prefs.showRelations&&prefs.mode==='confirmed';
+    else if(rp==='close')act=prefs.showRelations&&prefs.mode==='all'&&prefs.cats.direct&&prefs.cats.uncles&&prefs.cats.siblings&&!prefs.cats.cross&&!prefs.cats.extended;
+    else if(rp==='all')act=prefs.showRelations&&prefs.mode==='all'&&Object.values(prefs.cats).every(Boolean);
+    b.classList.toggle('active',act);
+  });
+}
+
+function chip(p,withPill=true){
+  const cls='n'+(p.g==='f'?' d':'');
+  const byTag=withPill&&validYear(p.by)?`<span class="by-tag">(b. ${p.by})</span>`:'';
+  return`<button class="${cls}" data-i="${p.i}">${p.l?'Lt ':''}${esc(p.n)}</button>${byTag}${withPill?pillHtml(p):''}`;
+}
+const hit=(p,s)=>{
+  if(!s)return false;
+  const relText=computeAllPaths(prefs.refId,p.i).map(r=>[r.term,r.script,r.odia,r.eng].join(' ')).join(' ');
+  return[p.n,p.f,p.pl,p.ed,p.jb,p.nt,p.odia,p.by,relText].join(' ').toLowerCase().includes(s);
+};
+function node(p,depth){
+  const S=sp(p),K=kids(p),BK=prefs.showCrossRefs?birthKids(p):[];
+  const head=chip(p,true)+S.map(w=>' + '+chip(w,true)).join('')+(p.pl?` <small>${esc(p.pl)}</small>`:'');
+  if(!K.length&&!BK.length)return`<li>${head}</li>`;
+  const xref=BK.map(b=>{
+    const h=b.s?byId(b.s):null;
+    const lbl=h?` (married to ${esc(h.n)})`:'';
+    return`<li class="xref">↳ <button class="n d" data-i="${b.i}">${esc(b.n)}${lbl}</button>${validYear(b.by)?`<span class="by-tag">(b. ${b.by})</span>`:''}${pillHtml(b)}</li>`;
+  }).join('');
+  const list=a=>'<ul>'+a.map(k=>node(k,depth+1)).join('')+'</ul>';
+  const body=(S.length>1
+    ?S.map((w,n)=>`<div class="g">Children with ${esc(w.n)} (wife ${n+1})</div>`+list(K.filter(k=>k.m===w.i))).join('')+list(K.filter(k=>!S.some(w=>w.i===k.m)))
+    :list(K))+(xref?`<ul>${xref}</ul>`:'');
+  return`<li><details data-d="${p.i}" ${(open?open.has(p.i):depth<2)?'open':''}><summary>${head}</summary>${body}</details></li>`;
+}
+function renderTree(){
+  const s=$('q').value.trim().toLowerCase();
+  if($('tree').innerHTML)open=new Set([...document.querySelectorAll('#tree details[open]')].map(e=>+e.dataset.d));
+  $('tree').innerHTML='<ul>'+D.people.filter(p=>!p.p&&!p.s).map(p=>node(p,0)).join('')+'</ul>';
+  if(s.length>1){
+    D.people.filter(p=>hit(p,s)).forEach(p=>{
+      up(p).slice(0,-1).forEach(a=>{const d=document.querySelector(`[data-d="${a.i}"]`);if(d)d.open=true});
+      upBirth(p).slice(0,-1).forEach(a=>{const d=document.querySelector(`[data-d="${a.i}"]`);if(d)d.open=true});
+      document.querySelectorAll(`#tree [data-i="${p.i}"]`).forEach(e=>e.classList.add('hit'));
+    });
+  }
+}
+function renderPeople(){
+  const s=$('q').value.trim().toLowerCase(),cols=prefs.peopleCols;
+  const bar=`<div class="tbl-bar">
+    <strong style="font-size:.82rem;color:var(--mute)">COLUMNS:</strong>
+    <label class="inline"><input type="checkbox" data-pcol="by" ${cols.by?'checked':''}>Birth year</label>
+    <label class="inline"><input type="checkbox" data-pcol="telugu" ${cols.telugu?'checked':''}>Telugu relation</label>
+    <label class="inline"><input type="checkbox" data-pcol="script" ${cols.script?'checked':''}>Telugu script</label>
+    <label class="inline"><input type="checkbox" data-pcol="odia" ${cols.odia?'checked':''}>Odia / Address</label>
+    <label class="inline"><input type="checkbox" data-pcol="english" ${cols.english?'checked':''}>English relation</label>
+    <span style="margin-left:auto"><label class="inline">Show:
+      <select id="p-tblFilter">
+        <option value="all" ${prefs.peopleFilter==='all'?'selected':''}>All people</option>
+        <option value="confirmed" ${prefs.peopleFilter==='confirmed'?'selected':''}>Confirmed relations only</option>
+        <option value="hidden" ${prefs.peopleFilter==='hidden'?'selected':''}>Hidden relation pills</option>
+        <option value="missingby" ${prefs.peopleFilter==='missingby'?'selected':''}>Missing birth year</option>
+      </select>
+    </label></span>
+  </div>`;
+  const list=D.people.filter(p=>{
+    if(s&&!hit(p,s))return false;
+    if(prefs.peopleFilter==='hidden')return Boolean(p.hideRel);
+    if(prefs.peopleFilter==='missingby')return validYear(p.by)===null;
+    if(prefs.peopleFilter==='confirmed')return computeAllPaths(prefs.refId,p.i).some(r=>r.confirmed);
+    return true;
+  });
+  const rows=list.map(p=>{
+    const paths=computeAllPaths(prefs.refId,p.i);
+    const tel=paths.length?paths.map(r=>(r.confirmed?'✓ ':'')+esc(r.term)).join(' / '):'—';
+    const scr=paths.length?paths.map(r=>esc(r.script||'—')).join(' / '):'—';
+    const odi=esc(p.odia||(paths[0]?.odia)||'—');
+    const eng=paths.length?paths.map(r=>esc(r.eng)).join(' / '):'—';
+    return`<tr>
+      <td>${chip(p,false)}${p.hideRel?' <small>(hidden)</small>':''}</td>
+      <td>${esc(full(p))}</td>
+      ${cols.by?`<td>${validYear(p.by)||'—'}</td>`:''}
+      <td>${[byId(p.p),byId(p.m),byId(p.bp)].filter(Boolean).map(x=>chip(x,false)).join(', ')}</td>
+      <td>${(p.s?[byId(p.s)]:sp(p)).filter(Boolean).map(x=>chip(x,false)).join(', ')}</td>
+      <td>${esc(p.pl)}</td><td>${esc(p.ed)}</td><td>${esc(p.jb)}</td>
+      ${cols.telugu?`<td>${tel}</td>`:''}${cols.script?`<td>${scr}</td>`:''}${cols.odia?`<td>${odi}</td>`:''}${cols.english?`<td>${eng}</td>`:''}
+      <td>${esc(p.ms)}${p.l?', late':''}</td>
+    </tr>`;
+  }).join('');
+  $('people').innerHTML=bar+`<table><tr><th>Name</th><th>Full name</th>${cols.by?'<th>Born</th>':''}<th>Parents</th><th>Spouse</th><th>Place</th><th>Education</th><th>Profession</th>${cols.telugu?'<th>Telugu relation</th>':''}${cols.script?'<th>Script</th>':''}${cols.odia?'<th>Odia / Address</th>':''}${cols.english?'<th>English relation</th>':''}<th>Status</th></tr>${rows}</table>`;
+
+  const c=g=>D.people.filter(p=>p.g===g).length;
+  const byCount=D.people.filter(p=>validYear(p.by)!==null).length;
+  const confCount=D.people.filter(p=>p.kt||p.odia||p.relAge).length;
+  $('stats').innerHTML=`<p style="margin:0">Now in this page: <strong>${D.people.length}</strong> people, ${c('m')} male, ${c('f')} female, ${D.people.filter(p=>p.l).length} marked late, <strong>${byCount}</strong> with a birth year recorded, <strong>${confCount}</strong> with confirmed address/kinship notes.</p>`;
+}
+
+function populatePicker(sel,filter,selected){
+  const q=(filter||'').trim().toLowerCase();
+  const list=D.people.filter(p=>{
+    if(!q)return true;
+    return[p.n,p.f,p.i,p.pl,p.odia,p.by,p.p?byId(p.p)?.n:'',p.s?byId(p.s)?.n:''].join(' ').toLowerCase().includes(q);
+  });
+  sel.innerHTML=list.map(p=>{
+    const extra=[validYear(p.by)?'b. '+p.by:'',p.pl,p.p?'c/o '+byId(p.p)?.n:'',p.s?'m. '+byId(p.s)?.n:''].filter(Boolean).join(', ');
+    return`<option value="${p.i}" ${p.i===selected?'selected':''}>${esc(p.n)} (#${p.i}${extra?' · '+esc(extra):''})</option>`;
+  }).join('');
+  if(!list.some(p=>p.i===selected)&&list.length)sel.value=list[0].i;
+}
+function ageBadgeHtml(ageInfo){
+  if(!ageInfo||ageInfo.source==='self')return'';
+  if(ageInfo.source==='birthYear')return`<span class="badge auto">Auto from birth years</span>`;
+  if(ageInfo.source==='manual')return`<span class="badge">Manual age order</span>`;
+  if(ageInfo.source==='sameYear')return`<span class="badge warn">Same birth year</span>`;
+  return`<span class="badge">Age unknown</span>`;
+}
+function renderKin(){
+  populatePicker($('kFrom'),$('kFromFilter').value,fromId);
+  populatePicker($('kTo'),$('kToFilter').value,toId);
+  if($('kFrom').value)fromId=+$('kFrom').value;
+  if($('kTo').value)toId=+$('kTo').value;
+  const fromP=byId(fromId),toP=byId(toId),paths=computeAllPaths(fromId,toId);
+  if(!paths.length){$('kin-out').innerHTML=`<div class="card">No recorded ancestral or marital path between <strong>${esc(fromP?.n)}</strong> and <strong>${esc(toP?.n)}</strong>.</div>`;return}
+  let html=paths.length>1?`<div class="dual-note"><strong>Dual connection detected — both paths shown!</strong> ${esc(toP.n)} connects to ${esc(fromP.n)} via ${paths.length} distinct routes.</div>`:'';
+  paths.forEach((r,idx)=>{
+    const maxLen=Math.max(r.chainA.length,r.chainB.length),tblRows=[];
+    for(let k=0;k<maxLen;k++){
+      const aStep=r.chainA[r.chainA.length-1-k],bStep=r.chainB[r.chainB.length-1-k];
+      const fmt=st=>st?`${esc(st.p.n)}${validYear(st.p.by)?` <small>(b. ${st.p.by})</small>`:''} <small>(${st.p.g||'?'})</small>`:'—';
+      tblRows.push(`<tr><td><strong>${k===0?'Common ancestor':'Gen +'+k}</strong></td><td>${fmt(aStep)}</td><td>${fmt(bStep)}</td></tr>`);
+    }
+    html+=`<div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px">
+        <div class="term-big">${esc(r.term)}${r.script?` <small style="font-size:1.05rem;font-weight:normal">(${esc(r.script)})</small>`:''}</div>
+        <small>${paths.length>1?`Path ${idx+1} of ${paths.length}: `:''}${esc(r.routeLabel)}</small>
+      </div>
+      ${r.odia?`<div style="margin:4px 0"><strong>Odia / Household address:</strong> ${esc(r.odia)}</div>`:''}
+      <div style="margin:6px 0 8px">
+        ${r.confirmed?'<span class="badge ok">✓ Confirmed</span>':'<span class="badge">Calculated</span>'}
+        ${ageBadgeHtml(r.ageInfo)}
+        <span class="badge">${r.cross===1?'Cross line':r.cross===0?'Parallel line':'Ambiguous parity'}</span>
+        <span class="badge">${esc(r.eng)}</span>
+        ${r.isHalf?'<span class="badge warn">Half-relation</span>':''}
+        ${r.viaAdoption?'<span class="badge warn">via adoption of Narayan Rao</span>':''}
+      </div>
+      ${r.ageInfo&&r.ageInfo.label?`<p class="g" style="margin:0 0 4px"><strong>Age basis:</strong> ${esc(r.ageInfo.label)}</p>`:''}
+      ${r.extra?`<p class="g" style="margin:0 0 6px">${esc(r.extra)}</p>`:''}
+      <p style="margin:0 0 10px;font-size:.9rem"><strong>How it works:</strong> ${esc(r.parityNote)}.</p>
+      ${tblRows.length?`<div class="wide"><table><tr><th>Generation</th><th>${esc(fromP.n)}’s line</th><th>${esc(toP.n)}’s line</th></tr>${tblRows.join('')}</table></div>`:''}
+    </div>`;
+  });
+  $('kin-out').innerHTML=html;
+}
+
+const PRESETS=[
+  [237,238,'P Krishna'],[237,239,'Indira'],[237,309,'P Ramarao'],
+  [237,310,'P Gitanjali'],[237,314,'P Nageswar'],[237,315,'Bobby Akka'],
+  [237,311,'Prithviraj'],[237,319,'Chandragupta'],[237,205,'P Bhaskar Rao'],[237,181,'P Chidananda']
+];
+$('kPresets').innerHTML=PRESETS.map(([f,t,lbl])=>`<button class="pill" data-pf="${f}" data-pt="${t}">${esc(lbl)}</button>`).join('');
+
+function render(){updateOwnerBar();syncToggleUI();renderTree();renderPeople();if(!$('kin').hidden)renderKin()}
+function switchTab(v){
+  ['tree','kin','people','about'].forEach(id=>$(id).hidden=id!==v);
+  document.querySelectorAll('button.tab').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
+  render();
+}
+
+// =========================================================================
+// MEMBER DIALOG (VIEW + OWNER EDIT + CAUTION-GUARDED DELETE/UNLINK)
+// =========================================================================
+const F={
+  n:'Name',f:'Full name',g:'Gender',ms:'Marital status',
+  by:'Year of birth (4 digits, optional)',
+  pl:'Place (wife: birth place; others: living)',ed:'Education',
+  jb:'Profession',odia:'Odia / household address',nt:'Notes'
+};
+function renderAgeBoxContent(p,ref){
+  const anchor=findAgeAnchor(p,ref),diff=getLineageGen(p)-getLineageGen(ref);
+  if(p.i===ref.i)return`<div class="age-box neutral"><strong>Reference person (${esc(ref.n)}).</strong> Enter Year of birth above so cousins &amp; siblings in this generation calculate older/younger automatically.</div>`;
+  if(!anchor&&diff>=1)return`<div class="age-box neutral"><strong>Younger generation than ${esc(ref.n)}</strong> — no age comparison needed for Telugu kinship terms.</div>`;
+  if(!anchor)return`<div class="age-box neutral">No same-generation ancestor anchor found for ${esc(ref.n)}.</div>`;
+  const info=getRelativeAge(p,anchor),isAuto=info.source==='birthYear';
+  const curManual=(p.relAge&&p.relAge[String(anchor.i)])||'';
+  const missingWho=[!validYear(p.by)?p.n:'',!validYear(anchor.by)?anchor.n:''].filter(Boolean);
+  return`<div class="age-box">
+    <div><strong>Age vs ${esc(anchor.n)}</strong> ${diff===0?`<small>(same generation as ${esc(ref.n)})</small>`:`<small>(parental tier relative to ${esc(ref.n)})</small>`}</div>
+    <div class="age-status">${isAuto?`<span class="badge auto">Auto-calculated: ${info.dir==='older'?'Older':'Younger'} than ${esc(anchor.n)} (${p.by} vs ${anchor.by})</span>`:esc(info.label)}</div>
+    <select data-relage="${anchor.i}" ${isAuto?'disabled':''}>
+      <option value="" ${curManual===''?'selected':''}>Not known</option>
+      <option value="older" ${curManual==='older'?'selected':''}>Older than ${esc(anchor.n)}</option>
+      <option value="younger" ${curManual==='younger'?'selected':''}>Younger than ${esc(anchor.n)}</option>
+    </select>
+    ${isAuto?`<div class="g" style="font-size:.78rem;margin-top:3px">Clear either birth year to override manually.</div>`:(missingWho.length?`<div class="g" style="font-size:.78rem;margin-top:3px">Missing birth year for: ${esc(missingWho.join(' & '))}. ${!validYear(anchor.by)?`<button type="button" class="link-btn" data-jump="${anchor.i}">Set ${esc(anchor.n)}’s birth year →</button>`:''}</div>`:'')}
+  </div>`;
+}
+
+function show(i,focusBy=false){
+  cur=i;const p=byId(i);if(!p)return;
+  const S=p.s?[byId(p.s)].filter(Boolean):sp(p);
+  const K=p.s?D.people.filter(x=>x.m===i):kids(p);
+  const BK=birthKids(p),par=byId(p.p),bpar=byId(p.bp);
+  const refP=byId(prefs.refId),paths=computeAllPaths(prefs.refId,i);
+
+  let h=`<h2>${p.l?'Lt ':''}${esc(full(p))}</h2>`;
+  const mPath=up(p),bPath=upBirth(p);
+  if(bPath.length)h+=`<p style="margin:2px 0"><small>Birth line: ${bPath.map(x=>esc(x.n)).join(' › ')}</small></p>`;
+  h+=`<p style="margin:2px 0 8px"><small>${bPath.length?'Marital line: ':''}${mPath.map(x=>esc(x.n)).join(' › ')}</small></p>`;
+
+  if(i!==prefs.refId&&paths.length){
+    h+=`<div class="rel-box">
+      <div style="margin-bottom:4px"><strong>Relation to ${esc(refP.n)}:</strong></div>
+      ${paths.map(r=>`<div style="margin:3px 0"><strong>${esc(r.term)}</strong>${r.script?` (${esc(r.script)})`:''}${r.odia?` &middot; <strong>${esc(r.odia)}</strong>`:''} ${r.confirmed?'<span class="badge ok">✓ Confirmed</span>':'<span class="badge">Inferred</span>'} ${ageBadgeHtml(r.ageInfo)} <small>— ${esc(r.eng)}${paths.length>1?' · '+esc(r.routeLabel):''}</small></div>`).join('')}
+      <label class="inline" style="margin-top:8px;font-weight:bold"><input type="checkbox" data-toggle-hide="${p.i}" ${p.hideRel?'':'checked'}>Show this person’s relation pill in Tree</label>
+      ${!prefs.showRelations?'<div class="g" style="font-size:.78rem">Note: Global Relations toggle is currently OFF.</div>':''}
+    </div>`;
+  }
+
+  if(owner&&edit){
+    h+=Object.entries(F).map(([k,t])=>{
+      if(k==='g'||k==='ms'){
+        const opts=k==='g'?['m','f','']:['Married','Unmarried',''];
+        return`<label>${t}<select data-k="${k}">${opts.map(v=>`<option value="${v}" ${p[k]===v?'selected':''}>${{m:'Male',f:'Female','':'Not known'}[v]||v}</option>`).join('')}</select></label>`;
+      }
+      if(k==='by')return`<label>${t}<input id="inp-by" type="number" min="1800" max="2027" step="1" placeholder="e.g. 1990" data-k="by" value="${validYear(p.by)||''}"></label><div id="age-box-wrap">${renderAgeBoxContent(p,refP)}</div>`;
+      if(k==='nt')return`<label>${t}<textarea data-k="${k}" rows="2">${esc(p[k])}</textarea></label>`;
+      return`<label>${t}<input data-k="${k}" value="${esc(p[k])}"></label>`;
+    }).join('');
+    h+=`<label class="inline"><input type="checkbox" data-k="l" ${p.l?'checked':''}>Late</label>`;
+    if(par&&sp(par).length)h+=`<label>Other parent (mother)<select data-k="m"><option value="0">Not known</option>${sp(par).map(w=>`<option value="${w.i}" ${p.m===w.i?'selected':''}>${esc(w.n)}</option>`).join('')}</select></label>`;
+    h+=`<label>Birth / lineage father (bp)<select data-k="bp"><option value="0">None</option>${D.people.filter(x=>x.i!==p.i).map(x=>`<option value="${x.i}" ${p.bp===x.i?'selected':''}>${esc(x.n)} (#${x.i})</option>`).join('')}</select></label>`;
+    h+=`<label>Birth / lineage mother (bm)<select data-k="bm"><option value="0">None</option>${D.people.filter(x=>x.i!==p.i).map(x=>`<option value="${x.i}" ${p.bm===x.i?'selected':''}>${esc(x.n)} (#${x.i})</option>`).join('')}</select></label>`;
+    if(p.bp||p.bm)h+=`<button type="button" data-a="unlinkbp" class="btn-warn" style="margin-top:4px;font-size:.8rem">Unlink birth-parent</button>`;
+    if(p.s)h+=`<button type="button" data-a="unlinks" class="btn-warn" style="margin-top:4px;margin-left:4px;font-size:.8rem">Unlink marriage</button>`;
+
+    const ov=getKtOverride(p,prefs.refId)||{term:'',sc:'',odia:'',ok:false,note:''};
+    h+=`<details style="border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px">
+      <summary style="font-size:.86rem;cursor:pointer;font-weight:bold">Manual Telugu override (kt) for ${esc(refP.n)}</summary>
+      <label>Telugu term<input data-kt="te" value="${esc(ov.term)}"></label>
+      <label>Telugu script<input data-kt="sc" value="${esc(ov.sc)}"></label>
+      <label>Odia / household term<input data-kt="odia" value="${esc(ov.odia)}"></label>
+      <label class="inline"><input type="checkbox" data-kt="ok" ${ov.ok?'checked':''}>Confirmed ✓</label>
+      <button type="button" data-a="clearkt" style="margin-top:4px;font-size:.8rem">Clear override</button>
+    </details>`;
+    h+=`<div class="actions">
+      <button data-a="child">Add child</button>
+      ${p.s?'':'<button data-a="spouse">Add wife or husband</button>'}
+      <button data-a="del" class="btn-danger">Delete person</button>
+      <button data-a="doneedit">Done editing</button>
+      <button data-a="close">Close</button>
+    </div>`;
+  }else{
+    const y=validYear(p.by);
+    const ageNow=y&&!p.l?` (~${2027-y-1}–${2027-y} yrs in 2027)`:'';
+    h+=`<div style="margin:6px 0"><strong>Born / Age:</strong> ${y?`${y}${ageNow}`:`<span class="g">Not recorded</span>${owner?` <button type="button" class="link-btn" data-a="addby">Add year of birth</button>`:''}`}</div>`;
+    h+=Object.entries(F).filter(([k])=>!['n','f','g','by'].includes(k)&&p[k]).map(([k,t])=>`<div style="margin:3px 0"><small>${t.split(' (')[0]}:</small> ${esc(p[k])}</div>`).join('');
+    h+=`<div class="actions">
+      ${owner?`<button data-a="editperson">Edit this person</button>`:''}
+      <button data-a="openkin">Open in Kinship calculator</button>
+      <button data-a="close">Done</button>
+    </div>`;
+  }
+
+  for(const[t,a]of[['Birth parents',[bpar,byId(p.bm)].filter(Boolean)],['Parents',[par,byId(p.m)].filter(Boolean)],['Spouse',S],['Children',[...K,...BK]]]){
+    if(a.length)h+=`<p style="margin:10px 0 2px"><strong>${t}:</strong> ${a.map(x=>chip(x,false)).join(', ')}</p>`;
+  }
+  $('box').innerHTML=h;
+  if(!$('box').open)$('box').showModal();
+  if(focusBy)setTimeout(()=>{const el=$('inp-by');if(el)el.focus()},20);
+}
+
+function create(o){
+  pushUndo();
+  const i=Math.max(...D.people.map(p=>p.i))+1;
+  D.people.push({i,n:'New person',g:'m',l:0,f:'',ms:'',pl:'',ed:'',jb:'',nt:'',...o});
+  saveNoUndo();show(i);
+}
+
+// =========================================================================
+// GLOBAL EVENTS & KEYBOARD SHORTCUTS
+// =========================================================================
+$('owner-toggle').onclick=()=>{owner=!owner;if(!owner)edit=false;render()};
+$('ed').onclick=()=>{edit=!edit;updateOwnerBar();if(edit)toast('Edit mode ON — tap any name to edit or add family.')};
+$('undo-btn').onclick=doUndo;
+$('redo-btn').onclick=doRedo;
+$('check-live-btn').onclick=()=>checkLiveData(true);
+$('pub-btn').onclick=()=>publishToGitHub();
+$('hist-btn').onclick=()=>openHistoryModal('data.json');
+$('backup-btn').onclick=openBackupModal;
+$('gh-setup-btn').onclick=openGhSetup;
+
+$('revert-local-btn').onclick=async()=>{
+  const diff=computeDiff(baseD,D);
+  if(!diff.total)return;
+  const ok=await cautionModal({
+    title:'Revert all unpublished local edits?',
+    level:'warn',
+    summaryHtml:'This will restore your draft back to the last live/base snapshot and discard:'+diffSummaryHtml(diff),
+    confirmText:'Revert local edits',
+    requireCheckText:'I understand my unpublished edits will be discarded'
+  });
+  if(!ok)return;
+  pushUndo();
+  D=clone(baseD);
+  saveNoUndo();
+  toast('Reverted local edits to base snapshot.');
+};
+
+$('rel-toggle').onclick=()=>{prefs.showRelations=!prefs.showRelations;savePrefs();render()};
+$('rel-filter-btn').onclick=()=>{const pan=$('rel-drawer'),openNow=pan.hidden;pan.hidden=!openNow;$('rel-filter-btn').setAttribute('aria-expanded',String(openNow))};
+$('p-refId').onchange=e=>{prefs.refId=+e.target.value;savePrefs();render()};
+$('p-showTeluguScript').onchange=e=>{prefs.showTeluguScript=e.target.checked;savePrefs();render()};
+$('p-showOdia').onchange=e=>{prefs.showOdia=e.target.checked;savePrefs();render()};
+$('p-showCrossRefs').onchange=e=>{prefs.showCrossRefs=e.target.checked;savePrefs();render()};
+$('p-unhideAll').onclick=()=>{pushUndo();D.people.forEach(p=>delete p.hideRel);saveNoUndo();toast('All hidden relation pills restored.')};
+$('rel-drawer').onchange=e=>{
+  if(e.target.name==='p-mode'){prefs.mode=e.target.value;savePrefs();render()}
+  if(e.target.dataset.cat){prefs.cats[e.target.dataset.cat]=e.target.checked;savePrefs();render()}
+};
+$('people').onchange=e=>{
+  if(e.target.dataset.pcol){prefs.peopleCols[e.target.dataset.pcol]=e.target.checked;savePrefs();renderPeople()}
+  if(e.target.id==='p-tblFilter'){prefs.peopleFilter=e.target.value;savePrefs();renderPeople()}
+};
+
+$('box').oninput=e=>{
+  if(e.target.dataset.k==='by'){
+    const p=byId(cur);if(!p)return;
+    const raw=e.target.value.trim();
+    if(raw==='')delete p.by;
+    else{const y=validYear(raw);if(y!==null)p.by=y}
+    const wrap=$('age-box-wrap');
+    if(wrap)wrap.innerHTML=renderAgeBoxContent(p,byId(prefs.refId));
+    try{localStorage.ft=JSON.stringify(D)}catch(err){}
+    render();
+  }
+};
+$('box').onchange=async e=>{
+  const p=byId(cur);if(!p)return;
+  if(e.target.dataset.toggleHide!==undefined){
+    if(e.target.checked)delete p.hideRel;else p.hideRel=true;
+    saveNoUndo();return;
+  }
+  if(e.target.dataset.relage){
+    pushUndo();
+    const anchor=e.target.dataset.relage,v=e.target.value;
+    if(!p.relAge)p.relAge={};
+    if(v)p.relAge[anchor]=v;else delete p.relAge[anchor];
+    if(!Object.keys(p.relAge).length)delete p.relAge;
+    saveNoUndo();show(cur);return;
+  }
+  if(e.target.dataset.kt){
+    pushUndo();
+    if(!p.kt||typeof p.kt!=='object')p.kt={};
+    const key=String(prefs.refId);
+    if(!p.kt[key]||typeof p.kt[key]==='string')p.kt[key]={te:typeof p.kt[key]==='string'?p.kt[key]:'',ok:true};
+    const f=e.target.dataset.kt;
+    p.kt[key][f]=f==='ok'?e.target.checked:e.target.value;
+    if(!p.kt[key].te&&!p.kt[key].odia)delete p.kt[key];
+    if(!Object.keys(p.kt).length)delete p.kt;
+    saveNoUndo();return;
+  }
+  const k=e.target.dataset.k;if(!k)return;
+  if((k==='bp'||k==='bm')&&+e.target.value===0&&p[k]){
+    const ok=await cautionModal({
+      title:'Clear birth-parent link?',
+      level:'warn',
+      summaryHtml:`Remove <strong>${esc(byId(p[k])?.n||'parent')}</strong> as birth-line parent of <strong>${esc(p.n)}</strong>?`,
+      confirmText:'Clear link'
+    });
+    if(!ok){show(cur);return}
+  }
+  pushUndo();
+  if(k==='l')p[k]=+e.target.checked;
+  else if(k==='by'){
+    const raw=e.target.value.trim();
+    if(raw==='')delete p.by;
+    else{const y=validYear(raw);if(y!==null)p.by=y;else{toast('Enter a 4-digit year between 1800 and 2027.');return}}
+  }
+  else if(k==='m'||k==='bp'||k==='bm'){const v=+e.target.value;if(v)p[k]=v;else delete p[k]}
+  else p[k]=e.target.value;
+  saveNoUndo();
+  if(k==='by')show(cur,false);
+};
+
+document.onclick=async e=>{
+  const rp=e.target.closest('[data-rp]');
+  if(rp){
+    const mode=rp.dataset.rp;
+    if(mode==='off')prefs.showRelations=false;
+    else if(mode==='confirmed'){prefs.showRelations=true;prefs.mode='confirmed'}
+    else if(mode==='close'){prefs.showRelations=true;prefs.mode='all';prefs.cats={direct:true,uncles:true,siblings:true,cross:false,extended:false}}
+    else if(mode==='all'){prefs.showRelations=true;prefs.mode='all';prefs.cats={direct:true,uncles:true,siblings:true,cross:true,extended:true}}
+    savePrefs();render();return;
+  }
+  const j=e.target.closest('[data-jump]');
+  if(j){owner=true;edit=true;updateOwnerBar();show(+j.dataset.jump,true);return}
+  const pr=e.target.closest('[data-pf]');
+  if(pr){fromId=+pr.dataset.pf;toId=+pr.dataset.pt;$('kFromFilter').value='';$('kToFilter').value='';renderKin();return}
+  const b=e.target.closest('[data-i],[data-a],[data-v]');
+  if(!b)return;
+  if(b.dataset.v){switchTab(b.dataset.v);return}
+  if(b.dataset.i){show(+b.dataset.i);return}
+  const a=b.dataset.a,p=byId(cur);
+  if(a==='close')$('box').close();
+  if(a==='editperson'){edit=true;updateOwnerBar();show(cur)}
+  if(a==='addby'){edit=true;updateOwnerBar();show(cur,true)}
+  if(a==='doneedit'){edit=false;updateOwnerBar();show(cur)}
+  if(a==='openkin'){$('box').close();fromId=prefs.refId;toId=cur;$('kFromFilter').value='';$('kToFilter').value='';switchTab('kin')}
+  if(a==='clearkt'&&p.kt){pushUndo();delete p.kt[String(prefs.refId)];if(!Object.keys(p.kt).length)delete p.kt;saveNoUndo();show(cur)}
+  if(a==='unlinkbp'){
+    const ok=await cautionModal({
+      title:'Unlink birth-parent?',
+      level:'warn',
+      summaryHtml:`This removes the birth-line parent link(s) from <strong>${esc(p.n)}</strong> so they will no longer appear as a cross-reference.`,
+      confirmText:'Unlink'
+    });
+    if(!ok)return;
+    pushUndo();delete p.bp;delete p.bm;saveNoUndo();show(cur);
+  }
+  if(a==='unlinks'){
+    const ok=await cautionModal({
+      title:'Unlink marriage?',
+      level:'warn',
+      summaryHtml:`This removes the marriage link between <strong>${esc(p.n)}</strong> and <strong>${esc(byId(p.s)?.n||'spouse')}</strong>.`,
+      confirmText:'Unlink marriage'
+    });
+    if(!ok)return;
+    pushUndo();delete p.s;saveNoUndo();show(cur);
+  }
+  if(a==='child')create(p.s?{p:p.s,m:p.i}:{p:p.i,m:sp(p)[0]?.i});
+  if(a==='spouse')create({s:p.i,g:p.g==='f'?'m':'f',ms:'Married'});
+  if(a==='del'){
+    const deps=D.people.filter(x=>x.p===p.i||x.m===p.i||x.bp===p.i||x.bm===p.i);
+    if(deps.length){
+      await cautionModal({
+        title:'Cannot delete yet — linked children exist',
+        level:'info',
+        summaryHtml:`<strong>${esc(p.n)}</strong> has <strong>${deps.length}</strong> dependent child / birth-line record(s). Delete or reassign them first:`,
+        detailsList:deps.map(x=>`${esc(x.n)} (#${x.i})`),
+        confirmText:'OK',cancelText:'Close'
+      });
+      return;
+    }
+    const linkedSpouses=sp(p);
+    if(linkedSpouses.length){
+      const ok=await cautionModal({
+        title:'Delete person & linked spouse(s)?',
+        level:'danger',
+        summaryHtml:`Deleting <strong>${esc(full(p))}</strong> will <strong>also remove</strong> the following linked spouse record(s):`,
+        detailsList:linkedSpouses.map(x=>`${esc(x.n)} (#${x.i})`),
+        confirmText:'Delete all listed',
+        requireTypeWord:'DELETE'
+      });
+      if(!ok)return;
+      pushUndo();
+      D.people=D.people.filter(x=>x.i!==p.i&&x.s!==p.i);
+      D.people.forEach(x=>{if(x.m===p.i)delete x.m;if(x.bp===p.i)delete x.bp;if(x.bm===p.i)delete x.bm});
+      $('box').close();saveNoUndo();toast('Removed '+p.n+' and linked spouse(s).');
+      return;
+    }
+    const ok=await cautionModal({
+      title:'Delete '+p.n+'?',
+      level:'danger',
+      summaryHtml:`You are about to remove <strong>${esc(full(p))}</strong> (#${p.i})${p.p?' — child of '+esc(byId(p.p)?.n||''):''}. You can still Undo right after.`,
+      confirmText:'Delete person',
+      requireCheckText:`I understand ${p.n} will be removed`
+    });
+    if(!ok)return;
+    pushUndo();
+    D.people=D.people.filter(x=>x.i!==p.i);
+    D.people.forEach(x=>{if(x.m===p.i)delete x.m;if(x.bp===p.i)delete x.bp;if(x.bm===p.i)delete x.bm});
+    $('box').close();saveNoUndo();toast('Removed '+p.n);
+  }
+};
+
+document.addEventListener('keydown',e=>{
+  if(!owner)return;
+  const tag=(document.activeElement?.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea'||tag==='select')return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){
+    e.preventDefault();
+    if(e.shiftKey)doRedo();else doUndo();
+  }
+});
+
+$('kFromFilter').oninput=()=>populatePicker($('kFrom'),$('kFromFilter').value,fromId);
+$('kToFilter').oninput=()=>populatePicker($('kTo'),$('kToFilter').value,toId);
+$('kFrom').onchange=()=>{fromId=+$('kFrom').value;renderKin()};
+$('kTo').onchange=()=>{toId=+$('kTo').value;renderKin()};
+$('kSwap').onclick=()=>{const t=fromId;fromId=toId;toId=t;$('kFromFilter').value='';$('kToFilter').value='';renderKin()};
+$('q').oninput=render;
+$('me').onclick=()=>{
+  const p=byId(237)||D.people.find(x=>x.n==='Jaideep');if(!p)return;
+  switchTab('tree');
+  up(p).forEach(a=>{const d=document.querySelector(`[data-d="${a.i}"]`);if(d)d.open=true});
+  document.querySelectorAll(`#tree [data-i="${p.i}"]`).forEach(el=>el.classList.add('hit'));
+  show(p.i);
+};
+
+render();
+checkLiveData(false);
+})();
+</script>
+
+</body></html>
