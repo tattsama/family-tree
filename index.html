@@ -1,0 +1,2976 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Paidishetty Family Tree</title>
+<script>
+// Pre-paint theme initialization to prevent white flash (safe in sandboxed iframes)
+(function(){
+  try {
+    var t = localStorage.getItem('ftTheme');
+    if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<style>
+  :root {
+    --bg: #faf7f2;
+    --bg-elev: #ffffff;
+    --bg-soft: #f3ede2;
+    --bg-hover: #ece3d3;
+    --border: #e2d8c7;
+    --border-strong: #cbbca3;
+    --text: #1f2421;
+    --text-muted: #5f665f;
+    --text-faint: #848b84;
+    --accent: #9a5b13;
+    --accent-soft: #fdf2e3;
+    --accent-border: #e6c28f;
+    --link-bg: #f3ecff;
+    --link-text: #5b21b6;
+    --link-border: #c4b5fd;
+    --trace-bg: #fef3c7;
+    --trace-border: #d97706;
+    --trace-text: #78350f;
+    --danger: #b91c1c;
+    --danger-bg: #fef2f2;
+    --danger-border: #fca5a5;
+    --ok: #15803d;
+    --ok-bg: #f0fdf4;
+    --ok-border: #86efac;
+    --shadow: 0 2px 10px rgba(31, 36, 33, 0.06);
+    --shadow-lg: 0 14px 36px rgba(31, 36, 33, 0.18);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --tree-line: #d4c8b4;
+  }
+
+  [data-theme="dark"] {
+    --bg: #121518;
+    --bg-elev: #1b2025;
+    --bg-soft: #232a31;
+    --bg-hover: #2c353e;
+    --border: #2f3943;
+    --border-strong: #465463;
+    --text: #edf1f4;
+    --text-muted: #a9b4be;
+    --text-faint: #7d8994;
+    --accent: #f59e0b;
+    --accent-soft: #2d2415;
+    --accent-border: #784f12;
+    --link-bg: #271f3b;
+    --link-text: #d8b4fe;
+    --link-border: #6d28d9;
+    --trace-bg: #362812;
+    --trace-border: #f59e0b;
+    --trace-text: #fde68a;
+    --danger: #f87171;
+    --danger-bg: #32181a;
+    --danger-border: #7f1d1d;
+    --ok: #4ade80;
+    --ok-bg: #142c1d;
+    --ok-border: #166534;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+    --tree-line: #394652;
+  }
+
+  [hidden] { display: none !important; }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    padding: 7px 12px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  }
+  button:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+  button:active { transform: translateY(1px); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+  button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  [data-theme="dark"] button.primary { color: #121518; font-weight: 600; }
+  button.primary:hover { filter: brightness(1.06); }
+
+  button.danger {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--danger);
+  }
+  button.danger:hover { filter: brightness(0.96); }
+
+  input[type="text"], input[type="number"], input[type="password"], select, textarea {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 11px;
+    font-size: 0.9rem;
+    width: 100%;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  /* Header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    user-select: none;
+  }
+  .brand-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    cursor: default;
+  }
+  .brand-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-tabs {
+    display: inline-flex;
+    background: var(--bg-soft);
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    gap: 3px;
+  }
+  .nav-tab {
+    border: none;
+    background: transparent;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .nav-tab:hover { background: var(--bg-hover); color: var(--text); }
+  .nav-tab.active {
+    background: var(--bg-elev);
+    color: var(--accent);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  /* Owner bar */
+  .owner-bar {
+    background: var(--accent-soft);
+    border-bottom: 1px solid var(--accent-border);
+  }
+  .owner-bar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 8px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .owner-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--accent-border);
+    background: var(--bg-elev);
+  }
+  .owner-bar button {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+  }
+  .owner-bar button.active-toggle {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  [data-theme="dark"] .owner-bar button.active-toggle { color: #121518; }
+
+  /* Filter drawer */
+  .rel-filter-drawer {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 16px 12px;
+    border-top: 1px dashed var(--accent-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .filter-chip {
+    font-size: 0.76rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+  }
+  .filter-chip.on {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  [data-theme="dark"] .filter-chip.on { color: #121518; }
+
+  /* Conflict / Error banners */
+  .banner {
+    max-width: 1180px;
+    margin: 12px auto 0;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .banner.warn {
+    background: var(--trace-bg);
+    border: 1px solid var(--trace-border);
+    color: var(--trace-text);
+  }
+  .banner.err {
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    color: var(--danger);
+  }
+
+  /* Main Container */
+  .main-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  /* Tree Controls */
+  .tree-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1 1 280px;
+    max-width: 460px;
+  }
+  .search-input {
+    padding-left: 34px !important;
+  }
+  .search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-faint);
+    pointer-events: none;
+    font-size: 0.9rem;
+  }
+  .search-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+    max-height: 320px;
+    overflow-y: auto;
+  }
+  .search-item {
+    padding: 9px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .search-item:last-child { border-bottom: none; }
+  .search-item:hover, .search-item.active { background: var(--accent-soft); }
+  .search-item-name { font-weight: 600; font-size: 0.9rem; }
+  .search-item-meta { font-size: 0.76rem; color: var(--text-muted); }
+
+  .tree-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .legend-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--link-bg);
+    color: var(--link-text);
+    border: 1px solid var(--link-border);
+    font-weight: 500;
+  }
+
+  /* Trace Banner */
+  .trace-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 14px;
+    margin-bottom: 12px;
+    border-radius: var(--radius-sm);
+    background: var(--trace-bg);
+    border: 1px solid var(--trace-border);
+    color: var(--trace-text);
+    font-size: 0.88rem;
+  }
+  .trace-banner strong { font-weight: 700; }
+
+  /* Tree Rendering */
+  .tree-container {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 14px;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+  }
+  .tree-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .tree-children {
+    list-style: none;
+    margin: 4px 0 6px 18px;
+    padding: 0 0 0 14px;
+    border-left: 2px solid var(--tree-line);
+  }
+  .tree-node {
+    margin: 4px 0;
+  }
+  .node-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .toggle-btn {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    padding: 0;
+    margin-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    border-radius: 6px;
+    background: var(--bg-soft);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .toggle-btn:hover { background: var(--bg-hover); color: var(--text); }
+  .toggle-spacer {
+    width: 24px;
+    min-width: 24px;
+    height: 24px;
+    display: inline-block;
+  }
+
+  .couple-card {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.2s ease;
+    max-width: 100%;
+  }
+  .couple-card:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-soft);
+  }
+  .couple-card.traced {
+    background: var(--trace-bg);
+    border-color: var(--trace-border);
+    box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.22);
+  }
+  .couple-card.pulse {
+    animation: pulseHighlight 1.8s ease;
+  }
+  @keyframes pulseHighlight {
+    0% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.65); background: var(--link-bg); }
+    50% { box-shadow: 0 0 0 8px rgba(124, 58, 237, 0); background: var(--link-bg); }
+    100% { box-shadow: none; }
+  }
+
+  .person-btn {
+    border: none;
+    background: transparent;
+    padding: 2px 4px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    text-align: left;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .person-btn:hover {
+    background: var(--bg-hover);
+    color: var(--accent);
+  }
+  .person-btn.late { color: var(--text-muted); }
+
+  .spouse-sep {
+    color: var(--text-faint);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0 2px;
+  }
+  .wife-tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .meta-tag {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+  .child-count {
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    background: var(--bg-soft);
+    padding: 1px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+  .rel-pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .inter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--link-bg);
+    color: var(--link-text);
+    border: 1px solid var(--link-border);
+    cursor: pointer;
+  }
+  .inter-badge:hover { filter: brightness(0.95); }
+
+  .birth-xref-card {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--link-bg);
+    border: 1px dashed var(--link-border);
+    color: var(--link-text);
+    font-size: 0.84rem;
+  }
+
+  /* Directory Table */
+  .dir-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .dir-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .dir-search { max-width: 380px; }
+  .table-wrap { overflow-x: auto; }
+  table.dir-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  table.dir-table th {
+    text-align: left;
+    padding: 10px 10px;
+    border-bottom: 2px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  table.dir-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.dir-table tbody tr { cursor: pointer; }
+  table.dir-table tbody tr:hover { background: var(--bg-soft); }
+
+  /* Kinship View (Owner only) */
+  .kin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .kin-result {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+  }
+  .kin-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  /* Dialogs */
+  dialog {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+    color: var(--text);
+    padding: 0;
+    width: min(620px, calc(100vw - 24px));
+    max-height: calc(100vh - 32px);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+  dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(2px);
+  }
+  .dlg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-soft);
+  }
+  .dlg-title { margin: 0; font-size: 1.08rem; font-weight: 700; }
+  .dlg-body {
+    padding: 16px 18px;
+    overflow-y: auto;
+    max-height: calc(100vh - 150px);
+  }
+  .dlg-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-soft);
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 8px 12px;
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+  }
+  .detail-label { color: var(--text-muted); font-weight: 600; font-size: 0.82rem; }
+  .chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .person-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .person-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  .form-row { margin-bottom: 11px; }
+  .form-row label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .form-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text-muted);
+  }
+  .badge.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+  .badge.accent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 90;
+    background: var(--text);
+    color: var(--bg);
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.86rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    max-width: 340px;
+  }
+
+  @media (max-width: 640px) {
+    .header-inner { padding: 10px 12px; }
+    .main-wrap { padding: 12px; }
+    .detail-grid { grid-template-columns: 1fr; gap: 3px; }
+    .form-2col { grid-template-columns: 1fr; }
+    .tree-children { margin-left: 10px; padding-left: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <h1 class="brand-title" id="siteTitle">Paidishetty Family Tree</h1>
+      <div class="brand-sub">Lineage of Sri Rameya Subudhi &bull; Kalinga Vaisya &bull; Paidichitti</div>
+    </div>
+    <div class="header-controls">
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button type="button" class="nav-tab active" id="tabTree" data-tab="tree">Tree</button>
+        <button type="button" class="nav-tab" id="tabDirectory" data-tab="directory">Directory</button>
+        <button type="button" class="nav-tab" id="tabKinship" data-tab="kinship" hidden>Kinship</button>
+      </nav>
+      <button type="button" id="themeToggle" aria-label="Toggle theme">🌙 Dark</button>
+    </div>
+  </div>
+
+  <!-- Hidden Owner Bar (unlocked via ?owner=1, Ctrl+Shift+O, or 5 taps on title) -->
+  <div class="owner-bar" id="ownerBar" hidden>
+    <div class="owner-bar-inner">
+      <span class="owner-badge">🔓 Owner Mode</span>
+      <button type="button" id="btnLockOwner">Lock</button>
+      <button type="button" id="btnJaideepLine">Jaideep's line</button>
+      <button type="button" id="btnToggleRels">Relations: OFF</button>
+      <button type="button" id="btnRelFilters">Filter relations ▾</button>
+      <button type="button" id="btnUndo" disabled>↶ Undo</button>
+      <button type="button" id="btnRedo" disabled>↷ Redo</button>
+      <button type="button" id="btnPublish" class="primary">Publish to GitHub</button>
+      <button type="button" id="btnHistory">History / Revert</button>
+      <button type="button" id="btnBackup">Backup / Restore</button>
+    </div>
+    <div class="rel-filter-drawer" id="relFilterDrawer" hidden></div>
+  </div>
+</header>
+
+<div class="banner err" id="bootError" hidden></div>
+<div class="banner warn" id="syncConflictBanner" hidden>
+  <span><strong>Live data updated:</strong> A newer <code>data.json</code> is available on the server than your local draft.</span>
+  <div style="display:flex;gap:8px;">
+    <button type="button" id="btnLoadRemote">Load live data</button>
+    <button type="button" id="btnKeepLocal">Keep my draft</button>
+  </div>
+</div>
+
+<main class="main-wrap">
+  <!-- TREE VIEW -->
+  <section id="viewTree">
+    <div class="tree-controls">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="treeSearch" class="search-input" placeholder="Search a name & press Enter to trace their line..." autocomplete="off">
+        <div class="search-dropdown" id="searchDropdown" hidden></div>
+      </div>
+      <div class="tree-actions">
+        <button type="button" id="btnExpandAll">Expand all</button>
+        <button type="button" id="btnCollapseAll">Collapse</button>
+        <span class="legend-pill" title="Inter-family marriage linking two branches">⚭ Inter-family marriage</span>
+      </div>
+    </div>
+
+    <div class="trace-banner" id="traceBanner" hidden>
+      <div>Showing line for: <strong id="traceName"></strong></div>
+      <button type="button" id="btnClearTrace">Clear (Esc)</button>
+    </div>
+
+    <div class="tree-container" id="treeContainer"></div>
+  </section>
+
+  <!-- DIRECTORY VIEW -->
+  <section id="viewDirectory" hidden>
+    <div class="dir-card">
+      <div class="dir-toolbar">
+        <input type="text" id="dirSearch" class="dir-search" placeholder="Filter directory by name, spouse, location, branch...">
+        <span class="meta-tag" id="dirCount"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="dir-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Spouse(s)</th>
+              <th>Parent / Branch</th>
+              <th>Location</th>
+              <th>Birth Year</th>
+            </tr>
+          </thead>
+          <tbody id="dirBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- KINSHIP VIEW (OWNER ONLY) -->
+  <section id="viewKinship" hidden>
+    <div class="kin-grid">
+      <div class="card">
+        <h2 style="margin-top:0;font-size:1.05rem;">Kalinga Vaishya Kinship Calculator (Telugu &amp; Odia)</h2>
+        <div class="form-row">
+          <label for="kinA">Person A (Anchor / Perspective)</label>
+          <select id="kinA"></select>
+        </div>
+        <div class="form-row">
+          <label for="kinB">Person B (Relative)</label>
+          <select id="kinB"></select>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btnKinSwap">⇄ Swap</button>
+          <button type="button" id="btnKinCalc" class="primary">Calculate</button>
+        </div>
+        <div class="kin-presets">
+          <button type="button" class="kin-preset" data-a="237" data-b="315">Jaideep &rarr; Babita (Dual-path)</button>
+          <button type="button" class="kin-preset" data-a="237" data-b="238">Jaideep &rarr; P Krishna</button>
+          <button type="button" class="kin-preset" data-a="237" data-b="309">Jaideep &rarr; P Ramarao</button>
+          <button type="button" class="kin-preset" data-a="237" data-b="205">Jaideep &rarr; P Bhaskar Rao</button>
+        </div>
+        <div class="kin-result" id="kinResult" hidden></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0;font-size:1.05rem;">Quick Kinship Cheat Sheet</h2>
+        <div style="font-size:0.86rem;color:var(--text-muted);display:grid;gap:6px;">
+          <div><strong>Father's elder brother:</strong> Peddanna (పెద్దన్న) / Bada Bapa</div>
+          <div><strong>Father's younger brother:</strong> Chinnanna (చిన్నాన్న) / Kaka / Dada (Odia)</div>
+          <div><strong>Father's sister:</strong> Atta (అత్త) / Piusi</div>
+          <div><strong>Elder brother / male parallel cousin:</strong> Anna (అన్న) / Bhai</div>
+          <div><strong>Younger brother / male parallel cousin:</strong> Tammudu (తమ్ముడు)</div>
+          <div><strong>Elder sister / female parallel cousin:</strong> Akka (అక్క) / Apa</div>
+          <div><strong>Younger sister / female parallel cousin:</strong> Chelli (చెల్లి)</div>
+          <div><strong>Cross-cousin (male, elder):</strong> Bawa (బావ)</div>
+          <div><strong>Grandfather / Grandmother:</strong> Tata (తాత) / Ammama &bull; Nayanamma</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MEMBER MODAL -->
+<dialog id="memberModal">
+  <div class="dlg-head">
+    <h3 class="dlg-title" id="modalTitle">Member Details</h3>
+    <button type="button" id="btnCloseModal" aria-label="Close">✕</button>
+  </div>
+  <div class="dlg-body" id="modalBody"></div>
+  <div class="dlg-foot" id="modalFoot"></div>
+</dialog>
+
+<!-- PUBLISH TO GITHUB MODAL -->
+<dialog id="publishModal">
+  <div class="dlg-head">
+    <h3 class="dlg-title">Publish to GitHub</h3>
+    <button type="button" id="btnClosePublish">✕</button>
+  </div>
+  <div class="dlg-body">
+    <p style="margin-top:0;font-size:0.86rem;color:var(--text-muted);">
+      Commits clean JSON to <strong>data.json</strong> (recommended — creates it if missing so future <code>index.html</code> upgrades never overwrite your edits).
+    </p>
+    <div class="form-row">
+      <label for="ghRepo">Repository (<code>owner/repo</code>)</label>
+      <input type="text" id="ghRepo" placeholder="username/family-tree">
+    </div>
+    <div class="form-row">
+      <label for="ghBranch">Branch</label>
+      <input type="text" id="ghBranch" value="main">
+    </div>
+    <div class="form-row">
+      <label for="ghToken">GitHub Fine-Grained Personal Access Token</label>
+      <input type="password" id="ghToken" placeholder="github_pat_...">
+    </div>
+    <div class="form-row" style="display:flex;align-items:center;gap:8px;">
+      <input type="checkbox" id="ghAlsoHtml" style="width:auto;">
+      <label for="ghAlsoHtml" style="margin:0;font-weight:500;">Also commit standalone <code>index.html</code> (optional)</label>
+    </div>
+    <div class="card" style="padding:10px 12px;margin-bottom:11px;background:var(--bg-soft);">
+      <div style="font-size:0.8rem;font-weight:700;margin-bottom:4px;">Changes to publish:</div>
+      <div id="ghDiffSummary" style="font-size:0.82rem;color:var(--text-muted);"></div>
+    </div>
+    <div class="form-row">
+      <label for="ghMsg">Commit message</label>
+      <input type="text" id="ghMsg" value="Update family tree data">
+    </div>
+  </div>
+  <div class="dlg-foot">
+    <button type="button" id="btnClearToken" class="danger">Clear saved token</button>
+    <button type="button" id="btnCancelPublish">Cancel</button>
+    <button type="button" id="btnConfirmPublish" class="primary">Confirm &amp; Publish</button>
+  </div>
+</dialog>
+
+<!-- HISTORY / REVERT MODAL -->
+<dialog id="historyModal">
+  <div class="dlg-head">
+    <h3 class="dlg-title">GitHub History / Revert</h3>
+    <button type="button" id="btnCloseHistory">✕</button>
+  </div>
+  <div class="dlg-body" id="historyBody">
+    <p style="font-size:0.86rem;color:var(--text-muted);">Loading commit history for <code>data.json</code>...</p>
+  </div>
+  <div class="dlg-foot">
+    <button type="button" id="btnCloseHistoryFoot">Close</button>
+  </div>
+</dialog>
+
+<!-- BACKUP / RESTORE MODAL -->
+<dialog id="backupModal">
+  <div class="dlg-head">
+    <h3 class="dlg-title">Backup &amp; Restore</h3>
+    <button type="button" id="btnCloseBackup">✕</button>
+  </div>
+  <div class="dlg-body">
+    <p style="margin-top:0;font-size:0.86rem;color:var(--text-muted);">
+      Download a JSON backup of all family records or a self-contained standalone <code>index.html</code>.
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+      <button type="button" id="btnDownloadJson" class="primary">Download data.json</button>
+      <button type="button" id="btnDownloadHtml">Download standalone index.html</button>
+    </div>
+    <div class="form-row">
+      <label for="importJsonFile">Restore from a <code>data.json</code> file</label>
+      <input type="file" id="importJsonFile" accept=".json,application/json">
+    </div>
+    <div style="margin-top:12px;">
+      <button type="button" id="btnResetLocal" class="danger">Discard local unsaved draft</button>
+    </div>
+  </div>
+  <div class="dlg-foot">
+    <button type="button" id="btnCloseBackupFoot">Close</button>
+  </div>
+</dialog>
+
+<!-- CUSTOM CAUTION POPUP (Zero alert()/confirm()) -->
+<dialog id="caution">
+  <div class="dlg-head">
+    <h3 class="dlg-title" id="cautionTitle">Please Confirm</h3>
+  </div>
+  <div class="dlg-body">
+    <p id="cautionMsg" style="margin-top:0;font-size:0.9rem;"></p>
+    <div id="cautionTypeWrap" class="form-row" hidden>
+      <label id="cautionTypeLabel" for="cautionTypeInput">Type DELETE to confirm</label>
+      <input type="text" id="cautionTypeInput" autocomplete="off">
+    </div>
+  </div>
+  <div class="dlg-foot">
+    <button type="button" id="cautionCancel">Cancel</button>
+    <button type="button" id="cautionOk" class="primary">Confirm</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" hidden></div>
+
+<!-- COMPLETE RESTORED EMBEDDED FAMILY DATASET -->
+<script type="application/json" id="data">
+[
+  {"i":1,"n":"Sri Rameya Subudhi","g":"M","late":true,"loc":"Tandipur, Ganjam","note":"b. 19th century","s":2},
+  {"i":2,"n":"Late Chandrama","g":"F","late":true,"s":1},
+
+  {"i":10,"n":"Late Jagannath Subudhi","g":"M","late":true,"loc":"Tandipur","p":1,"m":2,"s":11},
+  {"i":11,"n":"Late Sayama","g":"F","late":true,"note":"Adopted Narayan Rao from Serankuda, Ganjam","s":10},
+  {"i":12,"n":"Late Narayan Rao Subudhi","g":"M","late":true,"loc":"Tandipur","note":"Adopted from Serankuda, Ganjam","p":10,"m":11,"s":13},
+  {"i":13,"n":"Late Annapurna","g":"F","late":true,"loc":"Patrapur","s":12},
+
+  {"i":20,"n":"Late Lachhana Subudhi","g":"M","late":true,"loc":"Patrapur","occ":"Grocery & Contracting","p":12,"m":13,"s":21},
+  {"i":21,"n":"Sundariama","g":"F","loc":"Patrapur","s":20},
+  {"i":22,"n":"Subarao","g":"M","loc":"Patrapur","occ":"Hotel, Rice/Flour Mill","p":20,"m":21,"s":23},
+  {"i":23,"n":"Sabitri","g":"F","loc":"Narayanpur","s":22},
+  {"i":24,"n":"Anadi","g":"M","loc":"Patrapur","occ":"Hardware/Cement/Paints","p":22,"m":23,"s":25},
+  {"i":25,"n":"Mamata","g":"F","loc":"Balipadar","s":24},
+  {"i":26,"n":"Asman","g":"M","p":24,"m":25},
+  {"i":27,"n":"Niranjan","g":"M","edu":"B.A.","occ":"Building Materials, Konark Asbestos","p":22,"m":23},
+  {"i":28,"n":"P. Chidananda","g":"M","edu":"B.Sc. Hons, PGDCSA","occ":"Computer Professional","note":"Compiled Our Family record, April 1994","p":22,"m":23},
+  {"i":29,"n":"Annapurna","g":"F","edu":"+2 Arts","p":22,"m":23},
+  {"i":30,"n":"Sakuntala","g":"F","loc":"m. Manikapur","p":20,"m":21},
+  {"i":31,"n":"Droupadi","g":"F","loc":"m. Patrapur","p":20,"m":21},
+  {"i":32,"n":"Tripati","g":"M","loc":"Patrapur","occ":"Medicine","p":20,"m":21,"s":33},
+  {"i":33,"n":"Bharati","g":"F","loc":"Berhampur","occ":"Housewife, Ice Candy","s":32},
+  {"i":34,"n":"Chittaranjan","g":"M","edu":"B.Pharm","occ":"Medicine","p":32,"m":33},
+  {"i":35,"n":"Sunita","g":"F","loc":"m. Padmanavpur","p":32,"m":33},
+  {"i":36,"n":"Janaki","g":"F","p":32,"m":33},
+  {"i":37,"n":"Sachidanand","g":"M","loc":"Patrapur","occ":"V.L.W., Govt. Employee","p":20,"m":21,"s":38},
+  {"i":38,"n":"Mala","g":"F","loc":"Tandipur","s":37},
+  {"i":39,"n":"Dinabandhu","g":"M","edu":"+2 Arts","p":37,"m":38},
+  {"i":40,"n":"Santosh","g":"M","p":37,"m":38},
+  {"i":41,"n":"Suresh","g":"M","p":37,"m":38},
+  {"i":42,"n":"Devaki","g":"F","p":37,"m":38},
+  {"i":43,"n":"Late Kumari","g":"F","late":true,"loc":"m. Patrapur","p":20,"m":21},
+  {"i":44,"n":"Alekh","g":"M","loc":"Patrapur","occ":"Grocery","p":20,"m":21,"s":45},
+  {"i":45,"n":"Bharati","g":"F","loc":"Chikitipentho","s":44},
+  {"i":46,"n":"Divyajyoti","g":"M","p":44,"m":45},
+  {"i":47,"n":"Mahima","g":"F","p":44,"m":45},
+  {"i":48,"n":"Gayatri","g":"F","p":44,"m":45},
+
+  {"i":60,"n":"Late Venketratna Subudhi","g":"M","late":true,"loc":"Tandipur","p":12,"m":13,"s":61},
+  {"i":61,"n":"Late Saraswati","g":"F","late":true,"loc":"Jagannathpur","s":60},
+  {"i":62,"n":"Narsinghulu","g":"M","loc":"Tikiri, Rayagada","p":60,"m":61,"s":63},
+  {"i":63,"n":"Sabitri","g":"F","loc":"Manikapur","s":62},
+  {"i":64,"n":"Sujata","g":"F","loc":"m. Tikiri","p":62,"m":63},
+  {"i":65,"n":"Simanchal","g":"M","loc":"Tikiri","p":62,"m":63},
+  {"i":66,"n":"Maheshari","g":"F","loc":"m. Tikiri","p":62,"m":63},
+  {"i":67,"n":"Jagannath","g":"M","loc":"Tikiri","p":62,"m":63},
+  {"i":68,"n":"Santosh","g":"M","p":62,"m":63},
+  {"i":69,"n":"Renu","g":"F","p":62,"m":63},
+  {"i":70,"n":"Sarada","g":"F","p":62,"m":63},
+  {"i":71,"n":"Mamata","g":"F","p":62,"m":63},
+  {"i":72,"n":"Jyoti","g":"F","loc":"m. Tandipur","p":62,"m":63},
+  {"i":73,"n":"Sabitri","g":"F","loc":"m. Berhampur","p":60,"m":61},
+  {"i":74,"n":"Dandasi","g":"M","loc":"Bhubaneswar","p":60,"m":61,"s":75},
+  {"i":75,"n":"Bhanumati","g":"F","loc":"Surangi","s":74},
+  {"i":76,"n":"Gobinda","g":"M","p":74,"m":75},
+  {"i":77,"n":"Sunil","g":"M","p":74,"m":75},
+  {"i":78,"n":"Mangama","g":"F","p":74,"m":75},
+  {"i":79,"n":"Narayanrao","g":"M","p":74,"m":75},
+  {"i":80,"n":"Kumari","g":"F","loc":"m. Haradamara","p":60,"m":61},
+  {"i":81,"n":"Jagadamba","g":"F","loc":"m. Sunabeda","p":60,"m":61},
+
+  {"i":200,"n":"Late Kamaraju Subudhi","g":"M","late":true,"loc":"Tandipur","occ":"Business","p":12,"m":13,"spouses":[201,202]},
+  {"i":201,"n":"Late Kannama","g":"F","late":true,"loc":"Patrapur","wifeLabel":"1st wife","s":200},
+  {"i":202,"n":"Late Kantama","g":"F","late":true,"loc":"Berhampur","wifeLabel":"2nd wife","s":200},
+
+  {"i":205,"n":"P Bhaskar Rao Subudhi","g":"M","loc":"Bhubaneswar","edu":"M.E.","occ":"Grocery & Brick Industry","p":200,"m":201,"s":206,"relAge":{"235":"older"}},
+  {"i":206,"n":"Late Haima","g":"F","late":true,"loc":"Patrapur","s":205},
+  {"i":207,"n":"Tripati","g":"M","loc":"Bhubaneswar","edu":"I.A.","occ":"Grocery Door Supply","p":205,"m":206,"s":208},
+  {"i":208,"n":"Bhagyalata","g":"F","loc":"Digapahandi","s":207},
+  {"i":209,"n":"Bijaya Laxmi","g":"F","loc":"m. Digapahandi","p":205,"m":206},
+  {"i":210,"n":"Babula","g":"M","edu":"+3 Arts","p":205,"m":206},
+  {"i":211,"n":"Anjan","g":"M","note":"Unmarried as of 1994","p":205,"m":206},
+
+  {"i":213,"n":"Kasturi","g":"F","loc":"m. Jarada","p":200,"m":201},
+
+  {"i":214,"n":"Mohan","g":"M","loc":"Berhampur","edu":"B.A.","occ":"Baba Ketaki Masala","p":200,"m":202,"s":215,"relAge":{"235":"older"}},
+  {"i":215,"n":"Sarojini","g":"F","s":214},
+  {"i":216,"n":"Dipti","g":"F","loc":"m. Chikiti","edu":"+2 Arts","p":214,"m":215},
+  {"i":217,"n":"Trupti","g":"F","edu":"+3 Arts","p":214,"m":215},
+  {"i":218,"n":"Prapti","g":"F","edu":"+2 Science","p":214,"m":215},
+  {"i":219,"n":"Devendra","g":"M","p":214,"m":215},
+  {"i":220,"n":"Arati","g":"F","p":214,"m":215},
+  {"i":221,"n":"Lusi","g":"F","p":214,"m":215},
+  {"i":222,"n":"Ramendra","g":"M","p":214,"m":215},
+
+  {"i":223,"n":"Prakash","g":"M","loc":"Tandipur","edu":"B.A.","occ":"Grocery & Transport","p":200,"m":202,"s":224,"relAge":{"235":"older"}},
+  {"i":224,"n":"Kantama","g":"F","loc":"Tandipur","s":223},
+  {"i":225,"n":"Sanjay","g":"M","edu":"Matric","occ":"Transport","p":223,"m":224},
+  {"i":226,"n":"Anita","g":"F","edu":"Matric","p":223,"m":224},
+  {"i":227,"n":"Sunita","g":"F","p":223,"m":224},
+
+  {"i":228,"n":"Koti","g":"M","loc":"Berhampur","edu":"B.A., B.Ed.","occ":"Head Teacher, Govt. M.E. School","p":200,"m":202,"s":229,"relAge":{"235":"older"}},
+  {"i":229,"n":"Laxmikantama","g":"F","loc":"Berhampur","s":228},
+  {"i":230,"n":"Nachiketa","g":"M","p":228,"m":229},
+  {"i":231,"n":"Debajani","g":"F","p":228,"m":229},
+
+  {"i":232,"n":"Chandini","g":"M","loc":"Berhampur","edu":"I.A.","occ":"Siva Masala / Jayaguru Curry Powder","p":200,"m":202,"s":245,"relAge":{"235":"older"}},
+  {"i":245,"n":"Gayatri","g":"F","loc":"Balangir","s":232},
+  {"i":233,"n":"Vanashri","g":"F","edu":"De Paul School","p":232,"m":245},
+  {"i":234,"n":"Devajyoti","g":"M","edu":"De Paul School","p":232,"m":245},
+
+  {"i":235,"n":"Prasad","g":"M","loc":"Berhampur","edu":"M.Sc.","occ":"Forest Range Officer","p":200,"m":202,"s":236},
+  {"i":236,"n":"Sabita","g":"F","loc":"Balipadar","edu":"I.A.","occ":"Housewife","s":235},
+  {"i":237,"n":"Jaideep (Jayadip)","g":"M","loc":"Berhampur","edu":"Nursery (1994)","p":235,"m":236},
+
+  {"i":238,"n":"P Krishna","g":"M","loc":"Berhampur","occ":"Konark Industries - Spices","p":200,"m":202,"s":239,"odia":"Dada (Odia)","relAge":{"235":"younger"},"kt":{"237":"Chinnanna (చిన్నాన్న)"}},
+  {"i":239,"n":"Indira","g":"F","loc":"Berhampur","edu":"B.A., B.Ed.","s":238},
+  {"i":240,"n":"Priyasa","g":"F","p":238,"m":239},
+
+  {"i":241,"n":"Bhagyam","g":"F","loc":"m. Patrapur","p":200,"m":202},
+
+  {"i":250,"n":"Sri Apana Subudhi","g":"M","loc":"Bhubaneswar","occ":"Hotel & Cycle Hospital","p":12,"m":13,"s":251},
+  {"i":251,"n":"Late Ratnam","g":"F","late":true,"loc":"Altara","s":250},
+  {"i":252,"n":"Narasingulu","g":"M","loc":"Bhubaneswar","occ":"Govt./OSEB Employee","p":250,"m":251,"s":253},
+  {"i":253,"n":"Kasturi","g":"F","loc":"Antarpada","s":252},
+  {"i":254,"n":"Muna","g":"M","p":252,"m":253},
+  {"i":255,"n":"Tuna","g":"M","p":252,"m":253},
+  {"i":256,"n":"Kuna","g":"M","p":252,"m":253},
+  {"i":257,"n":"Rina","g":"F","p":252,"m":253},
+  {"i":258,"n":"Suresh","g":"M","p":252,"m":253},
+  {"i":259,"n":"Saraswati","g":"F","loc":"m. Chikiti","p":250,"m":251},
+  {"i":260,"n":"Kasturi","g":"F","loc":"m. Kholi","p":250,"m":251},
+  {"i":261,"n":"Lokesh","g":"M","loc":"Bhubaneswar","occ":"Hotel","p":250,"m":251,"s":262},
+  {"i":262,"n":"Saroj Kumari","g":"F","loc":"Gopalpur","s":261},
+  {"i":263,"n":"Bijaya Laxmi","g":"F","p":261,"m":262},
+  {"i":264,"n":"Ranjan","g":"M","p":261,"m":262},
+  {"i":265,"n":"Santoshi","g":"F","p":261,"m":262},
+  {"i":266,"n":"Sashita","g":"F","p":261,"m":262},
+  {"i":267,"n":"Chandralekha","g":"F","loc":"m. Balangir","p":250,"m":251},
+  {"i":268,"n":"Sankar","g":"M","loc":"Bhubaneswar","occ":"Grocery","p":250,"m":251,"s":269},
+  {"i":269,"n":"Gita","g":"F","loc":"Chikiti","s":268},
+  {"i":270,"n":"Sanjukta","g":"F","p":268,"m":269},
+  {"i":271,"n":"Sudam","g":"M","p":268,"m":269},
+  {"i":272,"n":"Prakash","g":"M","loc":"Bhubaneswar","occ":"Hotel","p":250,"m":251,"s":273},
+  {"i":273,"n":"Hira Devi","g":"F","s":272},
+  {"i":274,"n":"Rajesh","g":"M","p":272,"m":273},
+  {"i":275,"n":"Rakesh","g":"M","p":272,"m":273},
+  {"i":276,"n":"Ramarao","g":"M","loc":"Bhubaneswar","occ":"Cycle Hospital","p":250,"m":251,"s":277},
+  {"i":277,"n":"Susuma","g":"F","loc":"Seragada","s":276},
+  {"i":278,"n":"Rajshekar","g":"M","p":276,"m":277},
+  {"i":279,"n":"Resma (Rasmi)","g":"F","p":276,"m":277},
+  {"i":280,"n":"Lingaraj","g":"M","loc":"Bhubaneswar","occ":"Vehicle Spare Parts","p":250,"m":251,"s":281},
+  {"i":281,"n":"Roja Kumari","g":"F","s":280},
+
+  {"i":296,"n":"Sri Sriramulu Subudhi","g":"M","loc":"Patrapur","occ":"Ayurvedic Clinic","p":12,"m":13,"s":297},
+  {"i":297,"n":"Sakuntala","g":"F","loc":"Turubudi","s":296},
+  {"i":298,"n":"Bharati","g":"F","loc":"Patrapur","p":296,"m":297},
+  {"i":299,"n":"Gita","g":"F","loc":"m. Bhanjanagar","p":296,"m":297},
+  {"i":300,"n":"Devendra","g":"M","loc":"Patrapur","occ":"Stationery & Pan","p":296,"m":297},
+  {"i":301,"n":"Surendra","g":"M","loc":"Patrapur","occ":"Stationery & Pan","p":296,"m":297},
+  {"i":302,"n":"Puspanjali","g":"F","loc":"m. Baulajhuli","p":296,"m":297},
+
+  {"i":303,"n":"Late Kannama","g":"F","late":true,"loc":"m. Manikapur, AP","p":12,"m":13},
+
+  {"i":304,"n":"Late Santama (Patamu Santamu)","g":"F","late":true,"loc":"m. Chikitipentho","p":12,"m":13},
+  {"i":305,"n":"Late P Kureshu (Patamu Kureshu Subudhi)","g":"M","late":true,"p":304},
+  {"i":309,"n":"P Ramarao","g":"M","p":305,"s":310,"kt":{"237":"Bawa (elder)"},"relAge":{"237":"older"}},
+  {"i":310,"n":"P Gitanjali","g":"F","s":309,"kt":{"237":"Akka (elder)"},"relAge":{"237":"older"}},
+  {"i":311,"n":"Prithviraj","g":"M","by":1989,"p":309,"m":310},
+  {"i":312,"n":"Chandragupta","g":"M","by":1996,"p":309,"m":310},
+  {"i":314,"n":"P Nageswar","g":"M","p":305,"s":315,"relAge":{"237":"older"}},
+  {"i":315,"n":"Babita","g":"F","edu":"+3 Arts","bp":205,"bm":206,"s":314,"aka":"Bobby","kt":{"237":"Akka (elder)"},"relAge":{"237":"older"}},
+  {"i":316,"n":"Late P Tejeswar Rao","g":"M","late":true,"p":305},
+  {"i":317,"n":"N Bhanumati","g":"F","p":305},
+  {"i":318,"n":"E Kuni","g":"F","p":305},
+
+  {"i":319,"n":"Late Sridevi","g":"F","late":true,"loc":"m. Balangir","p":12,"m":13},
+  {"i":320,"n":"Late Kantama","g":"F","late":true,"loc":"m. Khariaguda","p":12,"m":13},
+
+  {"i":400,"n":"Late Bharat Subudhi","g":"M","late":true,"loc":"Binika, Balangir","p":1,"m":2,"s":401},
+  {"i":401,"n":"Late Gunu","g":"F","late":true,"s":400},
+
+  {"i":402,"n":"Late Balakrishna Subudhi","g":"M","late":true,"loc":"Binika","p":400,"m":401,"s":403},
+  {"i":403,"n":"Late Pata Devi","g":"F","late":true,"loc":"Bhusandpur","s":402},
+  {"i":404,"n":"Late Chandramani","g":"M","late":true,"loc":"Bargarh","p":402,"m":403},
+  {"i":405,"n":"Bhubaneswar","g":"M","p":404},
+  {"i":406,"n":"Rameswar","g":"M","p":404},
+  {"i":407,"n":"Satyabadi","g":"M","p":404},
+  {"i":408,"n":"Narendra","g":"M","p":404},
+  {"i":409,"n":"Rabindra","g":"M","p":404},
+  {"i":410,"n":"Binodini","g":"F","loc":"m. Patnagada","p":404},
+  {"i":411,"n":"Sakuntala","g":"F","p":404},
+  {"i":412,"n":"Kumudini","g":"F","loc":"m. Bargarh","p":404},
+
+  {"i":413,"n":"Late Nilakantha","g":"M","late":true,"loc":"Binika","p":402,"m":403,"s":414},
+  {"i":414,"n":"Santama","g":"F","loc":"Patnagada","s":413},
+  {"i":415,"n":"Kedar","g":"M","p":413,"m":414},
+  {"i":416,"n":"Bikas","g":"M","p":413,"m":414},
+  {"i":417,"n":"Saroj","g":"M","p":413,"m":414},
+  {"i":418,"n":"Prakash","g":"M","loc":"Binika","p":413,"m":414},
+  {"i":419,"n":"Prasann","g":"M","loc":"Binika","p":413,"m":414},
+  {"i":420,"n":"Kishor","g":"M","loc":"Belaguntha","p":413,"m":414},
+  {"i":421,"n":"Sumita","g":"F","p":413,"m":414},
+  {"i":422,"n":"Usha Rani","g":"F","loc":"Bargarh","p":413,"m":414},
+  {"i":423,"n":"Nandita","g":"F","p":413,"m":414},
+  {"i":424,"n":"Suchitra","g":"F","p":413,"m":414},
+  {"i":425,"n":"Arati","g":"F","p":413,"m":414},
+  {"i":426,"n":"Asutosh","g":"M","p":413,"m":414,"note":"Grandchild on 1994 chart"},
+  {"i":427,"n":"Goutam","g":"M","p":413,"m":414,"note":"Grandchild on 1994 chart"},
+  {"i":428,"n":"Uttam","g":"M","p":413,"m":414,"note":"Grandchild on 1994 chart"},
+  {"i":429,"n":"Mitu","g":"M","p":413,"m":414,"note":"Grandchild on 1994 chart"},
+  {"i":430,"n":"Manini","g":"F","p":413,"m":414,"note":"Grandchild on 1994 chart"},
+  {"i":431,"n":"Devasish","g":"M","p":413,"m":414,"note":"Grandchild on 1994 chart"},
+  {"i":432,"n":"Mantu","g":"M","p":413,"m":414,"note":"Grandchild on 1994 chart"},
+  {"i":433,"n":"Jhilli","g":"F","p":413,"m":414,"note":"Grandchild on 1994 chart"},
+  {"i":434,"n":"Namita","g":"F","p":413,"m":414,"note":"Grandchild on 1994 chart"},
+  {"i":435,"n":"Late Kundan","g":"F","late":true,"loc":"m. Patnagada","p":402,"m":403},
+  {"i":436,"n":"Late Hira Devi","g":"F","late":true,"loc":"m. Patnagada","p":402,"m":403},
+
+  {"i":440,"n":"Late Aparti Subudhi","g":"M","late":true,"loc":"Binika","p":400,"m":401,"s":441},
+  {"i":441,"n":"Late Gunama","g":"F","late":true,"loc":"Patnagada","s":440},
+
+  {"i":442,"n":"Late Bhagirathi","g":"M","late":true,"loc":"Binika","p":440,"m":441,"s":443},
+  {"i":443,"n":"Late Kamal Devi","g":"F","late":true,"loc":"Patnagada","s":442},
+  {"i":444,"n":"Sasi Bhusan","g":"M","loc":"Binika","p":442,"m":443,"s":445},
+  {"i":445,"n":"Rukkumini","g":"F","loc":"Patnagada","s":444},
+  {"i":446,"n":"Sundar Murty","g":"M","loc":"Binika","p":442,"m":443,"s":447},
+  {"i":447,"n":"Sarojini","g":"F","loc":"Patnagada","s":446},
+  {"i":448,"n":"Biranchi","g":"M","loc":"Binika","p":442,"m":443,"s":449},
+  {"i":449,"n":"Saraswati","g":"F","loc":"Brahman Padar","s":448},
+  {"i":450,"n":"Umesh","g":"M","loc":"Binika","p":442,"m":443,"s":451},
+  {"i":451,"n":"Jayanti","g":"F","loc":"Pathara","s":450},
+  {"i":452,"n":"Gouri","g":"M","loc":"Binika","p":442,"m":443,"s":453},
+  {"i":453,"n":"Rupa","g":"F","loc":"Hinjlicut","s":452},
+  {"i":454,"n":"Indira","g":"F","loc":"m. Patnagada","p":442,"m":443},
+  {"i":455,"n":"Snehalata","g":"F","p":442,"m":443},
+  {"i":456,"n":"Bikash","g":"M","p":442,"m":443,"note":"Grandchild on 1994 chart"},
+  {"i":457,"n":"Rajesh","g":"M","p":442,"m":443,"note":"Grandchild on 1994 chart"},
+  {"i":458,"n":"Arun","g":"M","p":442,"m":443,"note":"Grandchild on 1994 chart"},
+  {"i":459,"n":"Jayanta","g":"M","p":442,"m":443,"note":"Grandchild on 1994 chart"},
+  {"i":460,"n":"Alaka","g":"F","p":442,"m":443,"note":"Grandchild on 1994 chart"},
+  {"i":461,"n":"Anita","g":"F","p":442,"m":443,"note":"Grandchild on 1994 chart"},
+  {"i":462,"n":"Manmohan","g":"M","p":442,"m":443,"s":463,"note":"Grandchild on 1994 chart"},
+  {"i":463,"n":"Gita","g":"F","loc":"Hirakud","s":462},
+  {"i":464,"n":"Tumi/Tuni","g":"F","p":442,"m":443,"note":"Grandchild on 1994 chart"},
+  {"i":465,"n":"Manasi","g":"F","p":442,"m":443,"note":"Grandchild on 1994 chart"},
+  {"i":466,"n":"Umakanta","g":"M","p":442,"m":443,"s":467,"note":"Grandchild on 1994 chart"},
+  {"i":467,"n":"Kalyani","g":"F","loc":"Telengapadar","s":466},
+  {"i":468,"n":"Manoj","g":"M","p":442,"m":443,"note":"Grandchild on 1994 chart"},
+
+  {"i":470,"n":"Late Haribandhu","g":"M","late":true,"loc":"Binika","p":440,"m":441,"s":471},
+  {"i":471,"n":"Late Kantama","g":"F","late":true,"loc":"Patnagada","s":470},
+  {"i":472,"n":"Nabkishor (Nandakishore)","g":"M","loc":"Binika","p":470,"m":471},
+  {"i":473,"n":"Upendra","g":"M","loc":"Binika","p":470,"m":471},
+  {"i":474,"n":"Godabari","g":"M","p":470,"m":471},
+  {"i":475,"n":"Soumitri","g":"M","p":470,"m":471},
+  {"i":476,"n":"Ranjan","g":"M","p":470,"m":471},
+  {"i":477,"n":"Ashmini","g":"M","p":470,"m":471,"s":478},
+  {"i":478,"n":"Padma","g":"F","loc":"Berhampur","s":477},
+  {"i":479,"n":"Purnamasi","g":"F","p":470,"m":471},
+  {"i":480,"n":"Sarojini","g":"F","loc":"Burla","p":470,"m":471},
+  {"i":481,"n":"Baijayanti","g":"F","loc":"Belaguntha","p":470,"m":471},
+  {"i":482,"n":"Panchali","g":"F","p":470,"m":471},
+  {"i":483,"n":"Binodini","g":"F","p":470,"m":471},
+  {"i":484,"n":"Sanjukta","g":"F","p":470,"m":471},
+  {"i":485,"n":"Girija","g":"F","p":470,"m":471},
+  {"i":486,"n":"Kunu","g":"M","p":470,"m":471,"note":"Grandchild on 1994 chart"},
+  {"i":487,"n":"Golden","g":"M","p":470,"m":471,"note":"Grandchild on 1994 chart"},
+  {"i":488,"n":"Mithun","g":"M","p":470,"m":471,"note":"Grandchild on 1994 chart"},
+  {"i":489,"n":"Shopna","g":"F","p":470,"m":471,"note":"Grandchild on 1994 chart"},
+  {"i":490,"n":"Sarita","g":"F","p":470,"m":471,"note":"Grandchild on 1994 chart"},
+  {"i":491,"n":"Sandhya","g":"F","p":470,"m":471,"note":"Grandchild on 1994 chart"},
+  {"i":492,"n":"Dilip","g":"M","p":470,"m":471,"note":"Grandchild on 1994 chart"},
+  {"i":493,"n":"Dipak","g":"M","p":470,"m":471,"note":"Grandchild on 1994 chart"},
+  {"i":494,"n":"Mina","g":"F","p":470,"m":471,"note":"Grandchild on 1994 chart"},
+
+  {"i":500,"n":"Sri Dinabandhu","g":"M","loc":"Binika","p":440,"m":441,"s":501},
+  {"i":501,"n":"Moti","g":"F","loc":"Titlagarh","s":500},
+  {"i":502,"n":"Kishore","g":"M","loc":"Binika","p":500,"m":501,"s":503},
+  {"i":503,"n":"Sailabala","g":"F","loc":"Nandighor","s":502},
+  {"i":504,"n":"Basant Kumar","g":"M","loc":"Binika","p":500,"m":501,"s":505},
+  {"i":505,"n":"Sumati","g":"F","loc":"Tikrapara","s":504},
+  {"i":506,"n":"Manjari","g":"F","loc":"m. Gopalpur","p":500,"m":501},
+  {"i":507,"n":"Kanehya","g":"M","p":500,"m":501,"note":"Grandchild under Kishore & Basant Kumar"},
+  {"i":508,"n":"Rekha","g":"F","p":500,"m":501,"note":"Grandchild under Kishore & Basant Kumar"},
+  {"i":509,"n":"Niki","g":"F","p":500,"m":501,"note":"Grandchild under Kishore & Basant Kumar"},
+  {"i":510,"n":"Siken","g":"M","p":500,"m":501,"note":"Grandchild under Kishore & Basant Kumar"},
+  {"i":511,"n":"Krishna","g":"M","p":500,"m":501,"note":"Grandchild under Kishore & Basant Kumar"},
+
+  {"i":520,"n":"Late Krupasindhu","g":"M","late":true,"loc":"Binika","p":440,"m":441,"s":521},
+  {"i":521,"n":"Betikhai","g":"F","loc":"Patnagada","s":520},
+  {"i":522,"n":"Suresh","g":"M","loc":"Binika","p":520,"m":521,"s":523},
+  {"i":523,"n":"Kaanehya","g":"F","loc":"Brahman Padar","s":522},
+  {"i":524,"n":"Prasant","g":"M","loc":"Binika","p":520,"m":521,"s":525},
+  {"i":525,"n":"Pooja","g":"F","loc":"Aska","s":524},
+  {"i":526,"n":"Sawan (Sahan)","g":"M","p":520,"m":521,"note":"Grandchild under Suresh & Prasant"},
+  {"i":527,"n":"Sini","g":"F","p":520,"m":521,"note":"Grandchild under Suresh & Prasant"},
+  {"i":528,"n":"Kanchan","g":"F","loc":"m. Aska","p":520,"m":521},
+  {"i":529,"n":"Sulochana","g":"F","loc":"m. Banpur","p":520,"m":521},
+  {"i":530,"n":"Satyabhama","g":"F","loc":"m. Bhubaneswar","p":520,"m":521},
+  {"i":531,"n":"Sabita","g":"F","loc":"m. Banpur","p":520,"m":521},
+  {"i":532,"n":"Pramila","g":"F","loc":"m. Tangi","p":520,"m":521},
+  {"i":533,"n":"Soudamini","g":"F","p":520,"m":521},
+
+  {"i":540,"n":"Sri Mrutanjaya","g":"M","loc":"Binika","p":440,"m":441,"s":541},
+  {"i":541,"n":"Kantama","g":"F","loc":"Madhyakhanda","s":540},
+  {"i":542,"n":"Janardan","g":"M","loc":"Binika","p":540,"m":541,"s":543},
+  {"i":543,"n":"Sabita","g":"F","loc":"Aska","s":542},
+  {"i":544,"n":"Sonu","g":"M","p":542,"m":543},
+  {"i":545,"n":"Banti","g":"M","p":542,"m":543},
+  {"i":546,"n":"Tilotoma","g":"F","loc":"m. Nayagarh","p":540,"m":541},
+  {"i":547,"n":"Kalyani","g":"F","loc":"m. Bargarh","p":540,"m":541},
+  {"i":548,"n":"Brindabati","g":"F","loc":"m. Hinjlicut","p":540,"m":541},
+  {"i":549,"n":"Basanti","g":"F","loc":"m. Odogaon","p":540,"m":541},
+
+  {"i":555,"n":"Radhamani","g":"F","loc":"m. Patnagada","p":440,"m":441},
+  {"i":556,"n":"Annapurna","g":"F","loc":"m. Patnagada","p":440,"m":441},
+  {"i":557,"n":"Late Padmabati","g":"F","late":true,"loc":"m. Patrapur","p":440,"m":441},
+
+  {"i":570,"n":"Late Rengaya Subudhi","g":"M","late":true,"loc":"Binika","p":400,"m":401},
+  {"i":571,"n":"Late Vimaya Subudhi","g":"M","late":true,"loc":"Binika","p":400,"m":401},
+
+  {"i":572,"n":"Late Narsu Subudhi","g":"M","late":true,"loc":"Binika","p":400,"m":401,"s":573},
+  {"i":573,"n":"Late Ajji","g":"F","late":true,"loc":"Yuba","s":572},
+  {"i":574,"n":"Sri Somanath","g":"M","loc":"Binika","p":572,"m":573,"s":575},
+  {"i":575,"n":"Kameswari","g":"F","loc":"Bargaon","s":574},
+  {"i":576,"n":"Birendra","g":"M","loc":"Binika","p":574,"m":575,"s":577},
+  {"i":577,"n":"Kasturi","g":"F","loc":"Rourkela","s":576},
+  {"i":578,"n":"Devanand","g":"M","loc":"Binika","p":574,"m":575,"s":579},
+  {"i":579,"n":"Tuni","g":"F","loc":"Phulbani","s":578},
+  {"i":580,"n":"Sanjiv","g":"M","loc":"Binika","p":574,"m":575},
+  {"i":581,"n":"Jagyaseni","g":"F","loc":"m. Yuba","p":574,"m":575},
+  {"i":582,"n":"Puspanjali","g":"F","loc":"m. Dashpalla","p":574,"m":575},
+
+  {"i":583,"n":"Sri Panchanan","g":"M","loc":"Binika","p":572,"m":573,"s":584},
+  {"i":584,"n":"Sabitri","g":"F","loc":"Yuba","s":583},
+  {"i":585,"n":"Ashok","g":"M","loc":"Binika","p":583,"m":584,"s":586},
+  {"i":586,"n":"Yamuna","g":"F","loc":"Patnagada","s":585},
+  {"i":587,"n":"Ganesh","g":"M","loc":"Binika","p":583,"m":584,"s":588},
+  {"i":588,"n":"Rita","g":"F","loc":"Khariaguda","s":587},
+  {"i":589,"n":"Tapashini","g":"F","loc":"m. Puri","p":583,"m":584},
+  {"i":590,"n":"Amit","g":"M","p":583,"m":584,"note":"Grandchild under Ashok & Ganesh"},
+  {"i":591,"n":"Aliva","g":"F","p":583,"m":584,"note":"Grandchild under Ashok & Ganesh"},
+  {"i":592,"n":"Anjana","g":"F","p":583,"m":584,"note":"Grandchild under Ashok & Ganesh"},
+  {"i":593,"n":"Amruta","g":"F","p":583,"m":584,"note":"Grandchild under Ashok & Ganesh"},
+  {"i":594,"n":"Chandini","g":"F","p":583,"m":584,"note":"Grandchild under Ashok & Ganesh"},
+  {"i":595,"n":"Siriama","g":"F","loc":"m. Patnagada","p":572,"m":573},
+  {"i":596,"n":"Phulabati","g":"F","loc":"m. Patnagada","p":572,"m":573},
+
+  {"i":611,"n":"Sitama","g":"F","loc":"m. Berhampur","p":400,"m":401}
+]
+</script>
+
+<script>
+(function() {
+  'use strict';
+
+  // --- Safe Storage Helpers (prevent SecurityError in sandboxed iframes) ---
+  function lsGet(k, fallback) {
+    try {
+      var v = localStorage.getItem(k);
+      return v === null ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function lsSet(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
+  function lsRemove(k) {
+    try { localStorage.removeItem(k); } catch (e) {}
+  }
+
+  // --- Null-safe DOM Helpers ---
+  function $(id) { return document.getElementById(id); }
+  function on(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
+  function onClick(id, fn) { var el = $(id); if (el) el.addEventListener('click', fn); }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // --- Application State ---
+  var LS_DATA_KEY = 'ftData_v2';
+  var LS_REPO_KEY = 'ftGhRepo';
+  var LS_BRANCH_KEY = 'ftGhBranch';
+  var LS_TOKEN_KEY = 'ftGhToken';
+
+  var people = [];
+  var byId = new Map();
+  var baselineData = [];
+  var remotePendingData = null;
+
+  var ownerMode = false;
+  var activeTab = 'tree';
+  var showRelations = false;
+  var relFilterActive = new Set();
+  var expanded = new Set();
+  var tracedPersonId = null;
+  var tracedPathIds = new Set();
+
+  var undoStack = [];
+  var redoStack = [];
+  var currentModalId = null;
+  var editingInModal = false;
+  var searchActiveIdx = -1;
+  var searchMatches = [];
+
+  // --- Toast ---
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { t.hidden = true; }, 3200);
+  }
+
+  // --- Custom Caution Popup (Zero alert/confirm) ---
+  function askCaution(opts) {
+    return new Promise(function(resolve) {
+      var dlg = $('caution');
+      if (!dlg) { resolve(false); return; }
+      $('cautionTitle').textContent = opts.title || 'Please Confirm';
+      $('cautionMsg').textContent = opts.message || '';
+      var typeWrap = $('cautionTypeWrap');
+      var typeInput = $('cautionTypeInput');
+      var okBtn = $('cautionOk');
+      var cancelBtn = $('cautionCancel');
+
+      var reqWord = opts.requireWord || '';
+      if (reqWord) {
+        typeWrap.hidden = false;
+        $('cautionTypeLabel').textContent = 'Type ' + reqWord + ' to confirm';
+        typeInput.value = '';
+        okBtn.disabled = true;
+      } else {
+        typeWrap.hidden = true;
+        okBtn.disabled = false;
+      }
+
+      okBtn.textContent = opts.okText || 'Confirm';
+      okBtn.className = opts.danger ? 'danger' : 'primary';
+
+      function onInput() {
+        if (reqWord) okBtn.disabled = typeInput.value.trim() !== reqWord;
+      }
+      function cleanup(val) {
+        typeInput.removeEventListener('input', onInput);
+        okBtn.removeEventListener('click', onOk);
+        cancelBtn.removeEventListener('click', onCancel);
+        dlg.removeEventListener('cancel', onCancel);
+        if (dlg.open) dlg.close();
+        resolve(val);
+      }
+      function onOk() { cleanup(true); }
+      function onCancel() { cleanup(false); }
+
+      typeInput.addEventListener('input', onInput);
+      okBtn.addEventListener('click', onOk);
+      cancelBtn.addEventListener('click', onCancel);
+      dlg.addEventListener('cancel', onCancel);
+      dlg.showModal();
+    });
+  }
+
+  // --- Data Indexing & Multi-Spouse Helpers ---
+  function rebuildIndex() {
+    byId = new Map();
+    for (var i = 0; i < people.length; i++) {
+      byId.set(people[i].i, people[i]);
+    }
+  }
+
+  function cloneData(arr) {
+    return JSON.parse(JSON.stringify(arr));
+  }
+
+  function pushUndo() {
+    undoStack.push(cloneData(people));
+    if (undoStack.length > 30) undoStack.shift();
+    redoStack = [];
+    updateUndoRedoButtons();
+  }
+
+  function saveLocalDraft() {
+    lsSet(LS_DATA_KEY, JSON.stringify(people));
+  }
+
+  function updateUndoRedoButtons() {
+    var u = $('btnUndo'), r = $('btnRedo');
+    if (u) u.disabled = undoStack.length === 0;
+    if (r) r.disabled = redoStack.length === 0;
+  }
+
+  // Returns ALL spouses for a person (supports person.s as number/array, person.spouses array, AND reverse links)
+  function getSpouses(person) {
+    if (!person) return [];
+    var ids = [];
+    var seen = new Set();
+    function addId(id) {
+      if (id != null && id !== person.i && !seen.has(id) && byId.has(id)) {
+        seen.add(id);
+        ids.push(id);
+      }
+    }
+    if (Array.isArray(person.spouses)) {
+      person.spouses.forEach(addId);
+    }
+    if (Array.isArray(person.s)) {
+      person.s.forEach(addId);
+    } else if (person.s != null) {
+      addId(person.s);
+    }
+    for (var k = 0; k < people.length; k++) {
+      var other = people[k];
+      if (other.i === person.i) continue;
+      if (other.s === person.i) addId(other.i);
+      else if (Array.isArray(other.s) && other.s.indexOf(person.i) !== -1) addId(other.i);
+      else if (Array.isArray(other.spouses) && other.spouses.indexOf(person.i) !== -1) addId(other.i);
+    }
+    return ids.map(function(id) { return byId.get(id); });
+  }
+
+  function getChildren(parentId) {
+    return people.filter(function(p) { return p.p === parentId; });
+  }
+
+  function getBirthChildrenXrefs(parentId) {
+    return people.filter(function(p) { return p.bp === parentId && p.p !== parentId; });
+  }
+
+  // Detects all inter-family marriages (person with birth parent bp or p in tree AND spouse in another branch)
+  function getInterFamilyLinks() {
+    var links = new Map();
+    for (var k = 0; k < people.length; k++) {
+      var person = people[k];
+      var spouses = getSpouses(person);
+      if (person.bp && byId.has(person.bp) && spouses.length > 0) {
+        links.set(person.i, {
+          person: person,
+          birthParent: byId.get(person.bp),
+          birthMother: person.bm ? byId.get(person.bm) : null,
+          spouse: spouses[0]
+        });
+      }
+    }
+    return links;
+  }
+
+  // --- Lineage & Generation Helpers ---
+  function getAncestorChain(id) {
+    var chain = [];
+    var cur = byId.get(id);
+    var guard = 0;
+    while (cur && guard < 30) {
+      chain.push(cur.i);
+      var nextParent = cur.p || cur.bp;
+      if (!nextParent) {
+        var sps = getSpouses(cur);
+        if (sps.length > 0 && (sps[0].p || sps[0].bp)) {
+          cur = sps[0];
+          if (chain.indexOf(cur.i) === -1) chain.push(cur.i);
+          nextParent = cur.p || cur.bp;
+        }
+      }
+      cur = nextParent ? byId.get(nextParent) : null;
+      guard++;
+    }
+    return chain;
+  }
+
+  function getLineageGen(id) {
+    var cur = byId.get(id);
+    if (!cur) return 0;
+    if (!cur.p && !cur.bp) {
+      var sps = getSpouses(cur);
+      if (sps.length > 0 && (sps[0].p || sps[0].bp)) cur = sps[0];
+    }
+    var gen = 1, guard = 0;
+    while (cur && (cur.p || cur.bp) && guard < 25) {
+      cur = byId.get(cur.p || cur.bp);
+      gen++;
+      guard++;
+    }
+    return gen;
+  }
+
+  function findAgeAnchor(person) {
+    var gen = getLineageGen(person.i);
+    if (gen === 6) return byId.get(237); // Jaideep
+    if (gen === 5) return byId.get(235); // Prasad
+    if (gen === 4) return byId.get(200); // Kamaraju
+    return byId.get(237);
+  }
+
+  function getRelativeAge(person, anchor) {
+    if (!person || !anchor || person.i === anchor.i) return { rel: 'same', auto: false };
+    if (person.by && anchor.by) {
+      var diff = Number(person.by) - Number(anchor.by);
+      if (diff < 0) return { rel: 'older', auto: true };
+      if (diff > 0) return { rel: 'younger', auto: true };
+      return { rel: 'same', auto: true };
+    }
+    if (person.relAge && person.relAge[String(anchor.i)]) {
+      return { rel: person.relAge[String(anchor.i)], auto: false };
+    }
+    return { rel: '', auto: false };
+  }
+
+  // --- Kinship Engine (Kalinga Vaishya Telugu & Odia) ---
+  function computeKinship(anchorId, targetId) {
+    var a = byId.get(anchorId);
+    var b = byId.get(targetId);
+    if (!a || !b) return null;
+    if (a.i === b.i) return { primary: 'Self', odia: 'Self', confirmed: true, paths: ['Same person'] };
+
+    // Direct manual override
+    if (b.kt && b.kt[String(a.i)]) {
+      var paths = [];
+      if (b.bp && byId.has(b.bp)) {
+        paths.push('Birth line: daughter of ' + byId.get(b.bp).n);
+      }
+      var sps = getSpouses(b);
+      if (sps.length > 0) {
+        paths.push('Marriage line: spouse of ' + sps[0].n);
+      }
+      return {
+        primary: b.kt[String(a.i)],
+        odia: b.odia || '',
+        confirmed: true,
+        paths: paths
+      };
+    }
+
+    var genA = getLineageGen(a.i);
+    var genB = getLineageGen(b.i);
+    var diff = genB - genA;
+    var ageInfo = getRelativeAge(b, findAgeAnchor(b));
+    var isMale = b.g === 'M';
+
+    if (b.i === a.p) return { primary: 'Nanna (నాన్న) — Father', odia: 'Bapa', confirmed: true, paths: ['Direct parent'] };
+    if (b.i === a.m) return { primary: 'Amma (అమ్మ) — Mother', odia: 'Maa', confirmed: true, paths: ['Direct parent'] };
+    if (b.p === a.i || b.m === a.i) return { primary: isMale ? 'Koduku (కొడుకు) — Son' : 'Koothuru (కూతురు) — Daughter', odia: isMale ? 'Pua' : 'Jhia', confirmed: false, paths: ['Direct child'] };
+
+    if (diff === 0) {
+      if (ageInfo.rel === 'older') {
+        return { primary: isMale ? 'Anna (అన్న) — Elder Brother / Cousin' : 'Akka (అక్క) — Elder Sister / Cousin', odia: isMale ? 'Bhai' : 'Apa', confirmed: false, paths: ['Same generation'] };
+      }
+      if (ageInfo.rel === 'younger') {
+        return { primary: isMale ? 'Tammudu (తమ్ముడు) — Younger Brother / Cousin' : 'Chelli (చెల్లి) — Younger Sister / Cousin', odia: isMale ? 'Sana Bhai' : 'Bhauni', confirmed: false, paths: ['Same generation'] };
+      }
+      return { primary: isMale ? 'Anna / Tammudu (Brother / Cousin)' : 'Akka / Chelli (Sister / Cousin)', odia: '', confirmed: false, paths: ['Same generation'] };
+    }
+    if (diff === -1) {
+      if (isMale) {
+        if (ageInfo.rel === 'older') return { primary: 'Peddanna (పెద్దన్న) — Elder Uncle', odia: 'Bada Bapa', confirmed: false, paths: ['Parents\' generation'] };
+        if (ageInfo.rel === 'younger') return { primary: 'Chinnanna (చిన్నాన్న) — Younger Uncle', odia: b.odia || 'Kaka / Dada', confirmed: false, paths: ['Parents\' generation'] };
+        return { primary: 'Peddanna / Chinnanna (Uncle)', odia: b.odia || '', confirmed: false, paths: ['Parents\' generation'] };
+      } else {
+        return { primary: 'Atta / Peddamma / Pinnamma (Aunt)', odia: 'Piusi / Khudi', confirmed: false, paths: ['Parents\' generation'] };
+      }
+    }
+    if (diff === -2) {
+      return { primary: isMale ? 'Tata (తాత) — Grandfather / Granduncle' : 'Nayanamma / Ammama — Grandmother', odia: isMale ? 'Jeje Bapa' : 'Jeje Maa', confirmed: false, paths: ['Grandparents\' generation'] };
+    }
+    if (diff < -2) {
+      return { primary: 'Ancestor (' + Math.abs(diff) + ' gens above)', odia: '', confirmed: false, paths: ['Ancestral lineage'] };
+    }
+    return { primary: 'Descendant (' + diff + ' gen' + (diff > 1 ? 's' : '') + ' below)', odia: '', confirmed: false, paths: ['Descendant line'] };
+  }
+
+  // --- Default Expand State (Gen 1 through Gen 4 so Kamaraju, his 2 wives, and all 9 children are visible) ---
+  function initDefaultExpanded() {
+    expanded = new Set();
+    for (var i = 0; i < people.length; i++) {
+      var p = people[i];
+      if (getChildren(p.i).length > 0 || getBirthChildrenXrefs(p.i).length > 0) {
+        var g = getLineageGen(p.i);
+        if (g <= 4) expanded.add(p.i);
+      }
+    }
+  }
+
+  // --- Tree Rendering ---
+  function renderTree() {
+    var container = $('treeContainer');
+    if (!container) return;
+    var interLinks = getInterFamilyLinks();
+    var roots = people.filter(function(p) {
+      if (p.p != null) return false;
+      // Exclude spouses who are attached to someone with a parent or to root
+      var sps = getSpouses(p);
+      if (sps.length > 0) {
+        for (var j = 0; j < sps.length; j++) {
+          if (sps[j].p != null || sps[j].i < p.i) return false;
+        }
+      }
+      return true;
+    });
+
+    var ul = document.createElement('ul');
+    ul.className = 'tree-list';
+    for (var r = 0; r < roots.length; r++) {
+      ul.appendChild(buildTreeNode(roots[r], interLinks, new Set()));
+    }
+    container.innerHTML = '';
+    container.appendChild(ul);
+  }
+
+  function buildTreeNode(person, interLinks, visited) {
+    var li = document.createElement('li');
+    li.className = 'tree-node';
+    li.setAttribute('data-id', person.i);
+    if (visited.has(person.i)) return li;
+    visited.add(person.i);
+
+    var spouses = getSpouses(person);
+    var children = getChildren(person.i);
+    var birthXrefs = getBirthChildrenXrefs(person.i);
+    var hasKids = children.length > 0 || birthXrefs.length > 0;
+    var isOpen = expanded.has(person.i);
+
+    var row = document.createElement('div');
+    row.className = 'node-row';
+
+    if (hasKids) {
+      var tbtn = document.createElement('button');
+      tbtn.type = 'button';
+      tbtn.className = 'toggle-btn';
+      tbtn.textContent = isOpen ? '▾' : '▸';
+      tbtn.setAttribute('aria-label', isOpen ? 'Collapse' : 'Expand');
+      tbtn.addEventListener('click', function() {
+        if (expanded.has(person.i)) expanded.delete(person.i);
+        else expanded.add(person.i);
+        renderTree();
+      });
+      row.appendChild(tbtn);
+    } else {
+      var spc = document.createElement('span');
+      spc.className = 'toggle-spacer';
+      row.appendChild(spc);
+    }
+
+    var card = document.createElement('div');
+    card.className = 'couple-card';
+    card.id = 'node-' + person.i;
+    if (tracedPathIds.has(person.i) || spouses.some(function(sp) { return tracedPathIds.has(sp.i); })) {
+      card.classList.add('traced');
+    }
+
+    // Primary person button
+    card.appendChild(makePersonBtn(person));
+
+    // Render ALL spouses cleanly
+    for (var sIdx = 0; sIdx < spouses.length; sIdx++) {
+      var sp = spouses[sIdx];
+      var sep = document.createElement('span');
+      sep.className = 'spouse-sep';
+      sep.textContent = sIdx === 0 ? '+' : '&';
+      card.appendChild(sep);
+
+      if (sp.wifeLabel) {
+        var wt = document.createElement('span');
+        wt.className = 'wife-tag';
+        wt.textContent = sp.wifeLabel;
+        card.appendChild(wt);
+      }
+      card.appendChild(makePersonBtn(sp));
+
+      // If this spouse is an inter-family marriage (e.g. Babita i:315), add clickable ⚭ badge to birth parent
+      if (interLinks.has(sp.i)) {
+        var linkInfo = interLinks.get(sp.i);
+        var ib = document.createElement('button');
+        ib.type = 'button';
+        ib.className = 'inter-badge';
+        ib.title = 'Inter-family marriage: daughter of ' + linkInfo.birthParent.n;
+        ib.textContent = '⚭ d/o ' + linkInfo.birthParent.n;
+        (function(targetId) {
+          ib.addEventListener('click', function(e) {
+            e.stopPropagation();
+            jumpToNode(targetId);
+          });
+        })(linkInfo.birthParent.i);
+        card.appendChild(ib);
+      }
+    }
+
+    // Relation pill (Owner mode only + Relations ON)
+    if (ownerMode && showRelations && !person.hideRel && person.i !== 237) {
+      var kin = computeKinship(237, person.i);
+      if (kin && kin.primary) {
+        var label = kin.primary.split('—')[0].trim();
+        if (relFilterActive.size === 0 || relFilterActive.has(label)) {
+          var rp = document.createElement('span');
+          rp.className = 'rel-pill';
+          rp.textContent = label + (kin.confirmed ? ' ✓' : '');
+          card.appendChild(rp);
+        }
+      }
+    }
+
+    if (hasKids) {
+      var cc = document.createElement('span');
+      cc.className = 'child-count';
+      var totalKids = children.length + birthXrefs.length;
+      cc.textContent = totalKids + (totalKids === 1 ? ' child' : ' children');
+      card.appendChild(cc);
+    }
+
+    row.appendChild(card);
+    li.appendChild(row);
+
+    if (hasKids && isOpen) {
+      var cul = document.createElement('ul');
+      cul.className = 'tree-children';
+
+      for (var c = 0; c < children.length; c++) {
+        cul.appendChild(buildTreeNode(children[c], interLinks, visited));
+      }
+
+      // Render clickable inter-family birth cross-references (e.g. Babita under P Bhaskar Rao Subudhi)
+      for (var bx = 0; bx < birthXrefs.length; bx++) {
+        var xref = birthXrefs[bx];
+        var xli = document.createElement('li');
+        xli.className = 'tree-node';
+        var xrow = document.createElement('div');
+        xrow.className = 'node-row';
+        var xsp = document.createElement('span');
+        xsp.className = 'toggle-spacer';
+        xrow.appendChild(xsp);
+
+        var xcard = document.createElement('div');
+        xcard.className = 'birth-xref-card';
+        var xbtn = makePersonBtn(xref);
+        xcard.appendChild(xbtn);
+
+        var xsps = getSpouses(xref);
+        if (xsps.length > 0) {
+          var jumpBtn = document.createElement('button');
+          jumpBtn.type = 'button';
+          jumpBtn.className = 'inter-badge';
+          jumpBtn.textContent = '⚭ m. ' + xsps[0].n + ' →';
+          (function(targetId) {
+            jumpBtn.addEventListener('click', function(e) {
+              e.stopPropagation();
+              jumpToNode(targetId);
+            });
+          })(xsps[0].i);
+          xcard.appendChild(jumpBtn);
+        }
+        xrow.appendChild(xcard);
+        xli.appendChild(xrow);
+        cul.appendChild(xli);
+      }
+
+      li.appendChild(cul);
+    }
+
+    return li;
+  }
+
+  function makePersonBtn(person) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'person-btn' + (person.late ? ' late' : '');
+    var text = person.n;
+    if (person.by) text += ' (b. ' + person.by + ')';
+    btn.textContent = text;
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      openMemberModal(person.i, false);
+    });
+    return btn;
+  }
+
+  function jumpToNode(targetId) {
+    var chain = getAncestorChain(targetId);
+    for (var i = 0; i < chain.length; i++) expanded.add(chain[i]);
+    switchTab('tree');
+    renderTree();
+    setTimeout(function() {
+      var el = $('node-' + targetId);
+      if (!el) {
+        var p = byId.get(targetId);
+        var sps = p ? getSpouses(p) : [];
+        if (sps.length > 0) el = $('node-' + sps[0].i);
+      }
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.remove('pulse');
+        void el.offsetWidth;
+        el.classList.add('pulse');
+      }
+    }, 60);
+  }
+
+  // --- Search-to-Trace ---
+  function traceLineFor(personId) {
+    var p = byId.get(personId);
+    if (!p) return;
+    tracedPersonId = p.i;
+    var chain = getAncestorChain(p.i);
+    tracedPathIds = new Set(chain);
+    for (var i = 0; i < chain.length; i++) expanded.add(chain[i]);
+
+    var banner = $('traceBanner');
+    var tName = $('traceName');
+    if (tName) tName.textContent = p.n;
+    if (banner) banner.hidden = false;
+
+    var dd = $('searchDropdown');
+    if (dd) dd.hidden = true;
+
+    switchTab('tree');
+    renderTree();
+    setTimeout(function() {
+      var el = $('node-' + p.i);
+      if (!el) {
+        var sps = getSpouses(p);
+        if (sps.length > 0) el = $('node-' + sps[0].i);
+      }
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 60);
+  }
+
+  function clearTracedLine() {
+    tracedPersonId = null;
+    tracedPathIds = new Set();
+    var banner = $('traceBanner');
+    if (banner) banner.hidden = true;
+    var inp = $('treeSearch');
+    if (inp) inp.value = '';
+    var dd = $('searchDropdown');
+    if (dd) dd.hidden = true;
+    renderTree();
+  }
+
+  function updateSearchDropdown() {
+    var inp = $('treeSearch');
+    var dd = $('searchDropdown');
+    if (!inp || !dd) return;
+    var q = inp.value.trim().toLowerCase();
+    if (!q) {
+      dd.hidden = true;
+      searchMatches = [];
+      searchActiveIdx = -1;
+      return;
+    }
+    searchMatches = people.filter(function(p) {
+      if (p.n.toLowerCase().indexOf(q) !== -1) return true;
+      if (ownerMode && p.aka && p.aka.toLowerCase().indexOf(q) !== -1) return true;
+      return false;
+    }).slice(0, 12);
+
+    if (searchMatches.length === 0) {
+      dd.innerHTML = '<div class="search-item"><span class="search-item-meta">No matching family member found.</span></div>';
+      dd.hidden = false;
+      searchActiveIdx = -1;
+      return;
+    }
+
+    searchActiveIdx = 0;
+    dd.innerHTML = '';
+    searchMatches.forEach(function(p, idx) {
+      var item = document.createElement('div');
+      item.className = 'search-item' + (idx === 0 ? ' active' : '');
+      var parent = p.p ? byId.get(p.p) : (p.bp ? byId.get(p.bp) : null);
+      var metaParts = [];
+      if (parent) metaParts.push('Child of ' + parent.n);
+      if (p.loc) metaParts.push(p.loc);
+      item.innerHTML = '<div class="search-item-name">' + esc(p.n) + '</div>' +
+        (metaParts.length ? '<div class="search-item-meta">' + esc(metaParts.join(' • ')) + '</div>' : '');
+      item.addEventListener('click', function() {
+        inp.value = p.n;
+        traceLineFor(p.i);
+      });
+      dd.appendChild(item);
+    });
+    dd.hidden = false;
+  }
+
+  // --- Directory View ---
+  function renderDirectory() {
+    var tbody = $('dirBody');
+    var cnt = $('dirCount');
+    var qEl = $('dirSearch');
+    if (!tbody) return;
+    var q = qEl ? qEl.value.trim().toLowerCase() : '';
+
+    var list = people.filter(function(p) {
+      if (!q) return true;
+      var hay = [p.n, p.loc || '', p.edu || '', p.occ || '', p.by ? String(p.by) : ''];
+      var sps = getSpouses(p);
+      sps.forEach(function(s) { hay.push(s.n); });
+      var par = p.p ? byId.get(p.p) : (p.bp ? byId.get(p.bp) : null);
+      if (par) hay.push(par.n);
+      return hay.join(' ').toLowerCase().indexOf(q) !== -1;
+    });
+
+    if (cnt) cnt.textContent = list.length + ' of ' + people.length + ' members';
+    tbody.innerHTML = '';
+
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      var tr = document.createElement('tr');
+      var sps = getSpouses(p);
+      var spText = sps.map(function(s) {
+        return s.wifeLabel ? s.n + ' (' + s.wifeLabel + ')' : s.n;
+      }).join(', ');
+      var par = p.p ? byId.get(p.p) : (p.bp ? byId.get(p.bp) : null);
+      tr.innerHTML =
+        '<td><strong>' + esc(p.n) + '</strong>' + (p.late ? ' <span class="meta-tag">(Late)</span>' : '') + '</td>' +
+        '<td>' + esc(spText || '—') + '</td>' +
+        '<td>' + esc(par ? par.n : 'Root / Married-in') + '</td>' +
+        '<td>' + esc(p.loc || '—') + '</td>' +
+        '<td>' + esc(p.by ? String(p.by) : '—') + '</td>';
+      (function(id) {
+        tr.addEventListener('click', function() { openMemberModal(id, false); });
+      })(p.i);
+      tbody.appendChild(tr);
+    }
+  }
+
+  // --- Member Modal (Minimal Public vs Full Owner) ---
+  function openMemberModal(id, editMode) {
+    var p = byId.get(id);
+    if (!p) return;
+    currentModalId = id;
+    editingInModal = Boolean(editMode && ownerMode);
+
+    var dlg = $('memberModal');
+    var title = $('modalTitle');
+    var body = $('modalBody');
+    var foot = $('modalFoot');
+    if (!dlg || !body || !foot) return;
+
+    title.textContent = p.n;
+    body.innerHTML = '';
+    foot.innerHTML = '';
+
+    if (!editingInModal) {
+      renderMemberViewMode(p, body, foot);
+    } else {
+      renderMemberEditMode(p, body, foot);
+    }
+
+    if (!dlg.open) dlg.showModal();
+  }
+
+  function renderMemberViewMode(p, body, foot) {
+    // Badges row
+    var badgeRow = document.createElement('div');
+    badgeRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;';
+    var statusBadge = document.createElement('span');
+    statusBadge.className = 'badge';
+    statusBadge.textContent = p.late ? 'Late' : 'Living';
+    badgeRow.appendChild(statusBadge);
+    if (p.by) {
+      var byBadge = document.createElement('span');
+      byBadge.className = 'badge accent';
+      byBadge.textContent = 'Born ' + p.by;
+      badgeRow.appendChild(byBadge);
+    }
+    if (ownerMode && p.aka) {
+      var akaBadge = document.createElement('span');
+      akaBadge.className = 'badge';
+      akaBadge.textContent = 'AKA: ' + p.aka;
+      badgeRow.appendChild(akaBadge);
+    }
+    body.appendChild(badgeRow);
+
+    // Owner-only Kinship Banner
+    if (ownerMode && p.i !== 237) {
+      var kin = computeKinship(237, p.i);
+      if (kin) {
+        var kBox = document.createElement('div');
+        kBox.className = 'card';
+        kBox.style.cssText = 'padding:10px 12px;margin-bottom:14px;background:var(--accent-soft);border-color:var(--accent-border);';
+        kBox.innerHTML =
+          '<div style="font-size:0.78rem;font-weight:700;color:var(--accent);margin-bottom:3px;">Relation to Jaideep (Owner Only)</div>' +
+          '<div style="font-size:0.92rem;font-weight:600;">' + esc(kin.primary) + (kin.confirmed ? ' <span class="badge ok">✓ Confirmed</span>' : '') + '</div>' +
+          (kin.odia ? '<div style="font-size:0.82rem;color:var(--text-muted);margin-top:2px;">Odia: ' + esc(kin.odia) + '</div>' : '');
+
+        var hideWrap = document.createElement('label');
+        hideWrap.style.cssText = 'display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;margin-top:8px;cursor:pointer;';
+        var chk = document.createElement('input');
+        chk.type = 'checkbox';
+        chk.style.width = 'auto';
+        chk.checked = !p.hideRel;
+        chk.addEventListener('change', function() {
+          pushUndo();
+          p.hideRel = !chk.checked;
+          saveLocalDraft();
+          renderTree();
+        });
+        hideWrap.appendChild(chk);
+        hideWrap.appendChild(document.createTextNode('Show relation pill in tree'));
+        kBox.appendChild(hideWrap);
+        body.appendChild(kBox);
+      }
+    }
+
+    var grid = document.createElement('div');
+    grid.className = 'detail-grid';
+
+    function addRow(label, content) {
+      var l = document.createElement('div');
+      l.className = 'detail-label';
+      l.textContent = label;
+      var v = document.createElement('div');
+      if (typeof content === 'string') v.textContent = content;
+      else v.appendChild(content);
+      grid.appendChild(l);
+      grid.appendChild(v);
+    }
+
+    function makeChipList(arr, suffixFn) {
+      var wrap = document.createElement('div');
+      wrap.className = 'chip-list';
+      arr.forEach(function(item) {
+        var c = document.createElement('button');
+        c.type = 'button';
+        c.className = 'person-chip';
+        c.textContent = item.n + (suffixFn ? suffixFn(item) : '');
+        c.addEventListener('click', function() { openMemberModal(item.i, false); });
+        wrap.appendChild(c);
+      });
+      return wrap;
+    }
+
+    // Spouses (ALL wives/husbands)
+    var spouses = getSpouses(p);
+    if (spouses.length > 0) {
+      addRow(spouses.length > 1 ? 'Spouses' : 'Spouse', makeChipList(spouses, function(sp) {
+        return sp.wifeLabel ? ' (' + sp.wifeLabel + ')' : '';
+      }));
+    }
+
+    // Parents
+    var parents = [];
+    if (p.p && byId.has(p.p)) parents.push(byId.get(p.p));
+    if (p.m && byId.has(p.m)) parents.push(byId.get(p.m));
+    if (parents.length > 0) addRow('Parents', makeChipList(parents));
+
+    // Inter-family marriage birth parent link (public-visible!)
+    if (p.bp && byId.has(p.bp)) {
+      var bpWrap = document.createElement('div');
+      bpWrap.className = 'chip-list';
+      var bpBtn = document.createElement('button');
+      bpBtn.type = 'button';
+      bpBtn.className = 'inter-badge';
+      bpBtn.textContent = '⚭ Daughter of ' + byId.get(p.bp).n + (p.bm && byId.has(p.bm) ? ' & ' + byId.get(p.bm).n : '');
+      bpBtn.addEventListener('click', function() {
+        $('memberModal').close();
+        jumpToNode(p.bp);
+      });
+      bpWrap.appendChild(bpBtn);
+      addRow('Inter-family link', bpWrap);
+    }
+
+    // Children
+    var kids = getChildren(p.i).concat(getBirthChildrenXrefs(p.i));
+    if (kids.length > 0) {
+      addRow('Children (' + kids.length + ')', makeChipList(kids));
+    }
+
+    if (p.loc) addRow('Location', p.loc);
+    if (p.edu) addRow('Education', p.edu);
+    if (p.occ) addRow('Occupation', p.occ);
+    if (ownerMode && p.note) addRow('Notes (Owner)', p.note);
+
+    body.appendChild(grid);
+
+    // Footer buttons
+    var traceBtn = document.createElement('button');
+    traceBtn.type = 'button';
+    traceBtn.textContent = 'Trace ' + p.n.split(' ')[0] + '\'s line';
+    traceBtn.addEventListener('click', function() {
+      $('memberModal').close();
+      traceLineFor(p.i);
+    });
+    foot.appendChild(traceBtn);
+
+    if (ownerMode) {
+      var editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'primary';
+      editBtn.textContent = 'Edit this person';
+      editBtn.addEventListener('click', function() { openMemberModal(p.i, true); });
+      foot.appendChild(editBtn);
+    }
+  }
+
+  function renderMemberEditMode(p, body, foot) {
+    var anchor = findAgeAnchor(p);
+    var ageInfo = getRelativeAge(p, anchor);
+
+    var form = document.createElement('div');
+    form.innerHTML =
+      '<div class="form-2col">' +
+        '<div class="form-row"><label>Full Name</label><input type="text" id="edName" value="' + esc(p.n) + '"></div>' +
+        '<div class="form-row"><label>Gender</label><select id="edGender"><option value="M"' + (p.g === 'M' ? ' selected' : '') + '>Male</option><option value="F"' + (p.g === 'F' ? ' selected' : '') + '>Female</option></select></div>' +
+      '</div>' +
+      '<div class="form-2col">' +
+        '<div class="form-row"><label>Birth Year (4-digit, optional)</label><input type="number" id="edBy" min="1800" max="2030" placeholder="e.g. 1989" value="' + esc(p.by || '') + '"></div>' +
+        '<div class="form-row"><label>Age vs ' + esc(anchor ? anchor.n : 'Anchor') + (ageInfo.auto ? ' (Auto)' : '') + '</label>' +
+          '<select id="edRelAge">' +
+            '<option value="">— Auto / Unset —</option>' +
+            '<option value="older"' + (ageInfo.rel === 'older' ? ' selected' : '') + '>Older</option>' +
+            '<option value="younger"' + (ageInfo.rel === 'younger' ? ' selected' : '') + '>Younger</option>' +
+          '</select>' +
+        '</div>' +
+      '</div>' +
+      '<div class="form-2col">' +
+        '<div class="form-row"><label>Location</label><input type="text" id="edLoc" value="' + esc(p.loc || '') + '"></div>' +
+        '<div class="form-row"><label>Status</label><select id="edLate"><option value="0"' + (!p.late ? ' selected' : '') + '>Living</option><option value="1"' + (p.late ? ' selected' : '') + '>Late</option></select></div>' +
+      '</div>' +
+      '<div class="form-2col">' +
+        '<div class="form-row"><label>Education</label><input type="text" id="edEdu" value="' + esc(p.edu || '') + '"></div>' +
+        '<div class="form-row"><label>Occupation</label><input type="text" id="edOcc" value="' + esc(p.occ || '') + '"></div>' +
+      '</div>' +
+      '<div class="form-2col">' +
+        '<div class="form-row"><label>AKA / Nickname (Owner only)</label><input type="text" id="edAka" value="' + esc(p.aka || '') + '"></div>' +
+        '<div class="form-row"><label>Odia Address (Owner only)</label><input type="text" id="edOdia" value="' + esc(p.odia || '') + '"></div>' +
+      '</div>' +
+      '<div class="form-2col">' +
+        '<div class="form-row"><label>Telugu Override vs Jaideep</label><input type="text" id="edKt" value="' + esc((p.kt && p.kt['237']) || '') + '" placeholder="e.g. Chinnanna (చిన్నాన్న)"></div>' +
+        '<div class="form-row"><label>Birth Parent ID (for ⚭ inter-family)</label><input type="number" id="edBp" value="' + esc(p.bp || '') + '" placeholder="e.g. 205"></div>' +
+      '</div>' +
+      '<div class="form-row"><label>Private Note (Owner only)</label><textarea id="edNote" rows="2">' + esc(p.note || '') + '</textarea></div>';
+
+    body.appendChild(form);
+
+    // Quick Add Child / Add Spouse buttons
+    var quickBar = document.createElement('div');
+    quickBar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding-top:10px;border-top:1px solid var(--border);';
+
+    var addChildBtn = document.createElement('button');
+    addChildBtn.type = 'button';
+    addChildBtn.textContent = '+ Add Child';
+    addChildBtn.addEventListener('click', function() {
+      var nextId = people.reduce(function(m, x) { return Math.max(m, x.i); }, 0) + 1;
+      pushUndo();
+      var sps = getSpouses(p);
+      var child = { i: nextId, n: 'New Child', g: 'M', p: p.i, m: sps.length ? sps[0].i : undefined };
+      people.push(child);
+      rebuildIndex();
+      expanded.add(p.i);
+      saveLocalDraft();
+      renderAll();
+      openMemberModal(nextId, true);
+      showToast('Added new child — fill in details and save.');
+    });
+
+    var addSpouseBtn = document.createElement('button');
+    addSpouseBtn.type = 'button';
+    addSpouseBtn.textContent = '+ Add Spouse';
+    addSpouseBtn.addEventListener('click', function() {
+      var nextId = people.reduce(function(m, x) { return Math.max(m, x.i); }, 0) + 1;
+      pushUndo();
+      var sp = { i: nextId, n: 'New Spouse', g: p.g === 'M' ? 'F' : 'M', s: p.i };
+      if (!Array.isArray(p.spouses)) {
+        p.spouses = [];
+        if (p.s != null) p.spouses.push(p.s);
+      }
+      p.spouses.push(nextId);
+      people.push(sp);
+      rebuildIndex();
+      saveLocalDraft();
+      renderAll();
+      openMemberModal(nextId, true);
+      showToast('Added spouse — fill in details and save.');
+    });
+
+    quickBar.appendChild(addChildBtn);
+    quickBar.appendChild(addSpouseBtn);
+    body.appendChild(quickBar);
+
+    // Footer
+    var delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'danger';
+    delBtn.textContent = 'Delete';
+    delBtn.addEventListener('click', async function() {
+      var kids = getChildren(p.i);
+      if (kids.length > 0) {
+        await askCaution({
+          title: 'Cannot Delete',
+          message: p.n + ' has ' + kids.length + ' child(ren) linked underneath. Reassign or remove children first.',
+          okText: 'Understood'
+        });
+        return;
+      }
+      var ok = await askCaution({
+        title: 'Delete ' + p.n + '?',
+        message: 'This will permanently remove ' + p.n + ' from your draft. You can still Undo immediately after.',
+        requireWord: 'DELETE',
+        danger: true,
+        okText: 'Delete Person'
+      });
+      if (!ok) return;
+      pushUndo();
+      people = people.filter(function(x) { return x.i !== p.i; });
+      people.forEach(function(x) {
+        if (x.s === p.i) delete x.s;
+        if (Array.isArray(x.spouses)) x.spouses = x.spouses.filter(function(id) { return id !== p.i; });
+      });
+      rebuildIndex();
+      saveLocalDraft();
+      $('memberModal').close();
+      renderAll();
+      showToast('Deleted ' + p.n);
+    });
+
+    var cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button';
+    cancelBtn.textContent = 'Cancel';
+    cancelBtn.addEventListener('click', function() { openMemberModal(p.i, false); });
+
+    var saveBtn = document.createElement('button');
+    saveBtn.type = 'button';
+    saveBtn.className = 'primary';
+    saveBtn.textContent = 'Save Changes';
+    saveBtn.addEventListener('click', function() {
+      pushUndo();
+      p.n = ($('edName').value || '').trim() || p.n;
+      p.g = $('edGender').value || 'M';
+      var byVal = $('edBy').value.trim();
+      if (byVal) p.by = Number(byVal); else delete p.by;
+      var raVal = $('edRelAge').value;
+      if (anchor) {
+        if (raVal) {
+          if (!p.relAge) p.relAge = {};
+          p.relAge[String(anchor.i)] = raVal;
+        } else if (p.relAge) {
+          delete p.relAge[String(anchor.i)];
+        }
+      }
+      p.loc = $('edLoc').value.trim() || undefined;
+      p.late = $('edLate').value === '1' ? true : undefined;
+      p.edu = $('edEdu').value.trim() || undefined;
+      p.occ = $('edOcc').value.trim() || undefined;
+      p.aka = $('edAka').value.trim() || undefined;
+      p.odia = $('edOdia').value.trim() || undefined;
+      var ktVal = $('edKt').value.trim();
+      if (ktVal) {
+        if (!p.kt) p.kt = {};
+        p.kt['237'] = ktVal;
+      } else if (p.kt) {
+        delete p.kt['237'];
+      }
+      var bpVal = $('edBp').value.trim();
+      if (bpVal) p.bp = Number(bpVal); else delete p.bp;
+      p.note = $('edNote').value.trim() || undefined;
+
+      rebuildIndex();
+      saveLocalDraft();
+      renderAll();
+      openMemberModal(p.i, false);
+      showToast('Saved changes to ' + p.n);
+    });
+
+    foot.appendChild(delBtn);
+    foot.appendChild(cancelBtn);
+    foot.appendChild(saveBtn);
+  }
+
+  // --- Kinship Tab Rendering ---
+  function renderKinshipSelectors() {
+    var selA = $('kinA'), selB = $('kinB');
+    if (!selA || !selB) return;
+    var prevA = selA.value || '237';
+    var prevB = selB.value || '315';
+    var sorted = people.slice().sort(function(a, b) { return a.n.localeCompare(b.n); });
+    var opts = sorted.map(function(p) {
+      return '<option value="' + p.i + '">' + esc(p.n) + (p.loc ? ' (' + esc(p.loc) + ')' : '') + '</option>';
+    }).join('');
+    selA.innerHTML = opts;
+    selB.innerHTML = opts;
+    if (byId.has(Number(prevA))) selA.value = prevA;
+    if (byId.has(Number(prevB))) selB.value = prevB;
+  }
+
+  function runKinshipCalc() {
+    var selA = $('kinA'), selB = $('kinB'), res = $('kinResult');
+    if (!selA || !selB || !res) return;
+    var aId = Number(selA.value), bId = Number(selB.value);
+    var kin = computeKinship(aId, bId);
+    if (!kin) return;
+    var a = byId.get(aId), b = byId.get(bId);
+    res.innerHTML =
+      '<div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:4px;">' + esc(b.n) + ' to ' + esc(a.n) + ':</div>' +
+      '<div style="font-size:1.05rem;font-weight:700;color:var(--accent);">' + esc(kin.primary) + (kin.confirmed ? ' ✓' : '') + '</div>' +
+      (kin.odia ? '<div style="font-size:0.86rem;margin-top:4px;"><strong>Odia:</strong> ' + esc(kin.odia) + '</div>' : '') +
+      (kin.paths && kin.paths.length ? '<div style="font-size:0.8rem;color:var(--text-muted);margin-top:6px;">' + kin.paths.map(esc).join(' &bull; ') + '</div>' : '');
+    res.hidden = false;
+  }
+
+  // --- Owner Mode & Tabs ---
+  function setOwnerMode(onState) {
+    ownerMode = Boolean(onState);
+    var bar = $('ownerBar');
+    var tabKin = $('tabKinship');
+    if (bar) bar.hidden = !ownerMode;
+    if (tabKin) tabKin.hidden = !ownerMode;
+    if (!ownerMode && activeTab === 'kinship') switchTab('tree');
+    renderAll();
+  }
+
+  function switchTab(tab) {
+    activeTab = tab;
+    var views = { tree: $('viewTree'), directory: $('viewDirectory'), kinship: $('viewKinship') };
+    var tabs = { tree: $('tabTree'), directory: $('tabDirectory'), kinship: $('tabKinship') };
+    Object.keys(views).forEach(function(k) {
+      if (views[k]) views[k].hidden = (k !== tab);
+      if (tabs[k]) tabs[k].classList.toggle('active', k === tab);
+    });
+    if (tab === 'directory') renderDirectory();
+    if (tab === 'kinship') { renderKinshipSelectors(); runKinshipCalc(); }
+  }
+
+  function renderRelFilterDrawer() {
+    var drawer = $('relFilterDrawer');
+    if (!drawer) return;
+    var labels = new Set();
+    people.forEach(function(p) {
+      if (p.i === 237) return;
+      var k = computeKinship(237, p.i);
+      if (k && k.primary) labels.add(k.primary.split('—')[0].trim());
+    });
+    drawer.innerHTML = '';
+    var allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'filter-chip' + (relFilterActive.size === 0 ? ' on' : '');
+    allBtn.textContent = 'All relations';
+    allBtn.addEventListener('click', function() {
+      relFilterActive.clear();
+      renderRelFilterDrawer();
+      renderTree();
+    });
+    drawer.appendChild(allBtn);
+
+    Array.from(labels).sort().forEach(function(lbl) {
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'filter-chip' + (relFilterActive.has(lbl) ? ' on' : '');
+      chip.textContent = lbl;
+      chip.addEventListener('click', function() {
+        if (relFilterActive.has(lbl)) relFilterActive.delete(lbl);
+        else relFilterActive.add(lbl);
+        renderRelFilterDrawer();
+        renderTree();
+      });
+      drawer.appendChild(chip);
+    });
+  }
+
+  function renderAll() {
+    renderTree();
+    if (activeTab === 'directory') renderDirectory();
+    if (activeTab === 'kinship' && ownerMode) renderKinshipSelectors();
+    updateUndoRedoButtons();
+  }
+
+  // --- UTF-8 Base64 Helpers (safe for Telugu/Odia) ---
+  function utf8ToBase64(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function base64ToUtf8(b64) {
+    var bin = atob(b64.replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  // --- Standalone HTML Serializer (ZERO literal closing script tags!) ---
+  function buildStandaloneHtml() {
+    var serializedJson = JSON.stringify(people, null, 2).replace(/</g, '\\u003c');
+    var docHtml = '<!doctype html>\n' + document.documentElement.outerHTML;
+    var openTag = '<script type="application/json" id="data">';
+    var closeTag = '<' + '/script>';
+    var startIdx = docHtml.indexOf(openTag);
+    if (startIdx === -1) return docHtml;
+    var endIdx = docHtml.indexOf(closeTag, startIdx);
+    if (endIdx === -1) return docHtml;
+    return docHtml.slice(0, startIdx + openTag.length) + '\n' + serializedJson + '\n' + docHtml.slice(endIdx);
+  }
+
+  function downloadFile(filename, content, mime) {
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  // --- GitHub Publish & History ---
+  function computeDiffSummary() {
+    var baseMap = new Map(baselineData.map(function(x) { return [x.i, JSON.stringify(x)]; }));
+    var curMap = new Map(people.map(function(x) { return [x.i, JSON.stringify(x)]; }));
+    var added = 0, removed = 0, modified = 0;
+    curMap.forEach(function(v, k) {
+      if (!baseMap.has(k)) added++;
+      else if (baseMap.get(k) !== v) modified++;
+    });
+    baseMap.forEach(function(v, k) {
+      if (!curMap.has(k)) removed++;
+    });
+    if (!added && !removed && !modified) return 'No differences detected.';
+    return '+' + added + ' added, ~' + modified + ' modified, -' + removed + ' removed.';
+  }
+
+  async function ghPutFile(repo, branch, token, path, contentStr, message) {
+    var apiBase = 'https://api.github.com/repos/' + repo + '/contents/' + path;
+    var headers = {
+      'Authorization': 'Bearer ' + token,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
+    var sha = undefined;
+    var getResp = await fetch(apiBase + '?ref=' + encodeURIComponent(branch), { headers: headers });
+    if (getResp.ok) {
+      var existing = await getResp.json();
+      sha = existing.sha;
+    } else if (getResp.status !== 404) {
+      throw new Error('GitHub read failed (' + getResp.status + ')');
+    }
+    var body = { message: message, content: utf8ToBase64(contentStr), branch: branch };
+    if (sha) body.sha = sha;
+    var putResp = await fetch(apiBase, { method: 'PUT', headers: headers, body: JSON.stringify(body) });
+    if (putResp.status === 409) throw new Error('409 Conflict: Someone else updated ' + path + '. Refresh and try again.');
+    if (!putResp.ok) {
+      var errTxt = await putResp.text();
+      throw new Error('GitHub publish failed (' + putResp.status + '): ' + errTxt.slice(0, 140));
+    }
+    return putResp.json();
+  }
+
+  async function openHistoryModal() {
+    var dlg = $('historyModal');
+    var body = $('historyBody');
+    if (!dlg || !body) return;
+    var repo = lsGet(LS_REPO_KEY, '');
+    var branch = lsGet(LS_BRANCH_KEY, 'main');
+    var token = lsGet(LS_TOKEN_KEY, '');
+    dlg.showModal();
+    if (!repo || !token) {
+      body.innerHTML = '<p style="font-size:0.88rem;color:var(--text-muted);">Configure your Repository and Token in <strong>Publish to GitHub</strong> first.</p>';
+      return;
+    }
+    body.innerHTML = '<p style="font-size:0.88rem;color:var(--text-muted);">Fetching recent <code>data.json</code> commits...</p>';
+    try {
+      var resp = await fetch('https://api.github.com/repos/' + repo + '/commits?path=data.json&sha=' + encodeURIComponent(branch) + '&per_page=15', {
+        headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' }
+      });
+      if (!resp.ok) throw new Error('Failed to load commits (' + resp.status + ')');
+      var commits = await resp.json();
+      if (!commits.length) {
+        body.innerHTML = '<p style="font-size:0.88rem;color:var(--text-muted);">No commits found for <code>data.json</code> yet.</p>';
+        return;
+      }
+      body.innerHTML = '';
+      commits.forEach(function(c) {
+        var row = document.createElement('div');
+        row.className = 'card';
+        row.style.cssText = 'padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;';
+        var dt = c.commit && c.commit.author ? new Date(c.commit.author.date).toLocaleString() : '';
+        row.innerHTML = '<div><div style="font-weight:600;font-size:0.88rem;">' + esc(c.commit.message) + '</div>' +
+          '<div style="font-size:0.76rem;color:var(--text-muted);">' + esc(c.sha.slice(0, 7)) + ' &bull; ' + esc(dt) + '</div></div>';
+        var revBtn = document.createElement('button');
+        revBtn.type = 'button';
+        revBtn.textContent = 'Restore';
+        revBtn.addEventListener('click', async function() {
+          var ok = await askCaution({
+            title: 'Restore Commit ' + c.sha.slice(0, 7) + '?',
+            message: 'This will load that version of data.json into your editor. You can review it and Publish to roll back live.',
+            okText: 'Load Snapshot'
+          });
+          if (!ok) return;
+          var fResp = await fetch('https://api.github.com/repos/' + repo + '/contents/data.json?ref=' + c.sha, {
+            headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' }
+          });
+          if (!fResp.ok) { showToast('Could not fetch snapshot'); return; }
+          var fJson = await fResp.json();
+          var parsed = JSON.parse(base64ToUtf8(fJson.content));
+          if (Array.isArray(parsed)) {
+            pushUndo();
+            people = parsed;
+            rebuildIndex();
+            saveLocalDraft();
+            renderAll();
+            dlg.close();
+            showToast('Restored snapshot ' + c.sha.slice(0, 7) + ' into draft.');
+          }
+        });
+        row.appendChild(revBtn);
+        body.appendChild(row);
+      });
+    } catch (err) {
+      body.innerHTML = '<p style="color:var(--danger);font-size:0.88rem;">' + esc(err.message) + '</p>';
+    }
+  }
+
+  // --- Theme Toggle ---
+  function updateThemeButton() {
+    var btn = $('themeToggle');
+    if (!btn) return;
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+  }
+
+  // --- Live ./data.json Sync ---
+  async function syncRemoteData(hasLocalDraft) {
+    try {
+      var resp = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!resp.ok) return;
+      var remote = await resp.json();
+      if (!Array.isArray(remote) || remote.length === 0) return;
+      var remoteStr = JSON.stringify(remote);
+      var currentStr = JSON.stringify(people);
+      if (remoteStr === currentStr) {
+        baselineData = cloneData(remote);
+        return;
+      }
+      if (!hasLocalDraft) {
+        people = remote;
+        baselineData = cloneData(remote);
+        rebuildIndex();
+        initDefaultExpanded();
+        renderAll();
+      } else {
+        remotePendingData = remote;
+        var b = $('syncConflictBanner');
+        if (b) b.hidden = false;
+      }
+    } catch (e) {
+      // Silently ignore when running locally without ./data.json
+    }
+  }
+
+  // --- Boot Sequence ---
+  function boot() {
+    try {
+      // 1. Parse embedded JSON dataset
+      var dataEl = $('data');
+      var embedded = dataEl ? JSON.parse(dataEl.textContent) : [];
+      baselineData = cloneData(embedded);
+
+      var savedDraft = lsGet(LS_DATA_KEY, null);
+      var hasLocalDraft = false;
+      if (savedDraft) {
+        try {
+          var parsedDraft = JSON.parse(savedDraft);
+          if (Array.isArray(parsedDraft) && parsedDraft.length > 0) {
+            people = parsedDraft;
+            hasLocalDraft = true;
+          } else {
+            people = cloneData(embedded);
+          }
+        } catch (e) {
+          people = cloneData(embedded);
+        }
+      } else {
+        people = cloneData(embedded);
+      }
+
+      rebuildIndex();
+      initDefaultExpanded();
+      updateThemeButton();
+
+      // 2. Check URL ?owner=1
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('owner') === '1') ownerMode = true;
+      } catch (e) {}
+
+      // 3. Wire Navigation & Theme
+      onClick('tabTree', function() { switchTab('tree'); });
+      onClick('tabDirectory', function() { switchTab('directory'); });
+      onClick('tabKinship', function() { switchTab('kinship'); });
+
+      onClick('themeToggle', function() {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        lsSet('ftTheme', next);
+        updateThemeButton();
+      });
+
+      // 4. Secret 5-tap unlock on title + Ctrl/Cmd+Shift+O
+      var tapCount = 0, tapTimer = null;
+      onClick('siteTitle', function() {
+        tapCount++;
+        clearTimeout(tapTimer);
+        tapTimer = setTimeout(function() { tapCount = 0; }, 1200);
+        if (tapCount >= 5) {
+          tapCount = 0;
+          setOwnerMode(!ownerMode);
+          showToast(ownerMode ? 'Owner Mode unlocked' : 'Owner Mode locked');
+        }
+      });
+
+      on(document, 'keydown', function(e) {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'o') {
+          e.preventDefault();
+          setOwnerMode(!ownerMode);
+          showToast(ownerMode ? 'Owner Mode unlocked' : 'Owner Mode locked');
+        }
+        if (e.key === 'Escape' && tracedPersonId !== null) {
+          clearTracedLine();
+        }
+        if (ownerMode && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+          if (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+          e.preventDefault();
+          if (e.shiftKey) {
+            if (redoStack.length) {
+              undoStack.push(cloneData(people));
+              people = redoStack.pop();
+              rebuildIndex(); saveLocalDraft(); renderAll();
+            }
+          } else {
+            if (undoStack.length) {
+              redoStack.push(cloneData(people));
+              people = undoStack.pop();
+              rebuildIndex(); saveLocalDraft(); renderAll();
+            }
+          }
+        }
+      });
+
+      // 5. Tree Search & Controls
+      var searchInp = $('treeSearch');
+      on(searchInp, 'input', updateSearchDropdown);
+      on(searchInp, 'keydown', function(e) {
+        var dd = $('searchDropdown');
+        if (e.key === 'ArrowDown' && searchMatches.length) {
+          e.preventDefault();
+          searchActiveIdx = (searchActiveIdx + 1) % searchMatches.length;
+          Array.from(dd.children).forEach(function(el, i) { el.classList.toggle('active', i === searchActiveIdx); });
+        } else if (e.key === 'ArrowUp' && searchMatches.length) {
+          e.preventDefault();
+          searchActiveIdx = (searchActiveIdx - 1 + searchMatches.length) % searchMatches.length;
+          Array.from(dd.children).forEach(function(el, i) { el.classList.toggle('active', i === searchActiveIdx); });
+        } else if (e.key === 'Enter' && searchMatches.length) {
+          e.preventDefault();
+          var pick = searchMatches[searchActiveIdx >= 0 ? searchActiveIdx : 0];
+          if (pick) {
+            searchInp.value = pick.n;
+            traceLineFor(pick.i);
+          }
+        } else if (e.key === 'Escape') {
+          if (dd) dd.hidden = true;
+        }
+      });
+      on(document, 'click', function(e) {
+        var dd = $('searchDropdown');
+        if (dd && !dd.hidden && e.target !== searchInp && !dd.contains(e.target)) dd.hidden = true;
+      });
+
+      onClick('btnClearTrace', clearTracedLine);
+      onClick('btnExpandAll', function() {
+        people.forEach(function(p) {
+          if (getChildren(p.i).length > 0 || getBirthChildrenXrefs(p.i).length > 0) expanded.add(p.i);
+        });
+        renderTree();
+      });
+      onClick('btnCollapseAll', function() {
+        expanded.clear();
+        expanded.add(1);
+        renderTree();
+      });
+
+      // 6. Directory Search
+      on($('dirSearch'), 'input', renderDirectory);
+
+      // 7. Owner Bar Controls
+      onClick('btnLockOwner', function() { setOwnerMode(false); showToast('Owner Mode locked'); });
+      onClick('btnJaideepLine', function() { traceLineFor(237); });
+      onClick('btnToggleRels', function() {
+        showRelations = !showRelations;
+        var b = $('btnToggleRels');
+        if (b) {
+          b.textContent = showRelations ? 'Relations: ON' : 'Relations: OFF';
+          b.classList.toggle('active-toggle', showRelations);
+        }
+        renderTree();
+      });
+      onClick('btnRelFilters', function() {
+        var d = $('relFilterDrawer');
+        if (!d) return;
+        d.hidden = !d.hidden;
+        if (!d.hidden) renderRelFilterDrawer();
+      });
+      onClick('btnUndo', function() {
+        if (!undoStack.length) return;
+        redoStack.push(cloneData(people));
+        people = undoStack.pop();
+        rebuildIndex(); saveLocalDraft(); renderAll();
+      });
+      onClick('btnRedo', function() {
+        if (!redoStack.length) return;
+        undoStack.push(cloneData(people));
+        people = redoStack.pop();
+        rebuildIndex(); saveLocalDraft(); renderAll();
+      });
+
+      // 8. Kinship Controls
+      onClick('btnKinSwap', function() {
+        var a = $('kinA'), b = $('kinB');
+        if (!a || !b) return;
+        var tmp = a.value; a.value = b.value; b.value = tmp;
+        runKinshipCalc();
+      });
+      onClick('btnKinCalc', runKinshipCalc);
+      document.querySelectorAll('.kin-preset').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var a = $('kinA'), b = $('kinB');
+          if (a && b) {
+            a.value = btn.getAttribute('data-a');
+            b.value = btn.getAttribute('data-b');
+            runKinshipCalc();
+          }
+        });
+      });
+
+      // 9. Modals Close
+      onClick('btnCloseModal', function() { $('memberModal').close(); });
+      onClick('btnClosePublish', function() { $('publishModal').close(); });
+      onClick('btnCancelPublish', function() { $('publishModal').close(); });
+      onClick('btnCloseHistory', function() { $('historyModal').close(); });
+      onClick('btnCloseHistoryFoot', function() { $('historyModal').close(); });
+      onClick('btnCloseBackup', function() { $('backupModal').close(); });
+      onClick('btnCloseBackupFoot', function() { $('backupModal').close(); });
+
+      // 10. Publish to GitHub
+      onClick('btnPublish', function() {
+        $('ghRepo').value = lsGet(LS_REPO_KEY, '');
+        $('ghBranch').value = lsGet(LS_BRANCH_KEY, 'main');
+        $('ghToken').value = lsGet(LS_TOKEN_KEY, '');
+        $('ghAlsoHtml').checked = false;
+        $('ghDiffSummary').textContent = computeDiffSummary();
+        $('publishModal').showModal();
+      });
+
+      onClick('btnClearToken', async function() {
+        var ok = await askCaution({ title: 'Clear Saved Token?', message: 'Removes your GitHub token from this browser.', danger: true, okText: 'Clear Token' });
+        if (!ok) return;
+        lsRemove(LS_TOKEN_KEY);
+        $('ghToken').value = '';
+        showToast('Saved token cleared.');
+      });
+
+      onClick('btnConfirmPublish', async function() {
+        var repo = $('ghRepo').value.trim();
+        var branch = $('ghBranch').value.trim() || 'main';
+        var token = $('ghToken').value.trim();
+        var msg = $('ghMsg').value.trim() || 'Update family tree data';
+        var alsoHtml = $('ghAlsoHtml').checked;
+        if (!repo || !token) { showToast('Please enter Repository and Token.'); return; }
+
+        var ok = await askCaution({
+          title: 'Publish to ' + repo + '?',
+          message: 'This will commit data.json' + (alsoHtml ? ' and standalone index.html' : '') + ' to branch "' + branch + '".',
+          okText: 'Publish Now'
+        });
+        if (!ok) return;
+
+        lsSet(LS_REPO_KEY, repo);
+        lsSet(LS_BRANCH_KEY, branch);
+        lsSet(LS_TOKEN_KEY, token);
+
+        var btn = $('btnConfirmPublish');
+        btn.disabled = true;
+        btn.textContent = 'Publishing...';
+        try {
+          await ghPutFile(repo, branch, token, 'data.json', JSON.stringify(people, null, 2), msg);
+          if (alsoHtml) {
+            await ghPutFile(repo, branch, token, 'index.html', buildStandaloneHtml(), msg + ' (standalone index.html)');
+          }
+          baselineData = cloneData(people);
+          lsRemove(LS_DATA_KEY);
+          $('publishModal').close();
+          showToast('Published to GitHub successfully!');
+        } catch (err) {
+          showToast(err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Confirm & Publish';
+        }
+      });
+
+      onClick('btnHistory', openHistoryModal);
+
+      // 11. Backup / Restore
+      onClick('btnBackup', function() { $('backupModal').showModal(); });
+      onClick('btnDownloadJson', function() {
+        downloadFile('data.json', JSON.stringify(people, null, 2), 'application/json');
+      });
+      onClick('btnDownloadHtml', function() {
+        downloadFile('index.html', buildStandaloneHtml(), 'text/html');
+      });
+      on($('importJsonFile'), 'change', async function(e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          var txt = await file.text();
+          var parsed = JSON.parse(txt);
+          if (!Array.isArray(parsed)) throw new Error('JSON must be an array of family records.');
+          var ok = await askCaution({
+            title: 'Import ' + parsed.length + ' Records?',
+            message: 'This replaces your current draft with the imported JSON file.',
+            okText: 'Import Data'
+          });
+          if (!ok) return;
+          pushUndo();
+          people = parsed;
+          rebuildIndex();
+          saveLocalDraft();
+          initDefaultExpanded();
+          renderAll();
+          $('backupModal').close();
+          showToast('Imported ' + parsed.length + ' family members.');
+        } catch (err) {
+          showToast('Import failed: ' + err.message);
+        }
+        e.target.value = '';
+      });
+      onClick('btnResetLocal', async function() {
+        var ok = await askCaution({
+          title: 'Discard Local Draft?',
+          message: 'Reverts to the embedded/live family dataset and clears unsaved browser edits.',
+          danger: true,
+          okText: 'Discard Draft'
+        });
+        if (!ok) return;
+        lsRemove(LS_DATA_KEY);
+        people = cloneData(baselineData);
+        rebuildIndex();
+        initDefaultExpanded();
+        renderAll();
+        $('backupModal').close();
+        showToast('Local draft discarded.');
+      });
+
+      // 12. Conflict Banner Buttons
+      onClick('btnLoadRemote', function() {
+        if (remotePendingData) {
+          people = cloneData(remotePendingData);
+          baselineData = cloneData(remotePendingData);
+          lsRemove(LS_DATA_KEY);
+          rebuildIndex();
+          initDefaultExpanded();
+          renderAll();
+          $('syncConflictBanner').hidden = true;
+          showToast('Loaded live data.json.');
+        }
+      });
+      onClick('btnKeepLocal', function() {
+        $('syncConflictBanner').hidden = true;
+      });
+
+      // 13. Initial Render + Live Sync
+      setOwnerMode(ownerMode);
+      syncRemoteData(hasLocalDraft);
+
+    } catch (err) {
+      var errBox = $('bootError');
+      if (errBox) {
+        errBox.textContent = 'Startup error: ' + (err && err.message ? err.message : String(err));
+        errBox.hidden = false;
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>
