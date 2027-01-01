@@ -1,2541 +1,4774 @@
-[
-  {
-    "i": 1,
-    "n": "Sri Rameya Subudhi",
-    "g": "M",
-    "late": true,
-    "loc": "Tandipur, Ganjam",
-    "note": "b. 19th century",
-    "s": 2
-  },
-  {
-    "i": 2,
-    "n": "Late Chandrama",
-    "g": "F",
-    "late": true,
-    "s": 1
-  },
-  {
-    "i": 10,
-    "n": "Late Jagannath Subudhi",
-    "g": "M",
-    "late": true,
-    "loc": "Tandipur",
-    "p": 1,
-    "m": 2,
-    "s": 11
-  },
-  {
-    "i": 11,
-    "n": "Late Sayama",
-    "g": "F",
-    "late": true,
-    "note": "Adopted Narayan Rao from Serankuda, Ganjam",
-    "s": 10
-  },
-  {
-    "i": 12,
-    "n": "Late Narayan Rao Subudhi",
-    "g": "M",
-    "late": true,
-    "loc": "Tandipur",
-    "note": "Adopted from Serankuda, Ganjam",
-    "p": 10,
-    "m": 11,
-    "s": 13
-  },
-  {
-    "i": 13,
-    "n": "Late Annapurna",
-    "g": "F",
-    "late": true,
-    "loc": "Patrapur",
-    "s": 12
-  },
-  {
-    "i": 20,
-    "n": "Late Lachhana Subudhi",
-    "g": "M",
-    "late": true,
-    "loc": "Patrapur",
-    "occ": "Grocery & Contracting",
-    "p": 12,
-    "m": 13,
-    "s": 21
-  },
-  {
-    "i": 21,
-    "n": "Sundariama",
-    "g": "F",
-    "loc": "Patrapur",
-    "s": 20
-  },
-  {
-    "i": 22,
-    "n": "Subarao",
-    "g": "M",
-    "loc": "Patrapur",
-    "occ": "Hotel, Rice/Flour Mill",
-    "p": 20,
-    "m": 21,
-    "s": 23
-  },
-  {
-    "i": 23,
-    "n": "Sabitri",
-    "g": "F",
-    "loc": "Narayanpur",
-    "s": 22
-  },
-  {
-    "i": 24,
-    "n": "Anadi",
-    "g": "M",
-    "loc": "Patrapur",
-    "occ": "Hardware/Cement/Paints",
-    "p": 22,
-    "m": 23,
-    "s": 25
-  },
-  {
-    "i": 25,
-    "n": "Mamata",
-    "g": "F",
-    "loc": "Balipadar",
-    "s": 24
-  },
-  {
-    "i": 26,
-    "n": "Asman",
-    "g": "M",
-    "p": 24,
-    "m": 25
-  },
-  {
-    "i": 27,
-    "n": "Niranjan",
-    "g": "M",
-    "edu": "B.A.",
-    "occ": "Building Materials, Konark Asbestos",
-    "p": 22,
-    "m": 23
-  },
-  {
-    "i": 28,
-    "n": "P. Chidananda",
-    "g": "M",
-    "edu": "B.Sc. Hons, PGDCSA",
-    "occ": "Computer Professional",
-    "note": "Compiled Our Family record, April 1994",
-    "p": 22,
-    "m": 23
-  },
-  {
-    "i": 29,
-    "n": "Annapurna",
-    "g": "F",
-    "edu": "+2 Arts",
-    "p": 22,
-    "m": 23
-  },
-  {
-    "i": 30,
-    "n": "Sakuntala",
-    "g": "F",
-    "loc": "m. Manikapur",
-    "p": 20,
-    "m": 21
-  },
-  {
-    "i": 31,
-    "n": "Droupadi",
-    "g": "F",
-    "loc": "m. Patrapur",
-    "p": 20,
-    "m": 21
-  },
-  {
-    "i": 32,
-    "n": "Tripati",
-    "g": "M",
-    "loc": "Patrapur",
-    "occ": "Medicine",
-    "p": 20,
-    "m": 21,
-    "s": 33
-  },
-  {
-    "i": 33,
-    "n": "Bharati",
-    "g": "F",
-    "loc": "Berhampur",
-    "occ": "Housewife, Ice Candy",
-    "s": 32
-  },
-  {
-    "i": 34,
-    "n": "Chittaranjan",
-    "g": "M",
-    "edu": "B.Pharm",
-    "occ": "Medicine",
-    "p": 32,
-    "m": 33
-  },
-  {
-    "i": 35,
-    "n": "Sunita",
-    "g": "F",
-    "loc": "m. Padmanavpur",
-    "p": 32,
-    "m": 33
-  },
-  {
-    "i": 36,
-    "n": "Janaki",
-    "g": "F",
-    "p": 32,
-    "m": 33
-  },
-  {
-    "i": 37,
-    "n": "Sachidanand",
-    "g": "M",
-    "loc": "Patrapur",
-    "occ": "V.L.W., Govt. Employee",
-    "p": 20,
-    "m": 21,
-    "s": 38
-  },
-  {
-    "i": 38,
-    "n": "Mala",
-    "g": "F",
-    "loc": "Tandipur",
-    "s": 37
-  },
-  {
-    "i": 39,
-    "n": "Dinabandhu",
-    "g": "M",
-    "edu": "+2 Arts",
-    "p": 37,
-    "m": 38
-  },
-  {
-    "i": 40,
-    "n": "Santosh",
-    "g": "M",
-    "p": 37,
-    "m": 38
-  },
-  {
-    "i": 41,
-    "n": "Suresh",
-    "g": "M",
-    "p": 37,
-    "m": 38
-  },
-  {
-    "i": 42,
-    "n": "Devaki",
-    "g": "F",
-    "p": 37,
-    "m": 38
-  },
-  {
-    "i": 43,
-    "n": "Late Kumari",
-    "g": "F",
-    "late": true,
-    "loc": "m. Patrapur",
-    "p": 20,
-    "m": 21
-  },
-  {
-    "i": 44,
-    "n": "Alekh",
-    "g": "M",
-    "loc": "Patrapur",
-    "occ": "Grocery",
-    "p": 20,
-    "m": 21,
-    "s": 45
-  },
-  {
-    "i": 45,
-    "n": "Bharati",
-    "g": "F",
-    "loc": "Chikitipentho",
-    "s": 44
-  },
-  {
-    "i": 46,
-    "n": "Divyajyoti",
-    "g": "M",
-    "p": 44,
-    "m": 45
-  },
-  {
-    "i": 47,
-    "n": "Mahima",
-    "g": "F",
-    "p": 44,
-    "m": 45
-  },
-  {
-    "i": 48,
-    "n": "Gayatri",
-    "g": "F",
-    "p": 44,
-    "m": 45
-  },
-  {
-    "i": 60,
-    "n": "Late Venketratna Subudhi",
-    "g": "M",
-    "late": true,
-    "loc": "Tandipur",
-    "p": 12,
-    "m": 13,
-    "s": 61
-  },
-  {
-    "i": 61,
-    "n": "Late Saraswati",
-    "g": "F",
-    "late": true,
-    "loc": "Jagannathpur",
-    "s": 60
-  },
-  {
-    "i": 62,
-    "n": "Narsinghulu",
-    "g": "M",
-    "loc": "Tikiri, Rayagada",
-    "p": 60,
-    "m": 61,
-    "s": 63
-  },
-  {
-    "i": 63,
-    "n": "Sabitri",
-    "g": "F",
-    "loc": "Manikapur",
-    "s": 62
-  },
-  {
-    "i": 64,
-    "n": "Sujata",
-    "g": "F",
-    "loc": "m. Tikiri",
-    "p": 62,
-    "m": 63
-  },
-  {
-    "i": 65,
-    "n": "Simanchal",
-    "g": "M",
-    "loc": "Tikiri",
-    "p": 62,
-    "m": 63
-  },
-  {
-    "i": 66,
-    "n": "Maheshari",
-    "g": "F",
-    "loc": "m. Tikiri",
-    "p": 62,
-    "m": 63
-  },
-  {
-    "i": 67,
-    "n": "Jagannath",
-    "g": "M",
-    "loc": "Tikiri",
-    "p": 62,
-    "m": 63
-  },
-  {
-    "i": 68,
-    "n": "Santosh",
-    "g": "M",
-    "p": 62,
-    "m": 63
-  },
-  {
-    "i": 69,
-    "n": "Renu",
-    "g": "F",
-    "p": 62,
-    "m": 63
-  },
-  {
-    "i": 70,
-    "n": "Sarada",
-    "g": "F",
-    "p": 62,
-    "m": 63
-  },
-  {
-    "i": 71,
-    "n": "Mamata",
-    "g": "F",
-    "p": 62,
-    "m": 63
-  },
-  {
-    "i": 72,
-    "n": "Jyoti",
-    "g": "F",
-    "loc": "m. Tandipur",
-    "p": 62,
-    "m": 63
-  },
-  {
-    "i": 73,
-    "n": "Sabitri",
-    "g": "F",
-    "loc": "m. Berhampur",
-    "p": 60,
-    "m": 61
-  },
-  {
-    "i": 74,
-    "n": "Dandasi",
-    "g": "M",
-    "loc": "Bhubaneswar",
-    "p": 60,
-    "m": 61,
-    "s": 75
-  },
-  {
-    "i": 75,
-    "n": "Bhanumati",
-    "g": "F",
-    "loc": "Surangi",
-    "s": 74
-  },
-  {
-    "i": 76,
-    "n": "Gobinda",
-    "g": "M",
-    "p": 74,
-    "m": 75
-  },
-  {
-    "i": 77,
-    "n": "Sunil",
-    "g": "M",
-    "p": 74,
-    "m": 75
-  },
-  {
-    "i": 78,
-    "n": "Mangama",
-    "g": "F",
-    "p": 74,
-    "m": 75
-  },
-  {
-    "i": 79,
-    "n": "Narayanrao",
-    "g": "M",
-    "p": 74,
-    "m": 75
-  },
-  {
-    "i": 80,
-    "n": "Kumari",
-    "g": "F",
-    "loc": "m. Haradamara",
-    "p": 60,
-    "m": 61
-  },
-  {
-    "i": 81,
-    "n": "Jagadamba",
-    "g": "F",
-    "loc": "m. Sunabeda",
-    "p": 60,
-    "m": 61
-  },
-  {
-    "i": 200,
-    "n": "Late Kamaraju Subudhi",
-    "g": "M",
-    "late": true,
-    "loc": "Tandipur",
-    "occ": "Business",
-    "p": 12,
-    "m": 13,
-    "spouses": [
-      201,
-      202
-    ]
-  },
-  {
-    "i": 201,
-    "n": "Late Kannama",
-    "g": "F",
-    "late": true,
-    "loc": "Patrapur",
-    "wifeLabel": "1st wife",
-    "s": 200
-  },
-  {
-    "i": 202,
-    "n": "Late Kantama",
-    "g": "F",
-    "late": true,
-    "loc": "Berhampur",
-    "wifeLabel": "2nd wife",
-    "s": 200
-  },
-  {
-    "i": 205,
-    "n": "P Bhaskar Rao Subudhi",
-    "g": "M",
-    "loc": "Bhubaneswar",
-    "edu": "M.E.",
-    "occ": "Grocery & Brick Industry",
-    "p": 200,
-    "m": 201,
-    "s": 206,
-    "relAge": {
-      "235": "older"
-    }
-  },
-  {
-    "i": 206,
-    "n": "Late Haima",
-    "g": "F",
-    "late": true,
-    "loc": "Patrapur",
-    "s": 205
-  },
-  {
-    "i": 207,
-    "n": "Tripati",
-    "g": "M",
-    "loc": "Bhubaneswar",
-    "edu": "I.A.",
-    "occ": "Grocery Door Supply",
-    "p": 205,
-    "m": 206,
-    "s": 208
-  },
-  {
-    "i": 208,
-    "n": "Bhagyalata",
-    "g": "F",
-    "loc": "Digapahandi",
-    "s": 207
-  },
-  {
-    "i": 209,
-    "n": "Bijaya Laxmi",
-    "g": "F",
-    "loc": "m. Digapahandi",
-    "p": 205,
-    "m": 206
-  },
-  {
-    "i": 210,
-    "n": "Babula",
-    "g": "M",
-    "edu": "+3 Arts",
-    "p": 205,
-    "m": 206
-  },
-  {
-    "i": 211,
-    "n": "Anjan",
-    "g": "M",
-    "note": "Unmarried as of 1994",
-    "p": 205,
-    "m": 206
-  },
-  {
-    "i": 213,
-    "n": "Kasturi",
-    "g": "F",
-    "loc": "m. Jarada",
-    "p": 200,
-    "m": 201
-  },
-  {
-    "i": 214,
-    "n": "Mohan",
-    "g": "M",
-    "loc": "Berhampur",
-    "edu": "B.A.",
-    "occ": "Baba Ketaki Masala",
-    "p": 200,
-    "m": 202,
-    "s": 215,
-    "relAge": {
-      "235": "older"
-    }
-  },
-  {
-    "i": 215,
-    "n": "Sarojini",
-    "g": "F",
-    "s": 214
-  },
-  {
-    "i": 216,
-    "n": "Dipti",
-    "g": "F",
-    "loc": "m. Chikiti",
-    "edu": "+2 Arts",
-    "p": 214,
-    "m": 215
-  },
-  {
-    "i": 217,
-    "n": "Trupti",
-    "g": "F",
-    "edu": "+3 Arts",
-    "p": 214,
-    "m": 215
-  },
-  {
-    "i": 218,
-    "n": "Prapti",
-    "g": "F",
-    "edu": "+2 Science",
-    "p": 214,
-    "m": 215
-  },
-  {
-    "i": 219,
-    "n": "Devendra",
-    "g": "M",
-    "p": 214,
-    "m": 215
-  },
-  {
-    "i": 220,
-    "n": "Arati",
-    "g": "F",
-    "p": 214,
-    "m": 215
-  },
-  {
-    "i": 221,
-    "n": "Lusi",
-    "g": "F",
-    "p": 214,
-    "m": 215
-  },
-  {
-    "i": 222,
-    "n": "Ramendra",
-    "g": "M",
-    "p": 214,
-    "m": 215
-  },
-  {
-    "i": 223,
-    "n": "Prakash",
-    "g": "M",
-    "loc": "Tandipur",
-    "edu": "B.A.",
-    "occ": "Grocery & Transport",
-    "p": 200,
-    "m": 202,
-    "s": 224,
-    "relAge": {
-      "235": "older"
-    }
-  },
-  {
-    "i": 224,
-    "n": "Kantama",
-    "g": "F",
-    "loc": "Tandipur",
-    "s": 223
-  },
-  {
-    "i": 225,
-    "n": "Sanjay",
-    "g": "M",
-    "edu": "Matric",
-    "occ": "Transport",
-    "p": 223,
-    "m": 224
-  },
-  {
-    "i": 226,
-    "n": "Anita",
-    "g": "F",
-    "edu": "Matric",
-    "p": 223,
-    "m": 224
-  },
-  {
-    "i": 227,
-    "n": "Sunita",
-    "g": "F",
-    "p": 223,
-    "m": 224
-  },
-  {
-    "i": 228,
-    "n": "Koti",
-    "g": "M",
-    "loc": "Berhampur",
-    "edu": "B.A., B.Ed.",
-    "occ": "Head Teacher, Govt. M.E. School",
-    "p": 200,
-    "m": 202,
-    "s": 229,
-    "relAge": {
-      "235": "older"
-    }
-  },
-  {
-    "i": 229,
-    "n": "Laxmikantama",
-    "g": "F",
-    "loc": "Berhampur",
-    "s": 228
-  },
-  {
-    "i": 230,
-    "n": "Nachiketa",
-    "g": "M",
-    "p": 228,
-    "m": 229
-  },
-  {
-    "i": 231,
-    "n": "Debajani",
-    "g": "F",
-    "p": 228,
-    "m": 229
-  },
-  {
-    "i": 232,
-    "n": "Chandini",
-    "g": "M",
-    "loc": "Berhampur",
-    "edu": "I.A.",
-    "occ": "Siva Masala / Jayaguru Curry Powder",
-    "p": 200,
-    "m": 202,
-    "s": 245,
-    "relAge": {
-      "235": "older"
-    }
-  },
-  {
-    "i": 245,
-    "n": "Gayatri",
-    "g": "F",
-    "loc": "Balangir",
-    "s": 232
-  },
-  {
-    "i": 233,
-    "n": "Vanashri",
-    "g": "F",
-    "edu": "De Paul School",
-    "p": 232,
-    "m": 245,
-    "aka": "Julie"
-  },
-  {
-    "i": 234,
-    "n": "Devajyoti",
-    "g": "M",
-    "edu": "De Paul School",
-    "p": 232,
-    "m": 245,
-    "aka": "Bicky"
-  },
-  {
-    "i": 235,
-    "n": "P Prasad Rao Subudhi",
-    "g": "M",
-    "loc": "Bhubaneswar",
-    "edu": "M.Sc.",
-    "occ": "Retd. DFO",
-    "p": 200,
-    "m": 202,
-    "s": 236,
-    "by": 1958
-  },
-  {
-    "i": 236,
-    "n": "Sabita",
-    "g": "F",
-    "loc": "Balipadar",
-    "edu": "I.A.",
-    "occ": "Housewife",
-    "s": 235
-  },
-  {
-    "i": 237,
-    "n": "Jaideep Subudhi",
-    "g": "M",
-    "loc": "Bhubaneswar",
-    "edu": "LL. M.",
-    "p": 235,
-    "m": 236,
-    "by": 1990,
-    "occ": "Advocate",
-    "note": "."
-  },
-  {
-    "i": 238,
-    "n": "P Krishna",
-    "g": "M",
-    "loc": "Berhampur",
-    "occ": "Konark Industries - Spices",
-    "p": 200,
-    "m": 202,
-    "s": 239,
-    "odia": "Dada (Odia)",
-    "relAge": {
-      "235": "younger"
+{
+  "schema": "family-tree",
+  "version": 2,
+  "people": [
+    {
+      "id": "p0001",
+      "name": "Sri Rameya Subudhi",
+      "sex": "M",
+      "deceased": true,
+      "place": "pl-tandipur-ganjam",
+      "owner_fields": {
+        "note": "b. 19th century"
+      }
     },
-    "kt": {
-      "237": "Chinnanna (చిన్నాన్న)"
-    }
-  },
-  {
-    "i": 239,
-    "n": "Indira",
-    "g": "F",
-    "loc": "Berhampur",
-    "edu": "B.A., B.Ed.",
-    "s": 238
-  },
-  {
-    "i": 240,
-    "n": "Priyasa",
-    "g": "F",
-    "p": 238,
-    "m": 239
-  },
-  {
-    "i": 241,
-    "n": "Bhagyam",
-    "g": "F",
-    "loc": "m. Patrapur",
-    "p": 200,
-    "m": 202
-  },
-  {
-    "i": 250,
-    "n": "Sri Apana Subudhi",
-    "g": "M",
-    "loc": "Bhubaneswar",
-    "occ": "Hotel & Cycle Hospital",
-    "p": 12,
-    "m": 13,
-    "s": 251
-  },
-  {
-    "i": 251,
-    "n": "Late Ratnam",
-    "g": "F",
-    "late": true,
-    "loc": "Altara",
-    "s": 250
-  },
-  {
-    "i": 252,
-    "n": "Narasingulu",
-    "g": "M",
-    "loc": "Bhubaneswar",
-    "occ": "Govt./OSEB Employee",
-    "p": 250,
-    "m": 251,
-    "s": 253
-  },
-  {
-    "i": 253,
-    "n": "Kasturi",
-    "g": "F",
-    "loc": "Antarpada",
-    "s": 252
-  },
-  {
-    "i": 254,
-    "n": "Muna",
-    "g": "M",
-    "p": 252,
-    "m": 253
-  },
-  {
-    "i": 255,
-    "n": "Tuna",
-    "g": "M",
-    "p": 252,
-    "m": 253
-  },
-  {
-    "i": 256,
-    "n": "Kuna",
-    "g": "M",
-    "p": 252,
-    "m": 253
-  },
-  {
-    "i": 257,
-    "n": "Rina",
-    "g": "F",
-    "p": 252,
-    "m": 253
-  },
-  {
-    "i": 258,
-    "n": "Suresh",
-    "g": "M",
-    "p": 252,
-    "m": 253
-  },
-  {
-    "i": 259,
-    "n": "Saraswati",
-    "g": "F",
-    "loc": "m. Chikiti",
-    "p": 250,
-    "m": 251
-  },
-  {
-    "i": 260,
-    "n": "Kasturi",
-    "g": "F",
-    "loc": "m. Kholi",
-    "p": 250,
-    "m": 251
-  },
-  {
-    "i": 261,
-    "n": "Lokesh",
-    "g": "M",
-    "loc": "Bhubaneswar",
-    "occ": "Hotel",
-    "p": 250,
-    "m": 251,
-    "s": 262
-  },
-  {
-    "i": 262,
-    "n": "Saroj Kumari",
-    "g": "F",
-    "loc": "Gopalpur",
-    "s": 261
-  },
-  {
-    "i": 263,
-    "n": "Bijaya Laxmi",
-    "g": "F",
-    "p": 261,
-    "m": 262
-  },
-  {
-    "i": 264,
-    "n": "Ranjan",
-    "g": "M",
-    "p": 261,
-    "m": 262
-  },
-  {
-    "i": 265,
-    "n": "Santoshi",
-    "g": "F",
-    "p": 261,
-    "m": 262
-  },
-  {
-    "i": 266,
-    "n": "Sashita",
-    "g": "F",
-    "p": 261,
-    "m": 262
-  },
-  {
-    "i": 267,
-    "n": "Chandralekha",
-    "g": "F",
-    "loc": "m. Balangir",
-    "p": 250,
-    "m": 251
-  },
-  {
-    "i": 268,
-    "n": "Sankar",
-    "g": "M",
-    "loc": "Bhubaneswar",
-    "occ": "Grocery",
-    "p": 250,
-    "m": 251,
-    "s": 269
-  },
-  {
-    "i": 269,
-    "n": "Gita",
-    "g": "F",
-    "loc": "Chikiti",
-    "s": 268
-  },
-  {
-    "i": 270,
-    "n": "Sanjukta",
-    "g": "F",
-    "p": 268,
-    "m": 269
-  },
-  {
-    "i": 271,
-    "n": "Sudam",
-    "g": "M",
-    "p": 268,
-    "m": 269
-  },
-  {
-    "i": 272,
-    "n": "Prakash",
-    "g": "M",
-    "loc": "Bhubaneswar",
-    "occ": "Hotel",
-    "p": 250,
-    "m": 251,
-    "s": 273
-  },
-  {
-    "i": 273,
-    "n": "Hira Devi",
-    "g": "F",
-    "s": 272
-  },
-  {
-    "i": 274,
-    "n": "Rajesh",
-    "g": "M",
-    "p": 272,
-    "m": 273
-  },
-  {
-    "i": 275,
-    "n": "Rakesh",
-    "g": "M",
-    "p": 272,
-    "m": 273
-  },
-  {
-    "i": 276,
-    "n": "Ramarao",
-    "g": "M",
-    "loc": "Bhubaneswar",
-    "occ": "Cycle Hospital",
-    "p": 250,
-    "m": 251,
-    "s": 277
-  },
-  {
-    "i": 277,
-    "n": "Susuma",
-    "g": "F",
-    "loc": "Seragada",
-    "s": 276
-  },
-  {
-    "i": 278,
-    "n": "Rajshekar",
-    "g": "M",
-    "p": 276,
-    "m": 277
-  },
-  {
-    "i": 279,
-    "n": "Resma (Rasmi)",
-    "g": "F",
-    "p": 276,
-    "m": 277
-  },
-  {
-    "i": 280,
-    "n": "Lingaraj",
-    "g": "M",
-    "loc": "Bhubaneswar",
-    "occ": "Vehicle Spare Parts",
-    "p": 250,
-    "m": 251,
-    "s": 281
-  },
-  {
-    "i": 281,
-    "n": "Roja Kumari",
-    "g": "F",
-    "s": 280
-  },
-  {
-    "i": 296,
-    "n": "Sri Sriramulu Subudhi",
-    "g": "M",
-    "loc": "Patrapur",
-    "occ": "Ayurvedic Clinic",
-    "p": 12,
-    "m": 13,
-    "s": 297
-  },
-  {
-    "i": 297,
-    "n": "Sakuntala",
-    "g": "F",
-    "loc": "Turubudi",
-    "s": 296
-  },
-  {
-    "i": 298,
-    "n": "Bharati",
-    "g": "F",
-    "loc": "Patrapur",
-    "p": 296,
-    "m": 297
-  },
-  {
-    "i": 299,
-    "n": "Gita",
-    "g": "F",
-    "loc": "m. Bhanjanagar",
-    "p": 296,
-    "m": 297
-  },
-  {
-    "i": 300,
-    "n": "Devendra",
-    "g": "M",
-    "loc": "Patrapur",
-    "occ": "Stationery & Pan",
-    "p": 296,
-    "m": 297
-  },
-  {
-    "i": 301,
-    "n": "Surendra",
-    "g": "M",
-    "loc": "Patrapur",
-    "occ": "Stationery & Pan",
-    "p": 296,
-    "m": 297
-  },
-  {
-    "i": 302,
-    "n": "Puspanjali",
-    "g": "F",
-    "loc": "m. Baulajhuli",
-    "p": 296,
-    "m": 297
-  },
-  {
-    "i": 303,
-    "n": "Late Kannama",
-    "g": "F",
-    "late": true,
-    "loc": "m. Manikapur, AP",
-    "p": 12,
-    "m": 13
-  },
-  {
-    "i": 304,
-    "n": "Late Santama (Patamu Santamu)",
-    "g": "F",
-    "late": true,
-    "loc": "m. Chikitipentho",
-    "p": 12,
-    "m": 13
-  },
-  {
-    "i": 305,
-    "n": "Late P Kureshu (Patamu Kureshu Subudhi)",
-    "g": "M",
-    "late": true,
-    "p": 304
-  },
-  {
-    "i": 309,
-    "n": "P Ramarao",
-    "g": "M",
-    "p": 305,
-    "s": 310,
-    "kt": {
-      "237": "Bawa (elder)"
+    {
+      "id": "p0002",
+      "name": "Late Chandrama",
+      "sex": "F",
+      "deceased": true
     },
-    "relAge": {
-      "237": "older"
-    }
-  },
-  {
-    "i": 310,
-    "n": "P Gitanjali",
-    "g": "F",
-    "s": 309,
-    "kt": {
-      "237": "Akka (elder)"
+    {
+      "id": "p0010",
+      "name": "Late Jagannath Subudhi",
+      "sex": "M",
+      "deceased": true,
+      "place": "pl-tandipur"
     },
-    "relAge": {
-      "237": "older"
-    }
-  },
-  {
-    "i": 311,
-    "n": "Prithviraj",
-    "g": "M",
-    "by": 1989,
-    "p": 309,
-    "m": 310
-  },
-  {
-    "i": 312,
-    "n": "Chandragupta",
-    "g": "M",
-    "by": 1996,
-    "p": 309,
-    "m": 310
-  },
-  {
-    "i": 314,
-    "n": "P Nageswar",
-    "g": "M",
-    "p": 305,
-    "s": 315,
-    "relAge": {
-      "237": "older"
-    }
-  },
-  {
-    "i": 315,
-    "n": "Babita",
-    "g": "F",
-    "edu": "+3 Arts",
-    "bp": 205,
-    "bm": 206,
-    "s": 314,
-    "aka": "Bobby",
-    "kt": {
-      "237": "Akka (elder)"
+    {
+      "id": "p0011",
+      "name": "Late Sayama",
+      "sex": "F",
+      "deceased": true,
+      "owner_fields": {
+        "note": "Adopted Narayan Rao from Serankuda, Ganjam"
+      }
     },
-    "relAge": {
-      "237": "older"
+    {
+      "id": "p0012",
+      "name": "Late Narayan Rao Subudhi",
+      "sex": "M",
+      "deceased": true,
+      "place": "pl-tandipur",
+      "owner_fields": {
+        "note": "Adopted from Serankuda, Ganjam"
+      }
+    },
+    {
+      "id": "p0013",
+      "name": "Late Annapurna",
+      "sex": "F",
+      "deceased": true,
+      "place": "pl-patrapur"
+    },
+    {
+      "id": "p0020",
+      "name": "Late Lachhana Subudhi",
+      "sex": "M",
+      "deceased": true,
+      "place": "pl-patrapur",
+      "occupation": "Grocery & Contracting"
+    },
+    {
+      "id": "p0021",
+      "name": "Sundariama",
+      "sex": "F",
+      "place": "pl-patrapur"
+    },
+    {
+      "id": "p0022",
+      "name": "Subarao",
+      "sex": "M",
+      "place": "pl-patrapur",
+      "occupation": "Hotel, Rice/Flour Mill"
+    },
+    {
+      "id": "p0023",
+      "name": "Sabitri",
+      "sex": "F",
+      "place": "pl-narayanpur"
+    },
+    {
+      "id": "p0024",
+      "name": "Anadi",
+      "sex": "M",
+      "place": "pl-patrapur",
+      "occupation": "Hardware/Cement/Paints"
+    },
+    {
+      "id": "p0025",
+      "name": "Mamata",
+      "sex": "F",
+      "place": "pl-balipadar"
+    },
+    {
+      "id": "p0026",
+      "name": "Asman",
+      "sex": "M"
+    },
+    {
+      "id": "p0027",
+      "name": "Niranjan",
+      "sex": "M",
+      "education": "B.A.",
+      "occupation": "Building Materials, Konark Asbestos"
+    },
+    {
+      "id": "p0028",
+      "name": "P. Chidananda",
+      "sex": "M",
+      "education": "B.Sc. Hons, PGDCSA",
+      "occupation": "Computer Professional",
+      "owner_fields": {
+        "note": "Compiled Our Family record, April 1994"
+      }
+    },
+    {
+      "id": "p0029",
+      "name": "Annapurna",
+      "sex": "F",
+      "education": "+2 Arts"
+    },
+    {
+      "id": "p0030",
+      "name": "Sakuntala",
+      "sex": "F",
+      "place": "pl-m-manikapur"
+    },
+    {
+      "id": "p0031",
+      "name": "Droupadi",
+      "sex": "F",
+      "place": "pl-m-patrapur"
+    },
+    {
+      "id": "p0032",
+      "name": "Tripati",
+      "sex": "M",
+      "place": "pl-patrapur",
+      "occupation": "Medicine"
+    },
+    {
+      "id": "p0033",
+      "name": "Bharati",
+      "sex": "F",
+      "place": "pl-berhampur",
+      "occupation": "Housewife, Ice Candy"
+    },
+    {
+      "id": "p0034",
+      "name": "Chittaranjan",
+      "sex": "M",
+      "education": "B.Pharm",
+      "occupation": "Medicine"
+    },
+    {
+      "id": "p0035",
+      "name": "Sunita",
+      "sex": "F",
+      "place": "pl-m-padmanavpur"
+    },
+    {
+      "id": "p0036",
+      "name": "Janaki",
+      "sex": "F"
+    },
+    {
+      "id": "p0037",
+      "name": "Sachidanand",
+      "sex": "M",
+      "place": "pl-patrapur",
+      "occupation": "V.L.W., Govt. Employee"
+    },
+    {
+      "id": "p0038",
+      "name": "Mala",
+      "sex": "F",
+      "place": "pl-tandipur"
+    },
+    {
+      "id": "p0039",
+      "name": "Dinabandhu",
+      "sex": "M",
+      "education": "+2 Arts"
+    },
+    {
+      "id": "p0040",
+      "name": "Santosh",
+      "sex": "M"
+    },
+    {
+      "id": "p0041",
+      "name": "Suresh",
+      "sex": "M"
+    },
+    {
+      "id": "p0042",
+      "name": "Devaki",
+      "sex": "F"
+    },
+    {
+      "id": "p0043",
+      "name": "Late Kumari",
+      "sex": "F",
+      "deceased": true,
+      "place": "pl-m-patrapur"
+    },
+    {
+      "id": "p0044",
+      "name": "Alekh",
+      "sex": "M",
+      "place": "pl-patrapur",
+      "occupation": "Grocery"
+    },
+    {
+      "id": "p0045",
+      "name": "Bharati",
+      "sex": "F",
+      "place": "pl-chikitipentho"
+    },
+    {
+      "id": "p0046",
+      "name": "Divyajyoti",
+      "sex": "M"
+    },
+    {
+      "id": "p0047",
+      "name": "Mahima",
+      "sex": "F"
+    },
+    {
+      "id": "p0048",
+      "name": "Gayatri",
+      "sex": "F"
+    },
+    {
+      "id": "p0060",
+      "name": "Late Venketratna Subudhi",
+      "sex": "M",
+      "deceased": true,
+      "place": "pl-tandipur"
+    },
+    {
+      "id": "p0061",
+      "name": "Late Saraswati",
+      "sex": "F",
+      "deceased": true,
+      "place": "pl-jagannathpur"
+    },
+    {
+      "id": "p0062",
+      "name": "Narsinghulu",
+      "sex": "M",
+      "place": "pl-tikiri-rayagada"
+    },
+    {
+      "id": "p0063",
+      "name": "Sabitri",
+      "sex": "F",
+      "place": "pl-manikapur"
+    },
+    {
+      "id": "p0064",
+      "name": "Sujata",
+      "sex": "F",
+      "place": "pl-m-tikiri"
+    },
+    {
+      "id": "p0065",
+      "name": "Simanchal",
+      "sex": "M",
+      "place": "pl-tikiri"
+    },
+    {
+      "id": "p0066",
+      "name": "Maheshari",
+      "sex": "F",
+      "place": "pl-m-tikiri"
+    },
+    {
+      "id": "p0067",
+      "name": "Jagannath",
+      "sex": "M",
+      "place": "pl-tikiri"
+    },
+    {
+      "id": "p0068",
+      "name": "Santosh",
+      "sex": "M"
+    },
+    {
+      "id": "p0069",
+      "name": "Renu",
+      "sex": "F"
+    },
+    {
+      "id": "p0070",
+      "name": "Sarada",
+      "sex": "F"
+    },
+    {
+      "id": "p0071",
+      "name": "Mamata",
+      "sex": "F"
+    },
+    {
+      "id": "p0072",
+      "name": "Jyoti",
+      "sex": "F",
+      "place": "pl-m-tandipur"
+    },
+    {
+      "id": "p0073",
+      "name": "Sabitri",
+      "sex": "F",
+      "place": "pl-m-berhampur"
+    },
+    {
+      "id": "p0074",
+      "name": "Dandasi",
+      "sex": "M",
+      "place": "pl-bhubaneswar"
+    },
+    {
+      "id": "p0075",
+      "name": "Bhanumati",
+      "sex": "F",
+      "place": "pl-surangi"
+    },
+    {
+      "id": "p0076",
+      "name": "Gobinda",
+      "sex": "M"
+    },
+    {
+      "id": "p0077",
+      "name": "Sunil",
+      "sex": "M"
+    },
+    {
+      "id": "p0078",
+      "name": "Mangama",
+      "sex": "F"
+    },
+    {
+      "id": "p0079",
+      "name": "Narayanrao",
+      "sex": "M"
+    },
+    {
+      "id": "p0080",
+      "name": "Kumari",
+      "sex": "F",
+      "place": "pl-m-haradamara"
+    },
+    {
+      "id": "p0081",
+      "name": "Jagadamba",
+      "sex": "F",
+      "place": "pl-m-sunabeda"
+    },
+    {
+      "id": "p0200",
+      "name": "Late Kamaraju Subudhi",
+      "sex": "M",
+      "deceased": true,
+      "place": "pl-tandipur",
+      "occupation": "Business"
+    },
+    {
+      "id": "p0201",
+      "name": "Late Kannama",
+      "sex": "F",
+      "deceased": true,
+      "place": "pl-patrapur"
+    },
+    {
+      "id": "p0202",
+      "name": "Late Kantama",
+      "sex": "F",
+      "deceased": true,
+      "place": "pl-berhampur"
+    },
+    {
+      "id": "p0205",
+      "name": "P Bhaskar Rao Subudhi",
+      "sex": "M",
+      "place": "pl-bhubaneswar",
+      "education": "M.E.",
+      "occupation": "Grocery & Brick Industry",
+      "owner_fields": {
+        "age_relations": {
+          "235": "older"
+        }
+      }
+    },
+    {
+      "id": "p0206",
+      "name": "Late Haima",
+      "sex": "F",
+      "deceased": true,
+      "place": "pl-patrapur"
+    },
+    {
+      "id": "p0207",
+      "name": "Tripati",
+      "sex": "M",
+      "place": "pl-bhubaneswar",
+      "education": "I.A.",
+      "occupation": "Grocery Door Supply"
+    },
+    {
+      "id": "p0208",
+      "name": "Bhagyalata",
+      "sex": "F",
+      "place": "pl-digapahandi"
+    },
+    {
+      "id": "p0209",
+      "name": "Bijaya Laxmi",
+      "sex": "F",
+      "place": "pl-m-digapahandi"
+    },
+    {
+      "id": "p0210",
+      "name": "Babula",
+      "sex": "M",
+      "education": "+3 Arts"
+    },
+    {
+      "id": "p0211",
+      "name": "Anjan",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Unmarried as of 1994"
+      }
+    },
+    {
+      "id": "p0213",
+      "name": "Kasturi",
+      "sex": "F",
+      "place": "pl-m-jarada"
+    },
+    {
+      "id": "p0214",
+      "name": "Mohan",
+      "sex": "M",
+      "place": "pl-berhampur",
+      "education": "B.A.",
+      "occupation": "Baba Ketaki Masala",
+      "owner_fields": {
+        "age_relations": {
+          "235": "older"
+        }
+      }
+    },
+    {
+      "id": "p0215",
+      "name": "Sarojini",
+      "sex": "F"
+    },
+    {
+      "id": "p0216",
+      "name": "Dipti",
+      "sex": "F",
+      "place": "pl-m-chikiti",
+      "education": "+2 Arts"
+    },
+    {
+      "id": "p0217",
+      "name": "Trupti",
+      "sex": "F",
+      "education": "+3 Arts"
+    },
+    {
+      "id": "p0218",
+      "name": "Prapti",
+      "sex": "F",
+      "education": "+2 Science"
+    },
+    {
+      "id": "p0219",
+      "name": "Devendra",
+      "sex": "M"
+    },
+    {
+      "id": "p0220",
+      "name": "Arati",
+      "sex": "F"
+    },
+    {
+      "id": "p0221",
+      "name": "Lusi",
+      "sex": "F"
+    },
+    {
+      "id": "p0222",
+      "name": "Ramendra",
+      "sex": "M"
+    },
+    {
+      "id": "p0223",
+      "name": "Prakash",
+      "sex": "M",
+      "place": "pl-tandipur",
+      "education": "B.A.",
+      "occupation": "Grocery & Transport",
+      "owner_fields": {
+        "age_relations": {
+          "235": "older"
+        }
+      }
+    },
+    {
+      "id": "p0224",
+      "name": "Kantama",
+      "sex": "F",
+      "place": "pl-tandipur"
+    },
+    {
+      "id": "p0225",
+      "name": "Sanjay",
+      "sex": "M",
+      "education": "Matric",
+      "occupation": "Transport"
+    },
+    {
+      "id": "p0226",
+      "name": "Anita",
+      "sex": "F",
+      "education": "Matric"
+    },
+    {
+      "id": "p0227",
+      "name": "Sunita",
+      "sex": "F"
+    },
+    {
+      "id": "p0228",
+      "name": "Koti",
+      "sex": "M",
+      "place": "pl-berhampur",
+      "education": "B.A., B.Ed.",
+      "occupation": "Head Teacher, Govt. M.E. School",
+      "owner_fields": {
+        "age_relations": {
+          "235": "older"
+        }
+      }
+    },
+    {
+      "id": "p0229",
+      "name": "Laxmikantama",
+      "sex": "F",
+      "place": "pl-berhampur"
+    },
+    {
+      "id": "p0230",
+      "name": "Nachiketa",
+      "sex": "M"
+    },
+    {
+      "id": "p0231",
+      "name": "Debajani",
+      "sex": "F"
+    },
+    {
+      "id": "p0232",
+      "name": "Chandini",
+      "sex": "M",
+      "place": "pl-berhampur",
+      "education": "I.A.",
+      "occupation": "Siva Masala / Jayaguru Curry Powder",
+      "owner_fields": {
+        "age_relations": {
+          "235": "older"
+        }
+      }
+    },
+    {
+      "id": "p0233",
+      "name": "Vanashri",
+      "sex": "F",
+      "education": "De Paul School",
+      "owner_fields": {
+        "nickname": "Julie"
+      }
+    },
+    {
+      "id": "p0234",
+      "name": "Devajyoti",
+      "sex": "M",
+      "education": "De Paul School",
+      "owner_fields": {
+        "nickname": "Bicky"
+      }
+    },
+    {
+      "id": "p0235",
+      "name": "P Prasad Rao Subudhi",
+      "sex": "M",
+      "birth_year": 1958,
+      "place": "pl-bhubaneswar",
+      "education": "M.Sc.",
+      "occupation": "Retd. DFO"
+    },
+    {
+      "id": "p0236",
+      "name": "Sabita",
+      "sex": "F",
+      "place": "pl-balipadar",
+      "education": "I.A.",
+      "occupation": "Housewife"
+    },
+    {
+      "id": "p0237",
+      "name": "Jaideep Subudhi",
+      "sex": "M",
+      "birth_year": 1990,
+      "place": "pl-bhubaneswar",
+      "education": "LL. M.",
+      "occupation": "Advocate",
+      "owner_fields": {
+        "note": "."
+      }
+    },
+    {
+      "id": "p0238",
+      "name": "P Krishna",
+      "sex": "M",
+      "place": "pl-berhampur",
+      "occupation": "Konark Industries - Spices",
+      "owner_fields": {
+        "odia_address": "Dada (Odia)",
+        "telugu_term_vs_owner": {
+          "237": "Chinnanna (చిన్నాన్న)"
+        },
+        "age_relations": {
+          "235": "younger"
+        }
+      }
+    },
+    {
+      "id": "p0239",
+      "name": "Indira",
+      "sex": "F",
+      "place": "pl-berhampur",
+      "education": "B.A., B.Ed."
+    },
+    {
+      "id": "p0240",
+      "name": "Priyasa",
+      "sex": "F"
+    },
+    {
+      "id": "p0241",
+      "name": "Bhagyam",
+      "sex": "F",
+      "place": "pl-m-patrapur"
+    },
+    {
+      "id": "p0245",
+      "name": "Gayatri",
+      "sex": "F",
+      "place": "pl-balangir"
+    },
+    {
+      "id": "p0250",
+      "name": "Sri Apana Subudhi",
+      "sex": "M",
+      "place": "pl-bhubaneswar",
+      "occupation": "Hotel & Cycle Hospital"
+    },
+    {
+      "id": "p0251",
+      "name": "Late Ratnam",
+      "sex": "F",
+      "deceased": true,
+      "place": "pl-altara"
+    },
+    {
+      "id": "p0252",
+      "name": "Narasingulu",
+      "sex": "M",
+      "place": "pl-bhubaneswar",
+      "occupation": "Govt./OSEB Employee"
+    },
+    {
+      "id": "p0253",
+      "name": "Kasturi",
+      "sex": "F",
+      "place": "pl-antarpada"
+    },
+    {
+      "id": "p0254",
+      "name": "Muna",
+      "sex": "M"
+    },
+    {
+      "id": "p0255",
+      "name": "Tuna",
+      "sex": "M"
+    },
+    {
+      "id": "p0256",
+      "name": "Kuna",
+      "sex": "M"
+    },
+    {
+      "id": "p0257",
+      "name": "Rina",
+      "sex": "F"
+    },
+    {
+      "id": "p0258",
+      "name": "Suresh",
+      "sex": "M"
+    },
+    {
+      "id": "p0259",
+      "name": "Saraswati",
+      "sex": "F",
+      "place": "pl-m-chikiti"
+    },
+    {
+      "id": "p0260",
+      "name": "Kasturi",
+      "sex": "F",
+      "place": "pl-m-kholi"
+    },
+    {
+      "id": "p0261",
+      "name": "Lokesh",
+      "sex": "M",
+      "place": "pl-bhubaneswar",
+      "occupation": "Hotel"
+    },
+    {
+      "id": "p0262",
+      "name": "Saroj Kumari",
+      "sex": "F",
+      "place": "pl-gopalpur"
+    },
+    {
+      "id": "p0263",
+      "name": "Bijaya Laxmi",
+      "sex": "F"
+    },
+    {
+      "id": "p0264",
+      "name": "Ranjan",
+      "sex": "M"
+    },
+    {
+      "id": "p0265",
+      "name": "Santoshi",
+      "sex": "F"
+    },
+    {
+      "id": "p0266",
+      "name": "Sashita",
+      "sex": "F"
+    },
+    {
+      "id": "p0267",
+      "name": "Chandralekha",
+      "sex": "F",
+      "place": "pl-m-balangir"
+    },
+    {
+      "id": "p0268",
+      "name": "Sankar",
+      "sex": "M",
+      "place": "pl-bhubaneswar",
+      "occupation": "Grocery"
+    },
+    {
+      "id": "p0269",
+      "name": "Gita",
+      "sex": "F",
+      "place": "pl-chikiti"
+    },
+    {
+      "id": "p0270",
+      "name": "Sanjukta",
+      "sex": "F"
+    },
+    {
+      "id": "p0271",
+      "name": "Sudam",
+      "sex": "M"
+    },
+    {
+      "id": "p0272",
+      "name": "Prakash",
+      "sex": "M",
+      "place": "pl-bhubaneswar",
+      "occupation": "Hotel"
+    },
+    {
+      "id": "p0273",
+      "name": "Hira Devi",
+      "sex": "F"
+    },
+    {
+      "id": "p0274",
+      "name": "Rajesh",
+      "sex": "M"
+    },
+    {
+      "id": "p0275",
+      "name": "Rakesh",
+      "sex": "M"
+    },
+    {
+      "id": "p0276",
+      "name": "Ramarao",
+      "sex": "M",
+      "place": "pl-bhubaneswar",
+      "occupation": "Cycle Hospital"
+    },
+    {
+      "id": "p0277",
+      "name": "Susuma",
+      "sex": "F",
+      "place": "pl-seragada"
+    },
+    {
+      "id": "p0278",
+      "name": "Rajshekar",
+      "sex": "M"
+    },
+    {
+      "id": "p0279",
+      "name": "Resma (Rasmi)",
+      "sex": "F"
+    },
+    {
+      "id": "p0280",
+      "name": "Lingaraj",
+      "sex": "M",
+      "place": "pl-bhubaneswar",
+      "occupation": "Vehicle Spare Parts"
+    },
+    {
+      "id": "p0281",
+      "name": "Roja Kumari",
+      "sex": "F"
+    },
+    {
+      "id": "p0296",
+      "name": "Sri Sriramulu Subudhi",
+      "sex": "M",
+      "place": "pl-patrapur",
+      "occupation": "Ayurvedic Clinic"
+    },
+    {
+      "id": "p0297",
+      "name": "Sakuntala",
+      "sex": "F",
+      "place": "pl-turubudi"
+    },
+    {
+      "id": "p0298",
+      "name": "Bharati",
+      "sex": "F",
+      "place": "pl-patrapur"
+    },
+    {
+      "id": "p0299",
+      "name": "Gita",
+      "sex": "F",
+      "place": "pl-m-bhanjanagar"
+    },
+    {
+      "id": "p0300",
+      "name": "Devendra",
+      "sex": "M",
+      "place": "pl-patrapur",
+      "occupation": "Stationery & Pan"
+    },
+    {
+      "id": "p0301",
+      "name": "Surendra",
+      "sex": "M",
+      "place": "pl-patrapur",
+      "occupation": "Stationery & Pan"
+    },
+    {
+      "id": "p0302",
+      "name": "Puspanjali",
+      "sex": "F",
+      "place": "pl-m-baulajhuli"
+    },
+    {
+      "id": "p0303",
+      "name": "Late Kannama",
+      "sex": "F",
+      "deceased": true,
+      "place": "pl-m-manikapur-ap"
+    },
+    {
+      "id": "p0304",
+      "name": "Late Santama (Patamu Santamu)",
+      "sex": "F",
+      "deceased": true,
+      "place": "pl-m-chikitipentho"
+    },
+    {
+      "id": "p0305",
+      "name": "Late P Kureshu (Patamu Kureshu Subudhi)",
+      "sex": "M",
+      "deceased": true
+    },
+    {
+      "id": "p0309",
+      "name": "P Ramarao",
+      "sex": "M",
+      "owner_fields": {
+        "telugu_term_vs_owner": {
+          "237": "Bawa (elder)"
+        },
+        "age_relations": {
+          "237": "older"
+        }
+      }
+    },
+    {
+      "id": "p0310",
+      "name": "P Gitanjali",
+      "sex": "F",
+      "owner_fields": {
+        "telugu_term_vs_owner": {
+          "237": "Akka (elder)"
+        },
+        "age_relations": {
+          "237": "older"
+        }
+      }
+    },
+    {
+      "id": "p0311",
+      "name": "Prithviraj",
+      "sex": "M",
+      "birth_year": 1989
+    },
+    {
+      "id": "p0312",
+      "name": "Chandragupta",
+      "sex": "M",
+      "birth_year": 1996
+    },
+    {
+      "id": "p0314",
+      "name": "P Nageswar",
+      "sex": "M",
+      "owner_fields": {
+        "age_relations": {
+          "237": "older"
+        }
+      }
+    },
+    {
+      "id": "p0315",
+      "name": "Babita",
+      "sex": "F",
+      "education": "+3 Arts",
+      "owner_fields": {
+        "nickname": "Bobby",
+        "telugu_term_vs_owner": {
+          "237": "Akka (elder)"
+        },
+        "age_relations": {
+          "237": "older"
+        }
+      }
+    },
+    {
+      "id": "p0316",
+      "name": "Late P Tejeswar Rao",
+      "sex": "M",
+      "deceased": true
+    },
+    {
+      "id": "p0317",
+      "name": "N Bhanumati",
+      "sex": "F"
+    },
+    {
+      "id": "p0318",
+      "name": "E Kuni",
+      "sex": "F"
+    },
+    {
+      "id": "p0319",
+      "name": "Late Sridevi",
+      "sex": "F",
+      "deceased": true,
+      "place": "pl-m-balangir"
+    },
+    {
+      "id": "p0320",
+      "name": "Late Kantama",
+      "sex": "F",
+      "deceased": true,
+      "place": "pl-m-khariaguda"
+    },
+    {
+      "id": "p0400",
+      "name": "Late Bharat Subudhi",
+      "sex": "M",
+      "deceased": true,
+      "place": "pl-binika-balangir"
+    },
+    {
+      "id": "p0401",
+      "name": "Late Gunu",
+      "sex": "F",
+      "deceased": true
+    },
+    {
+      "id": "p0402",
+      "name": "Late Balakrishna Subudhi",
+      "sex": "M",
+      "deceased": true,
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0403",
+      "name": "Late Pata Devi",
+      "sex": "F",
+      "deceased": true,
+      "place": "pl-bhusandpur"
+    },
+    {
+      "id": "p0404",
+      "name": "Late Chandramani",
+      "sex": "M",
+      "deceased": true,
+      "place": "pl-bargarh"
+    },
+    {
+      "id": "p0405",
+      "name": "Bhubaneswar",
+      "sex": "M"
+    },
+    {
+      "id": "p0406",
+      "name": "Rameswar",
+      "sex": "M"
+    },
+    {
+      "id": "p0407",
+      "name": "Satyabadi",
+      "sex": "M"
+    },
+    {
+      "id": "p0408",
+      "name": "Narendra",
+      "sex": "M"
+    },
+    {
+      "id": "p0409",
+      "name": "Rabindra",
+      "sex": "M"
+    },
+    {
+      "id": "p0410",
+      "name": "Binodini",
+      "sex": "F",
+      "place": "pl-m-patnagada"
+    },
+    {
+      "id": "p0411",
+      "name": "Sakuntala",
+      "sex": "F"
+    },
+    {
+      "id": "p0412",
+      "name": "Kumudini",
+      "sex": "F",
+      "place": "pl-m-bargarh"
+    },
+    {
+      "id": "p0413",
+      "name": "Late Nilakantha",
+      "sex": "M",
+      "deceased": true,
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0414",
+      "name": "Santama",
+      "sex": "F",
+      "place": "pl-patnagada"
+    },
+    {
+      "id": "p0415",
+      "name": "Kedar",
+      "sex": "M"
+    },
+    {
+      "id": "p0416",
+      "name": "Bikas",
+      "sex": "M"
+    },
+    {
+      "id": "p0417",
+      "name": "Saroj",
+      "sex": "M"
+    },
+    {
+      "id": "p0418",
+      "name": "Prakash",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0419",
+      "name": "Prasann",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0420",
+      "name": "Kishor",
+      "sex": "M",
+      "place": "pl-belaguntha"
+    },
+    {
+      "id": "p0421",
+      "name": "Sumita",
+      "sex": "F"
+    },
+    {
+      "id": "p0422",
+      "name": "Usha Rani",
+      "sex": "F",
+      "place": "pl-bargarh"
+    },
+    {
+      "id": "p0423",
+      "name": "Nandita",
+      "sex": "F"
+    },
+    {
+      "id": "p0424",
+      "name": "Suchitra",
+      "sex": "F"
+    },
+    {
+      "id": "p0425",
+      "name": "Arati",
+      "sex": "F"
+    },
+    {
+      "id": "p0426",
+      "name": "Asutosh",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0427",
+      "name": "Goutam",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0428",
+      "name": "Uttam",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0429",
+      "name": "Mitu",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0430",
+      "name": "Manini",
+      "sex": "F",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0431",
+      "name": "Devasish",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0432",
+      "name": "Mantu",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0433",
+      "name": "Jhilli",
+      "sex": "F",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0434",
+      "name": "Namita",
+      "sex": "F",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0435",
+      "name": "Late Kundan",
+      "sex": "F",
+      "deceased": true,
+      "place": "pl-m-patnagada"
+    },
+    {
+      "id": "p0436",
+      "name": "Late Hira Devi",
+      "sex": "F",
+      "deceased": true,
+      "place": "pl-m-patnagada"
+    },
+    {
+      "id": "p0440",
+      "name": "Late Aparti Subudhi",
+      "sex": "M",
+      "deceased": true,
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0441",
+      "name": "Late Gunama",
+      "sex": "F",
+      "deceased": true,
+      "place": "pl-patnagada"
+    },
+    {
+      "id": "p0442",
+      "name": "Late Bhagirathi",
+      "sex": "M",
+      "deceased": true,
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0443",
+      "name": "Late Kamal Devi",
+      "sex": "F",
+      "deceased": true,
+      "place": "pl-patnagada"
+    },
+    {
+      "id": "p0444",
+      "name": "Sasi Bhusan",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0445",
+      "name": "Rukkumini",
+      "sex": "F",
+      "place": "pl-patnagada"
+    },
+    {
+      "id": "p0446",
+      "name": "Sundar Murty",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0447",
+      "name": "Sarojini",
+      "sex": "F",
+      "place": "pl-patnagada"
+    },
+    {
+      "id": "p0448",
+      "name": "Biranchi",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0449",
+      "name": "Saraswati",
+      "sex": "F",
+      "place": "pl-brahman-padar"
+    },
+    {
+      "id": "p0450",
+      "name": "Umesh",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0451",
+      "name": "Jayanti",
+      "sex": "F",
+      "place": "pl-pathara"
+    },
+    {
+      "id": "p0452",
+      "name": "Gouri",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0453",
+      "name": "Rupa",
+      "sex": "F",
+      "place": "pl-hinjlicut"
+    },
+    {
+      "id": "p0454",
+      "name": "Indira",
+      "sex": "F",
+      "place": "pl-m-patnagada"
+    },
+    {
+      "id": "p0455",
+      "name": "Snehalata",
+      "sex": "F"
+    },
+    {
+      "id": "p0456",
+      "name": "Bikash",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0457",
+      "name": "Rajesh",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0458",
+      "name": "Arun",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0459",
+      "name": "Jayanta",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0460",
+      "name": "Alaka",
+      "sex": "F",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0461",
+      "name": "Anita",
+      "sex": "F",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0462",
+      "name": "Manmohan",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0463",
+      "name": "Gita",
+      "sex": "F",
+      "place": "pl-hirakud"
+    },
+    {
+      "id": "p0464",
+      "name": "Tumi/Tuni",
+      "sex": "F",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0465",
+      "name": "Manasi",
+      "sex": "F",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0466",
+      "name": "Umakanta",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0467",
+      "name": "Kalyani",
+      "sex": "F",
+      "place": "pl-telengapadar"
+    },
+    {
+      "id": "p0468",
+      "name": "Manoj",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0470",
+      "name": "Late Haribandhu",
+      "sex": "M",
+      "deceased": true,
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0471",
+      "name": "Late Kantama",
+      "sex": "F",
+      "deceased": true,
+      "place": "pl-patnagada"
+    },
+    {
+      "id": "p0472",
+      "name": "Nabkishor (Nandakishore)",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0473",
+      "name": "Upendra",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0474",
+      "name": "Godabari",
+      "sex": "M"
+    },
+    {
+      "id": "p0475",
+      "name": "Soumitri",
+      "sex": "M"
+    },
+    {
+      "id": "p0476",
+      "name": "Ranjan",
+      "sex": "M"
+    },
+    {
+      "id": "p0477",
+      "name": "Ashmini",
+      "sex": "M"
+    },
+    {
+      "id": "p0478",
+      "name": "Padma",
+      "sex": "F",
+      "place": "pl-berhampur"
+    },
+    {
+      "id": "p0479",
+      "name": "Purnamasi",
+      "sex": "F"
+    },
+    {
+      "id": "p0480",
+      "name": "Sarojini",
+      "sex": "F",
+      "place": "pl-burla"
+    },
+    {
+      "id": "p0481",
+      "name": "Baijayanti",
+      "sex": "F",
+      "place": "pl-belaguntha"
+    },
+    {
+      "id": "p0482",
+      "name": "Panchali",
+      "sex": "F"
+    },
+    {
+      "id": "p0483",
+      "name": "Binodini",
+      "sex": "F"
+    },
+    {
+      "id": "p0484",
+      "name": "Sanjukta",
+      "sex": "F"
+    },
+    {
+      "id": "p0485",
+      "name": "Girija",
+      "sex": "F"
+    },
+    {
+      "id": "p0486",
+      "name": "Kunu",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0487",
+      "name": "Golden",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0488",
+      "name": "Mithun",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0489",
+      "name": "Shopna",
+      "sex": "F",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0490",
+      "name": "Sarita",
+      "sex": "F",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0491",
+      "name": "Sandhya",
+      "sex": "F",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0492",
+      "name": "Dilip",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0493",
+      "name": "Dipak",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0494",
+      "name": "Mina",
+      "sex": "F",
+      "owner_fields": {
+        "note": "Grandchild on 1994 chart"
+      }
+    },
+    {
+      "id": "p0500",
+      "name": "Sri Dinabandhu",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0501",
+      "name": "Moti",
+      "sex": "F",
+      "place": "pl-titlagarh"
+    },
+    {
+      "id": "p0502",
+      "name": "Kishore",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0503",
+      "name": "Sailabala",
+      "sex": "F",
+      "place": "pl-nandighor"
+    },
+    {
+      "id": "p0504",
+      "name": "Basant Kumar",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0505",
+      "name": "Sumati",
+      "sex": "F",
+      "place": "pl-tikrapara"
+    },
+    {
+      "id": "p0506",
+      "name": "Manjari",
+      "sex": "F",
+      "place": "pl-m-gopalpur"
+    },
+    {
+      "id": "p0507",
+      "name": "Kanehya",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild under Kishore & Basant Kumar"
+      }
+    },
+    {
+      "id": "p0508",
+      "name": "Rekha",
+      "sex": "F",
+      "owner_fields": {
+        "note": "Grandchild under Kishore & Basant Kumar"
+      }
+    },
+    {
+      "id": "p0509",
+      "name": "Niki",
+      "sex": "F",
+      "owner_fields": {
+        "note": "Grandchild under Kishore & Basant Kumar"
+      }
+    },
+    {
+      "id": "p0510",
+      "name": "Siken",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild under Kishore & Basant Kumar"
+      }
+    },
+    {
+      "id": "p0511",
+      "name": "Krishna",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild under Kishore & Basant Kumar"
+      }
+    },
+    {
+      "id": "p0520",
+      "name": "Late Krupasindhu",
+      "sex": "M",
+      "deceased": true,
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0521",
+      "name": "Betikhai",
+      "sex": "F",
+      "place": "pl-patnagada"
+    },
+    {
+      "id": "p0522",
+      "name": "Suresh",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0523",
+      "name": "Kaanehya",
+      "sex": "F",
+      "place": "pl-brahman-padar"
+    },
+    {
+      "id": "p0524",
+      "name": "Prasant",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0525",
+      "name": "Pooja",
+      "sex": "F",
+      "place": "pl-aska"
+    },
+    {
+      "id": "p0526",
+      "name": "Sawan (Sahan)",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild under Suresh & Prasant"
+      }
+    },
+    {
+      "id": "p0527",
+      "name": "Sini",
+      "sex": "F",
+      "owner_fields": {
+        "note": "Grandchild under Suresh & Prasant"
+      }
+    },
+    {
+      "id": "p0528",
+      "name": "Kanchan",
+      "sex": "F",
+      "place": "pl-m-aska"
+    },
+    {
+      "id": "p0529",
+      "name": "Sulochana",
+      "sex": "F",
+      "place": "pl-m-banpur"
+    },
+    {
+      "id": "p0530",
+      "name": "Satyabhama",
+      "sex": "F",
+      "place": "pl-m-bhubaneswar"
+    },
+    {
+      "id": "p0531",
+      "name": "Sabita",
+      "sex": "F",
+      "place": "pl-m-banpur"
+    },
+    {
+      "id": "p0532",
+      "name": "Pramila",
+      "sex": "F",
+      "place": "pl-m-tangi"
+    },
+    {
+      "id": "p0533",
+      "name": "Soudamini",
+      "sex": "F"
+    },
+    {
+      "id": "p0540",
+      "name": "Sri Mrutanjaya",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0541",
+      "name": "Kantama",
+      "sex": "F",
+      "place": "pl-madhyakhanda"
+    },
+    {
+      "id": "p0542",
+      "name": "Janardan",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0543",
+      "name": "Sabita",
+      "sex": "F",
+      "place": "pl-aska"
+    },
+    {
+      "id": "p0544",
+      "name": "Sonu",
+      "sex": "M"
+    },
+    {
+      "id": "p0545",
+      "name": "Banti",
+      "sex": "M"
+    },
+    {
+      "id": "p0546",
+      "name": "Tilotoma",
+      "sex": "F",
+      "place": "pl-m-nayagarh"
+    },
+    {
+      "id": "p0547",
+      "name": "Kalyani",
+      "sex": "F",
+      "place": "pl-m-bargarh"
+    },
+    {
+      "id": "p0548",
+      "name": "Brindabati",
+      "sex": "F",
+      "place": "pl-m-hinjlicut"
+    },
+    {
+      "id": "p0549",
+      "name": "Basanti",
+      "sex": "F",
+      "place": "pl-m-odogaon"
+    },
+    {
+      "id": "p0555",
+      "name": "Radhamani",
+      "sex": "F",
+      "place": "pl-m-patnagada"
+    },
+    {
+      "id": "p0556",
+      "name": "Annapurna",
+      "sex": "F",
+      "place": "pl-m-patnagada"
+    },
+    {
+      "id": "p0557",
+      "name": "Late Padmabati",
+      "sex": "F",
+      "deceased": true,
+      "place": "pl-m-patrapur"
+    },
+    {
+      "id": "p0570",
+      "name": "Late Rengaya Subudhi",
+      "sex": "M",
+      "deceased": true,
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0571",
+      "name": "Late Vimaya Subudhi",
+      "sex": "M",
+      "deceased": true,
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0572",
+      "name": "Late Narsu Subudhi",
+      "sex": "M",
+      "deceased": true,
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0573",
+      "name": "Late Ajji",
+      "sex": "F",
+      "deceased": true,
+      "place": "pl-yuba"
+    },
+    {
+      "id": "p0574",
+      "name": "Sri Somanath",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0575",
+      "name": "Kameswari",
+      "sex": "F",
+      "place": "pl-bargaon"
+    },
+    {
+      "id": "p0576",
+      "name": "Birendra",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0577",
+      "name": "Kasturi",
+      "sex": "F",
+      "place": "pl-rourkela"
+    },
+    {
+      "id": "p0578",
+      "name": "Devanand",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0579",
+      "name": "Tuni",
+      "sex": "F",
+      "place": "pl-phulbani"
+    },
+    {
+      "id": "p0580",
+      "name": "Sanjiv",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0581",
+      "name": "Jagyaseni",
+      "sex": "F",
+      "place": "pl-m-yuba"
+    },
+    {
+      "id": "p0582",
+      "name": "Puspanjali",
+      "sex": "F",
+      "place": "pl-m-dashpalla"
+    },
+    {
+      "id": "p0583",
+      "name": "Sri Panchanan",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0584",
+      "name": "Sabitri",
+      "sex": "F",
+      "place": "pl-yuba"
+    },
+    {
+      "id": "p0585",
+      "name": "Ashok",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0586",
+      "name": "Yamuna",
+      "sex": "F",
+      "place": "pl-patnagada"
+    },
+    {
+      "id": "p0587",
+      "name": "Ganesh",
+      "sex": "M",
+      "place": "pl-binika"
+    },
+    {
+      "id": "p0588",
+      "name": "Rita",
+      "sex": "F",
+      "place": "pl-khariaguda"
+    },
+    {
+      "id": "p0589",
+      "name": "Tapashini",
+      "sex": "F",
+      "place": "pl-m-puri"
+    },
+    {
+      "id": "p0590",
+      "name": "Amit",
+      "sex": "M",
+      "owner_fields": {
+        "note": "Grandchild under Ashok & Ganesh"
+      }
+    },
+    {
+      "id": "p0591",
+      "name": "Aliva",
+      "sex": "F",
+      "owner_fields": {
+        "note": "Grandchild under Ashok & Ganesh"
+      }
+    },
+    {
+      "id": "p0592",
+      "name": "Anjana",
+      "sex": "F",
+      "owner_fields": {
+        "note": "Grandchild under Ashok & Ganesh"
+      }
+    },
+    {
+      "id": "p0593",
+      "name": "Amruta",
+      "sex": "F",
+      "owner_fields": {
+        "note": "Grandchild under Ashok & Ganesh"
+      }
+    },
+    {
+      "id": "p0594",
+      "name": "Chandini",
+      "sex": "F",
+      "owner_fields": {
+        "note": "Grandchild under Ashok & Ganesh"
+      }
+    },
+    {
+      "id": "p0595",
+      "name": "Siriama",
+      "sex": "F",
+      "place": "pl-m-patnagada"
+    },
+    {
+      "id": "p0596",
+      "name": "Phulabati",
+      "sex": "F",
+      "place": "pl-m-patnagada"
+    },
+    {
+      "id": "p0611",
+      "name": "Sitama",
+      "sex": "F",
+      "place": "pl-m-berhampur"
+    },
+    {
+      "id": "p0612",
+      "name": "P Sairam Subudhi",
+      "sex": "M",
+      "short_name": "Sairam",
+      "place": "pl-brahmapur",
+      "education": "CA",
+      "occupation": "CA",
+      "owner_fields": {
+        "age_relations": {
+          "237": "younger"
+        }
+      }
+    },
+    {
+      "id": "p0613",
+      "name": "Prasanti",
+      "sex": "F",
+      "education": "MBA",
+      "owner_fields": {
+        "nickname": "Mamali",
+        "age_relations": {
+          "237": "younger"
+        }
+      }
     }
-  },
-  {
-    "i": 316,
-    "n": "Late P Tejeswar Rao",
-    "g": "M",
-    "late": true,
-    "p": 305
-  },
-  {
-    "i": 317,
-    "n": "N Bhanumati",
-    "g": "F",
-    "p": 305
-  },
-  {
-    "i": 318,
-    "n": "E Kuni",
-    "g": "F",
-    "p": 305
-  },
-  {
-    "i": 319,
-    "n": "Late Sridevi",
-    "g": "F",
-    "late": true,
-    "loc": "m. Balangir",
-    "p": 12,
-    "m": 13
-  },
-  {
-    "i": 320,
-    "n": "Late Kantama",
-    "g": "F",
-    "late": true,
-    "loc": "m. Khariaguda",
-    "p": 12,
-    "m": 13
-  },
-  {
-    "i": 400,
-    "n": "Late Bharat Subudhi",
-    "g": "M",
-    "late": true,
-    "loc": "Binika, Balangir",
-    "p": 1,
-    "m": 2,
-    "s": 401
-  },
-  {
-    "i": 401,
-    "n": "Late Gunu",
-    "g": "F",
-    "late": true,
-    "s": 400
-  },
-  {
-    "i": 402,
-    "n": "Late Balakrishna Subudhi",
-    "g": "M",
-    "late": true,
-    "loc": "Binika",
-    "p": 400,
-    "m": 401,
-    "s": 403
-  },
-  {
-    "i": 403,
-    "n": "Late Pata Devi",
-    "g": "F",
-    "late": true,
-    "loc": "Bhusandpur",
-    "s": 402
-  },
-  {
-    "i": 404,
-    "n": "Late Chandramani",
-    "g": "M",
-    "late": true,
-    "loc": "Bargarh",
-    "p": 402,
-    "m": 403
-  },
-  {
-    "i": 405,
-    "n": "Bhubaneswar",
-    "g": "M",
-    "p": 404
-  },
-  {
-    "i": 406,
-    "n": "Rameswar",
-    "g": "M",
-    "p": 404
-  },
-  {
-    "i": 407,
-    "n": "Satyabadi",
-    "g": "M",
-    "p": 404
-  },
-  {
-    "i": 408,
-    "n": "Narendra",
-    "g": "M",
-    "p": 404
-  },
-  {
-    "i": 409,
-    "n": "Rabindra",
-    "g": "M",
-    "p": 404
-  },
-  {
-    "i": 410,
-    "n": "Binodini",
-    "g": "F",
-    "loc": "m. Patnagada",
-    "p": 404
-  },
-  {
-    "i": 411,
-    "n": "Sakuntala",
-    "g": "F",
-    "p": 404
-  },
-  {
-    "i": 412,
-    "n": "Kumudini",
-    "g": "F",
-    "loc": "m. Bargarh",
-    "p": 404
-  },
-  {
-    "i": 413,
-    "n": "Late Nilakantha",
-    "g": "M",
-    "late": true,
-    "loc": "Binika",
-    "p": 402,
-    "m": 403,
-    "s": 414
-  },
-  {
-    "i": 414,
-    "n": "Santama",
-    "g": "F",
-    "loc": "Patnagada",
-    "s": 413
-  },
-  {
-    "i": 415,
-    "n": "Kedar",
-    "g": "M",
-    "p": 413,
-    "m": 414
-  },
-  {
-    "i": 416,
-    "n": "Bikas",
-    "g": "M",
-    "p": 413,
-    "m": 414
-  },
-  {
-    "i": 417,
-    "n": "Saroj",
-    "g": "M",
-    "p": 413,
-    "m": 414
-  },
-  {
-    "i": 418,
-    "n": "Prakash",
-    "g": "M",
-    "loc": "Binika",
-    "p": 413,
-    "m": 414
-  },
-  {
-    "i": 419,
-    "n": "Prasann",
-    "g": "M",
-    "loc": "Binika",
-    "p": 413,
-    "m": 414
-  },
-  {
-    "i": 420,
-    "n": "Kishor",
-    "g": "M",
-    "loc": "Belaguntha",
-    "p": 413,
-    "m": 414
-  },
-  {
-    "i": 421,
-    "n": "Sumita",
-    "g": "F",
-    "p": 413,
-    "m": 414
-  },
-  {
-    "i": 422,
-    "n": "Usha Rani",
-    "g": "F",
-    "loc": "Bargarh",
-    "p": 413,
-    "m": 414
-  },
-  {
-    "i": 423,
-    "n": "Nandita",
-    "g": "F",
-    "p": 413,
-    "m": 414
-  },
-  {
-    "i": 424,
-    "n": "Suchitra",
-    "g": "F",
-    "p": 413,
-    "m": 414
-  },
-  {
-    "i": 425,
-    "n": "Arati",
-    "g": "F",
-    "p": 413,
-    "m": 414
-  },
-  {
-    "i": 426,
-    "n": "Asutosh",
-    "g": "M",
-    "p": 413,
-    "m": 414,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 427,
-    "n": "Goutam",
-    "g": "M",
-    "p": 413,
-    "m": 414,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 428,
-    "n": "Uttam",
-    "g": "M",
-    "p": 413,
-    "m": 414,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 429,
-    "n": "Mitu",
-    "g": "M",
-    "p": 413,
-    "m": 414,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 430,
-    "n": "Manini",
-    "g": "F",
-    "p": 413,
-    "m": 414,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 431,
-    "n": "Devasish",
-    "g": "M",
-    "p": 413,
-    "m": 414,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 432,
-    "n": "Mantu",
-    "g": "M",
-    "p": 413,
-    "m": 414,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 433,
-    "n": "Jhilli",
-    "g": "F",
-    "p": 413,
-    "m": 414,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 434,
-    "n": "Namita",
-    "g": "F",
-    "p": 413,
-    "m": 414,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 435,
-    "n": "Late Kundan",
-    "g": "F",
-    "late": true,
-    "loc": "m. Patnagada",
-    "p": 402,
-    "m": 403
-  },
-  {
-    "i": 436,
-    "n": "Late Hira Devi",
-    "g": "F",
-    "late": true,
-    "loc": "m. Patnagada",
-    "p": 402,
-    "m": 403
-  },
-  {
-    "i": 440,
-    "n": "Late Aparti Subudhi",
-    "g": "M",
-    "late": true,
-    "loc": "Binika",
-    "p": 400,
-    "m": 401,
-    "s": 441
-  },
-  {
-    "i": 441,
-    "n": "Late Gunama",
-    "g": "F",
-    "late": true,
-    "loc": "Patnagada",
-    "s": 440
-  },
-  {
-    "i": 442,
-    "n": "Late Bhagirathi",
-    "g": "M",
-    "late": true,
-    "loc": "Binika",
-    "p": 440,
-    "m": 441,
-    "s": 443
-  },
-  {
-    "i": 443,
-    "n": "Late Kamal Devi",
-    "g": "F",
-    "late": true,
-    "loc": "Patnagada",
-    "s": 442
-  },
-  {
-    "i": 444,
-    "n": "Sasi Bhusan",
-    "g": "M",
-    "loc": "Binika",
-    "p": 442,
-    "m": 443,
-    "s": 445
-  },
-  {
-    "i": 445,
-    "n": "Rukkumini",
-    "g": "F",
-    "loc": "Patnagada",
-    "s": 444
-  },
-  {
-    "i": 446,
-    "n": "Sundar Murty",
-    "g": "M",
-    "loc": "Binika",
-    "p": 442,
-    "m": 443,
-    "s": 447
-  },
-  {
-    "i": 447,
-    "n": "Sarojini",
-    "g": "F",
-    "loc": "Patnagada",
-    "s": 446
-  },
-  {
-    "i": 448,
-    "n": "Biranchi",
-    "g": "M",
-    "loc": "Binika",
-    "p": 442,
-    "m": 443,
-    "s": 449
-  },
-  {
-    "i": 449,
-    "n": "Saraswati",
-    "g": "F",
-    "loc": "Brahman Padar",
-    "s": 448
-  },
-  {
-    "i": 450,
-    "n": "Umesh",
-    "g": "M",
-    "loc": "Binika",
-    "p": 442,
-    "m": 443,
-    "s": 451
-  },
-  {
-    "i": 451,
-    "n": "Jayanti",
-    "g": "F",
-    "loc": "Pathara",
-    "s": 450
-  },
-  {
-    "i": 452,
-    "n": "Gouri",
-    "g": "M",
-    "loc": "Binika",
-    "p": 442,
-    "m": 443,
-    "s": 453
-  },
-  {
-    "i": 453,
-    "n": "Rupa",
-    "g": "F",
-    "loc": "Hinjlicut",
-    "s": 452
-  },
-  {
-    "i": 454,
-    "n": "Indira",
-    "g": "F",
-    "loc": "m. Patnagada",
-    "p": 442,
-    "m": 443
-  },
-  {
-    "i": 455,
-    "n": "Snehalata",
-    "g": "F",
-    "p": 442,
-    "m": 443
-  },
-  {
-    "i": 456,
-    "n": "Bikash",
-    "g": "M",
-    "p": 442,
-    "m": 443,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 457,
-    "n": "Rajesh",
-    "g": "M",
-    "p": 442,
-    "m": 443,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 458,
-    "n": "Arun",
-    "g": "M",
-    "p": 442,
-    "m": 443,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 459,
-    "n": "Jayanta",
-    "g": "M",
-    "p": 442,
-    "m": 443,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 460,
-    "n": "Alaka",
-    "g": "F",
-    "p": 442,
-    "m": 443,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 461,
-    "n": "Anita",
-    "g": "F",
-    "p": 442,
-    "m": 443,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 462,
-    "n": "Manmohan",
-    "g": "M",
-    "p": 442,
-    "m": 443,
-    "s": 463,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 463,
-    "n": "Gita",
-    "g": "F",
-    "loc": "Hirakud",
-    "s": 462
-  },
-  {
-    "i": 464,
-    "n": "Tumi/Tuni",
-    "g": "F",
-    "p": 442,
-    "m": 443,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 465,
-    "n": "Manasi",
-    "g": "F",
-    "p": 442,
-    "m": 443,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 466,
-    "n": "Umakanta",
-    "g": "M",
-    "p": 442,
-    "m": 443,
-    "s": 467,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 467,
-    "n": "Kalyani",
-    "g": "F",
-    "loc": "Telengapadar",
-    "s": 466
-  },
-  {
-    "i": 468,
-    "n": "Manoj",
-    "g": "M",
-    "p": 442,
-    "m": 443,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 470,
-    "n": "Late Haribandhu",
-    "g": "M",
-    "late": true,
-    "loc": "Binika",
-    "p": 440,
-    "m": 441,
-    "s": 471
-  },
-  {
-    "i": 471,
-    "n": "Late Kantama",
-    "g": "F",
-    "late": true,
-    "loc": "Patnagada",
-    "s": 470
-  },
-  {
-    "i": 472,
-    "n": "Nabkishor (Nandakishore)",
-    "g": "M",
-    "loc": "Binika",
-    "p": 470,
-    "m": 471
-  },
-  {
-    "i": 473,
-    "n": "Upendra",
-    "g": "M",
-    "loc": "Binika",
-    "p": 470,
-    "m": 471
-  },
-  {
-    "i": 474,
-    "n": "Godabari",
-    "g": "M",
-    "p": 470,
-    "m": 471
-  },
-  {
-    "i": 475,
-    "n": "Soumitri",
-    "g": "M",
-    "p": 470,
-    "m": 471
-  },
-  {
-    "i": 476,
-    "n": "Ranjan",
-    "g": "M",
-    "p": 470,
-    "m": 471
-  },
-  {
-    "i": 477,
-    "n": "Ashmini",
-    "g": "M",
-    "p": 470,
-    "m": 471,
-    "s": 478
-  },
-  {
-    "i": 478,
-    "n": "Padma",
-    "g": "F",
-    "loc": "Berhampur",
-    "s": 477
-  },
-  {
-    "i": 479,
-    "n": "Purnamasi",
-    "g": "F",
-    "p": 470,
-    "m": 471
-  },
-  {
-    "i": 480,
-    "n": "Sarojini",
-    "g": "F",
-    "loc": "Burla",
-    "p": 470,
-    "m": 471
-  },
-  {
-    "i": 481,
-    "n": "Baijayanti",
-    "g": "F",
-    "loc": "Belaguntha",
-    "p": 470,
-    "m": 471
-  },
-  {
-    "i": 482,
-    "n": "Panchali",
-    "g": "F",
-    "p": 470,
-    "m": 471
-  },
-  {
-    "i": 483,
-    "n": "Binodini",
-    "g": "F",
-    "p": 470,
-    "m": 471
-  },
-  {
-    "i": 484,
-    "n": "Sanjukta",
-    "g": "F",
-    "p": 470,
-    "m": 471
-  },
-  {
-    "i": 485,
-    "n": "Girija",
-    "g": "F",
-    "p": 470,
-    "m": 471
-  },
-  {
-    "i": 486,
-    "n": "Kunu",
-    "g": "M",
-    "p": 470,
-    "m": 471,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 487,
-    "n": "Golden",
-    "g": "M",
-    "p": 470,
-    "m": 471,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 488,
-    "n": "Mithun",
-    "g": "M",
-    "p": 470,
-    "m": 471,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 489,
-    "n": "Shopna",
-    "g": "F",
-    "p": 470,
-    "m": 471,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 490,
-    "n": "Sarita",
-    "g": "F",
-    "p": 470,
-    "m": 471,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 491,
-    "n": "Sandhya",
-    "g": "F",
-    "p": 470,
-    "m": 471,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 492,
-    "n": "Dilip",
-    "g": "M",
-    "p": 470,
-    "m": 471,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 493,
-    "n": "Dipak",
-    "g": "M",
-    "p": 470,
-    "m": 471,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 494,
-    "n": "Mina",
-    "g": "F",
-    "p": 470,
-    "m": 471,
-    "note": "Grandchild on 1994 chart"
-  },
-  {
-    "i": 500,
-    "n": "Sri Dinabandhu",
-    "g": "M",
-    "loc": "Binika",
-    "p": 440,
-    "m": 441,
-    "s": 501
-  },
-  {
-    "i": 501,
-    "n": "Moti",
-    "g": "F",
-    "loc": "Titlagarh",
-    "s": 500
-  },
-  {
-    "i": 502,
-    "n": "Kishore",
-    "g": "M",
-    "loc": "Binika",
-    "p": 500,
-    "m": 501,
-    "s": 503
-  },
-  {
-    "i": 503,
-    "n": "Sailabala",
-    "g": "F",
-    "loc": "Nandighor",
-    "s": 502
-  },
-  {
-    "i": 504,
-    "n": "Basant Kumar",
-    "g": "M",
-    "loc": "Binika",
-    "p": 500,
-    "m": 501,
-    "s": 505
-  },
-  {
-    "i": 505,
-    "n": "Sumati",
-    "g": "F",
-    "loc": "Tikrapara",
-    "s": 504
-  },
-  {
-    "i": 506,
-    "n": "Manjari",
-    "g": "F",
-    "loc": "m. Gopalpur",
-    "p": 500,
-    "m": 501
-  },
-  {
-    "i": 507,
-    "n": "Kanehya",
-    "g": "M",
-    "p": 500,
-    "m": 501,
-    "note": "Grandchild under Kishore & Basant Kumar"
-  },
-  {
-    "i": 508,
-    "n": "Rekha",
-    "g": "F",
-    "p": 500,
-    "m": 501,
-    "note": "Grandchild under Kishore & Basant Kumar"
-  },
-  {
-    "i": 509,
-    "n": "Niki",
-    "g": "F",
-    "p": 500,
-    "m": 501,
-    "note": "Grandchild under Kishore & Basant Kumar"
-  },
-  {
-    "i": 510,
-    "n": "Siken",
-    "g": "M",
-    "p": 500,
-    "m": 501,
-    "note": "Grandchild under Kishore & Basant Kumar"
-  },
-  {
-    "i": 511,
-    "n": "Krishna",
-    "g": "M",
-    "p": 500,
-    "m": 501,
-    "note": "Grandchild under Kishore & Basant Kumar"
-  },
-  {
-    "i": 520,
-    "n": "Late Krupasindhu",
-    "g": "M",
-    "late": true,
-    "loc": "Binika",
-    "p": 440,
-    "m": 441,
-    "s": 521
-  },
-  {
-    "i": 521,
-    "n": "Betikhai",
-    "g": "F",
-    "loc": "Patnagada",
-    "s": 520
-  },
-  {
-    "i": 522,
-    "n": "Suresh",
-    "g": "M",
-    "loc": "Binika",
-    "p": 520,
-    "m": 521,
-    "s": 523
-  },
-  {
-    "i": 523,
-    "n": "Kaanehya",
-    "g": "F",
-    "loc": "Brahman Padar",
-    "s": 522
-  },
-  {
-    "i": 524,
-    "n": "Prasant",
-    "g": "M",
-    "loc": "Binika",
-    "p": 520,
-    "m": 521,
-    "s": 525
-  },
-  {
-    "i": 525,
-    "n": "Pooja",
-    "g": "F",
-    "loc": "Aska",
-    "s": 524
-  },
-  {
-    "i": 526,
-    "n": "Sawan (Sahan)",
-    "g": "M",
-    "p": 520,
-    "m": 521,
-    "note": "Grandchild under Suresh & Prasant"
-  },
-  {
-    "i": 527,
-    "n": "Sini",
-    "g": "F",
-    "p": 520,
-    "m": 521,
-    "note": "Grandchild under Suresh & Prasant"
-  },
-  {
-    "i": 528,
-    "n": "Kanchan",
-    "g": "F",
-    "loc": "m. Aska",
-    "p": 520,
-    "m": 521
-  },
-  {
-    "i": 529,
-    "n": "Sulochana",
-    "g": "F",
-    "loc": "m. Banpur",
-    "p": 520,
-    "m": 521
-  },
-  {
-    "i": 530,
-    "n": "Satyabhama",
-    "g": "F",
-    "loc": "m. Bhubaneswar",
-    "p": 520,
-    "m": 521
-  },
-  {
-    "i": 531,
-    "n": "Sabita",
-    "g": "F",
-    "loc": "m. Banpur",
-    "p": 520,
-    "m": 521
-  },
-  {
-    "i": 532,
-    "n": "Pramila",
-    "g": "F",
-    "loc": "m. Tangi",
-    "p": 520,
-    "m": 521
-  },
-  {
-    "i": 533,
-    "n": "Soudamini",
-    "g": "F",
-    "p": 520,
-    "m": 521
-  },
-  {
-    "i": 540,
-    "n": "Sri Mrutanjaya",
-    "g": "M",
-    "loc": "Binika",
-    "p": 440,
-    "m": 441,
-    "s": 541
-  },
-  {
-    "i": 541,
-    "n": "Kantama",
-    "g": "F",
-    "loc": "Madhyakhanda",
-    "s": 540
-  },
-  {
-    "i": 542,
-    "n": "Janardan",
-    "g": "M",
-    "loc": "Binika",
-    "p": 540,
-    "m": 541,
-    "s": 543
-  },
-  {
-    "i": 543,
-    "n": "Sabita",
-    "g": "F",
-    "loc": "Aska",
-    "s": 542
-  },
-  {
-    "i": 544,
-    "n": "Sonu",
-    "g": "M",
-    "p": 542,
-    "m": 543
-  },
-  {
-    "i": 545,
-    "n": "Banti",
-    "g": "M",
-    "p": 542,
-    "m": 543
-  },
-  {
-    "i": 546,
-    "n": "Tilotoma",
-    "g": "F",
-    "loc": "m. Nayagarh",
-    "p": 540,
-    "m": 541
-  },
-  {
-    "i": 547,
-    "n": "Kalyani",
-    "g": "F",
-    "loc": "m. Bargarh",
-    "p": 540,
-    "m": 541
-  },
-  {
-    "i": 548,
-    "n": "Brindabati",
-    "g": "F",
-    "loc": "m. Hinjlicut",
-    "p": 540,
-    "m": 541
-  },
-  {
-    "i": 549,
-    "n": "Basanti",
-    "g": "F",
-    "loc": "m. Odogaon",
-    "p": 540,
-    "m": 541
-  },
-  {
-    "i": 555,
-    "n": "Radhamani",
-    "g": "F",
-    "loc": "m. Patnagada",
-    "p": 440,
-    "m": 441
-  },
-  {
-    "i": 556,
-    "n": "Annapurna",
-    "g": "F",
-    "loc": "m. Patnagada",
-    "p": 440,
-    "m": 441
-  },
-  {
-    "i": 557,
-    "n": "Late Padmabati",
-    "g": "F",
-    "late": true,
-    "loc": "m. Patrapur",
-    "p": 440,
-    "m": 441
-  },
-  {
-    "i": 570,
-    "n": "Late Rengaya Subudhi",
-    "g": "M",
-    "late": true,
-    "loc": "Binika",
-    "p": 400,
-    "m": 401
-  },
-  {
-    "i": 571,
-    "n": "Late Vimaya Subudhi",
-    "g": "M",
-    "late": true,
-    "loc": "Binika",
-    "p": 400,
-    "m": 401
-  },
-  {
-    "i": 572,
-    "n": "Late Narsu Subudhi",
-    "g": "M",
-    "late": true,
-    "loc": "Binika",
-    "p": 400,
-    "m": 401,
-    "s": 573
-  },
-  {
-    "i": 573,
-    "n": "Late Ajji",
-    "g": "F",
-    "late": true,
-    "loc": "Yuba",
-    "s": 572
-  },
-  {
-    "i": 574,
-    "n": "Sri Somanath",
-    "g": "M",
-    "loc": "Binika",
-    "p": 572,
-    "m": 573,
-    "s": 575
-  },
-  {
-    "i": 575,
-    "n": "Kameswari",
-    "g": "F",
-    "loc": "Bargaon",
-    "s": 574
-  },
-  {
-    "i": 576,
-    "n": "Birendra",
-    "g": "M",
-    "loc": "Binika",
-    "p": 574,
-    "m": 575,
-    "s": 577
-  },
-  {
-    "i": 577,
-    "n": "Kasturi",
-    "g": "F",
-    "loc": "Rourkela",
-    "s": 576
-  },
-  {
-    "i": 578,
-    "n": "Devanand",
-    "g": "M",
-    "loc": "Binika",
-    "p": 574,
-    "m": 575,
-    "s": 579
-  },
-  {
-    "i": 579,
-    "n": "Tuni",
-    "g": "F",
-    "loc": "Phulbani",
-    "s": 578
-  },
-  {
-    "i": 580,
-    "n": "Sanjiv",
-    "g": "M",
-    "loc": "Binika",
-    "p": 574,
-    "m": 575
-  },
-  {
-    "i": 581,
-    "n": "Jagyaseni",
-    "g": "F",
-    "loc": "m. Yuba",
-    "p": 574,
-    "m": 575
-  },
-  {
-    "i": 582,
-    "n": "Puspanjali",
-    "g": "F",
-    "loc": "m. Dashpalla",
-    "p": 574,
-    "m": 575
-  },
-  {
-    "i": 583,
-    "n": "Sri Panchanan",
-    "g": "M",
-    "loc": "Binika",
-    "p": 572,
-    "m": 573,
-    "s": 584
-  },
-  {
-    "i": 584,
-    "n": "Sabitri",
-    "g": "F",
-    "loc": "Yuba",
-    "s": 583
-  },
-  {
-    "i": 585,
-    "n": "Ashok",
-    "g": "M",
-    "loc": "Binika",
-    "p": 583,
-    "m": 584,
-    "s": 586
-  },
-  {
-    "i": 586,
-    "n": "Yamuna",
-    "g": "F",
-    "loc": "Patnagada",
-    "s": 585
-  },
-  {
-    "i": 587,
-    "n": "Ganesh",
-    "g": "M",
-    "loc": "Binika",
-    "p": 583,
-    "m": 584,
-    "s": 588
-  },
-  {
-    "i": 588,
-    "n": "Rita",
-    "g": "F",
-    "loc": "Khariaguda",
-    "s": 587
-  },
-  {
-    "i": 589,
-    "n": "Tapashini",
-    "g": "F",
-    "loc": "m. Puri",
-    "p": 583,
-    "m": 584
-  },
-  {
-    "i": 590,
-    "n": "Amit",
-    "g": "M",
-    "p": 583,
-    "m": 584,
-    "note": "Grandchild under Ashok & Ganesh"
-  },
-  {
-    "i": 591,
-    "n": "Aliva",
-    "g": "F",
-    "p": 583,
-    "m": 584,
-    "note": "Grandchild under Ashok & Ganesh"
-  },
-  {
-    "i": 592,
-    "n": "Anjana",
-    "g": "F",
-    "p": 583,
-    "m": 584,
-    "note": "Grandchild under Ashok & Ganesh"
-  },
-  {
-    "i": 593,
-    "n": "Amruta",
-    "g": "F",
-    "p": 583,
-    "m": 584,
-    "note": "Grandchild under Ashok & Ganesh"
-  },
-  {
-    "i": 594,
-    "n": "Chandini",
-    "g": "F",
-    "p": 583,
-    "m": 584,
-    "note": "Grandchild under Ashok & Ganesh"
-  },
-  {
-    "i": 595,
-    "n": "Siriama",
-    "g": "F",
-    "loc": "m. Patnagada",
-    "p": 572,
-    "m": 573
-  },
-  {
-    "i": 596,
-    "n": "Phulabati",
-    "g": "F",
-    "loc": "m. Patnagada",
-    "p": 572,
-    "m": 573
-  },
-  {
-    "i": 611,
-    "n": "Sitama",
-    "g": "F",
-    "loc": "m. Berhampur",
-    "p": 400,
-    "m": 401
-  },
-  {
-    "i": 612,
-    "n": "P Sairam Subudhi",
-    "g": "M",
-    "p": 238,
-    "m": 239,
-    "sn": "Sairam",
-    "relAge": {
-      "237": "younger"
+  ],
+  "unions": [
+    {
+      "id": "u-p0001-p0002",
+      "partners": [
+        "p0001",
+        "p0002"
+      ]
     },
-    "loc": "Brahmapur",
-    "edu": "CA",
-    "occ": "CA"
-  },
-  {
-    "i": 613,
-    "n": "Prasanti",
-    "g": "F",
-    "p": 238,
-    "m": 239,
-    "relAge": {
-      "237": "younger"
+    {
+      "id": "u-p0010-p0011",
+      "partners": [
+        "p0010",
+        "p0011"
+      ]
     },
-    "edu": "MBA",
-    "aka": "Mamali"
-  }
-]
+    {
+      "id": "u-p0012-p0013",
+      "partners": [
+        "p0012",
+        "p0013"
+      ]
+    },
+    {
+      "id": "u-p0020-p0021",
+      "partners": [
+        "p0020",
+        "p0021"
+      ]
+    },
+    {
+      "id": "u-p0022-p0023",
+      "partners": [
+        "p0022",
+        "p0023"
+      ]
+    },
+    {
+      "id": "u-p0024-p0025",
+      "partners": [
+        "p0024",
+        "p0025"
+      ]
+    },
+    {
+      "id": "u-p0032-p0033",
+      "partners": [
+        "p0032",
+        "p0033"
+      ]
+    },
+    {
+      "id": "u-p0037-p0038",
+      "partners": [
+        "p0037",
+        "p0038"
+      ]
+    },
+    {
+      "id": "u-p0044-p0045",
+      "partners": [
+        "p0044",
+        "p0045"
+      ]
+    },
+    {
+      "id": "u-p0060-p0061",
+      "partners": [
+        "p0060",
+        "p0061"
+      ]
+    },
+    {
+      "id": "u-p0062-p0063",
+      "partners": [
+        "p0062",
+        "p0063"
+      ]
+    },
+    {
+      "id": "u-p0074-p0075",
+      "partners": [
+        "p0074",
+        "p0075"
+      ]
+    },
+    {
+      "id": "u-p0200-p0201",
+      "partners": [
+        "p0200",
+        "p0201"
+      ],
+      "labels": {
+        "p0201": "1st wife"
+      }
+    },
+    {
+      "id": "u-p0200-p0202",
+      "partners": [
+        "p0200",
+        "p0202"
+      ],
+      "labels": {
+        "p0202": "2nd wife"
+      }
+    },
+    {
+      "id": "u-p0205-p0206",
+      "partners": [
+        "p0205",
+        "p0206"
+      ]
+    },
+    {
+      "id": "u-p0207-p0208",
+      "partners": [
+        "p0207",
+        "p0208"
+      ]
+    },
+    {
+      "id": "u-p0214-p0215",
+      "partners": [
+        "p0214",
+        "p0215"
+      ]
+    },
+    {
+      "id": "u-p0223-p0224",
+      "partners": [
+        "p0223",
+        "p0224"
+      ]
+    },
+    {
+      "id": "u-p0228-p0229",
+      "partners": [
+        "p0228",
+        "p0229"
+      ]
+    },
+    {
+      "id": "u-p0232-p0245",
+      "partners": [
+        "p0232",
+        "p0245"
+      ]
+    },
+    {
+      "id": "u-p0235-p0236",
+      "partners": [
+        "p0235",
+        "p0236"
+      ]
+    },
+    {
+      "id": "u-p0238-p0239",
+      "partners": [
+        "p0238",
+        "p0239"
+      ]
+    },
+    {
+      "id": "u-p0250-p0251",
+      "partners": [
+        "p0250",
+        "p0251"
+      ]
+    },
+    {
+      "id": "u-p0252-p0253",
+      "partners": [
+        "p0252",
+        "p0253"
+      ]
+    },
+    {
+      "id": "u-p0261-p0262",
+      "partners": [
+        "p0261",
+        "p0262"
+      ]
+    },
+    {
+      "id": "u-p0268-p0269",
+      "partners": [
+        "p0268",
+        "p0269"
+      ]
+    },
+    {
+      "id": "u-p0272-p0273",
+      "partners": [
+        "p0272",
+        "p0273"
+      ]
+    },
+    {
+      "id": "u-p0276-p0277",
+      "partners": [
+        "p0276",
+        "p0277"
+      ]
+    },
+    {
+      "id": "u-p0280-p0281",
+      "partners": [
+        "p0280",
+        "p0281"
+      ]
+    },
+    {
+      "id": "u-p0296-p0297",
+      "partners": [
+        "p0296",
+        "p0297"
+      ]
+    },
+    {
+      "id": "u-p0309-p0310",
+      "partners": [
+        "p0309",
+        "p0310"
+      ]
+    },
+    {
+      "id": "u-p0314-p0315",
+      "partners": [
+        "p0314",
+        "p0315"
+      ]
+    },
+    {
+      "id": "u-p0400-p0401",
+      "partners": [
+        "p0400",
+        "p0401"
+      ]
+    },
+    {
+      "id": "u-p0402-p0403",
+      "partners": [
+        "p0402",
+        "p0403"
+      ]
+    },
+    {
+      "id": "u-p0413-p0414",
+      "partners": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "id": "u-p0440-p0441",
+      "partners": [
+        "p0440",
+        "p0441"
+      ]
+    },
+    {
+      "id": "u-p0442-p0443",
+      "partners": [
+        "p0442",
+        "p0443"
+      ]
+    },
+    {
+      "id": "u-p0444-p0445",
+      "partners": [
+        "p0444",
+        "p0445"
+      ]
+    },
+    {
+      "id": "u-p0446-p0447",
+      "partners": [
+        "p0446",
+        "p0447"
+      ]
+    },
+    {
+      "id": "u-p0448-p0449",
+      "partners": [
+        "p0448",
+        "p0449"
+      ]
+    },
+    {
+      "id": "u-p0450-p0451",
+      "partners": [
+        "p0450",
+        "p0451"
+      ]
+    },
+    {
+      "id": "u-p0452-p0453",
+      "partners": [
+        "p0452",
+        "p0453"
+      ]
+    },
+    {
+      "id": "u-p0462-p0463",
+      "partners": [
+        "p0462",
+        "p0463"
+      ]
+    },
+    {
+      "id": "u-p0466-p0467",
+      "partners": [
+        "p0466",
+        "p0467"
+      ]
+    },
+    {
+      "id": "u-p0470-p0471",
+      "partners": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "id": "u-p0477-p0478",
+      "partners": [
+        "p0477",
+        "p0478"
+      ]
+    },
+    {
+      "id": "u-p0500-p0501",
+      "partners": [
+        "p0500",
+        "p0501"
+      ]
+    },
+    {
+      "id": "u-p0502-p0503",
+      "partners": [
+        "p0502",
+        "p0503"
+      ]
+    },
+    {
+      "id": "u-p0504-p0505",
+      "partners": [
+        "p0504",
+        "p0505"
+      ]
+    },
+    {
+      "id": "u-p0520-p0521",
+      "partners": [
+        "p0520",
+        "p0521"
+      ]
+    },
+    {
+      "id": "u-p0522-p0523",
+      "partners": [
+        "p0522",
+        "p0523"
+      ]
+    },
+    {
+      "id": "u-p0524-p0525",
+      "partners": [
+        "p0524",
+        "p0525"
+      ]
+    },
+    {
+      "id": "u-p0540-p0541",
+      "partners": [
+        "p0540",
+        "p0541"
+      ]
+    },
+    {
+      "id": "u-p0542-p0543",
+      "partners": [
+        "p0542",
+        "p0543"
+      ]
+    },
+    {
+      "id": "u-p0572-p0573",
+      "partners": [
+        "p0572",
+        "p0573"
+      ]
+    },
+    {
+      "id": "u-p0574-p0575",
+      "partners": [
+        "p0574",
+        "p0575"
+      ]
+    },
+    {
+      "id": "u-p0576-p0577",
+      "partners": [
+        "p0576",
+        "p0577"
+      ]
+    },
+    {
+      "id": "u-p0578-p0579",
+      "partners": [
+        "p0578",
+        "p0579"
+      ]
+    },
+    {
+      "id": "u-p0583-p0584",
+      "partners": [
+        "p0583",
+        "p0584"
+      ]
+    },
+    {
+      "id": "u-p0585-p0586",
+      "partners": [
+        "p0585",
+        "p0586"
+      ]
+    },
+    {
+      "id": "u-p0587-p0588",
+      "partners": [
+        "p0587",
+        "p0588"
+      ]
+    }
+  ],
+  "parentage": [
+    {
+      "child": "p0010",
+      "type": "birth",
+      "parents": [
+        "p0001",
+        "p0002"
+      ]
+    },
+    {
+      "child": "p0012",
+      "type": "birth",
+      "parents": [
+        "p0010",
+        "p0011"
+      ]
+    },
+    {
+      "child": "p0020",
+      "type": "birth",
+      "parents": [
+        "p0012",
+        "p0013"
+      ]
+    },
+    {
+      "child": "p0022",
+      "type": "birth",
+      "parents": [
+        "p0020",
+        "p0021"
+      ]
+    },
+    {
+      "child": "p0024",
+      "type": "birth",
+      "parents": [
+        "p0022",
+        "p0023"
+      ]
+    },
+    {
+      "child": "p0026",
+      "type": "birth",
+      "parents": [
+        "p0024",
+        "p0025"
+      ]
+    },
+    {
+      "child": "p0027",
+      "type": "birth",
+      "parents": [
+        "p0022",
+        "p0023"
+      ]
+    },
+    {
+      "child": "p0028",
+      "type": "birth",
+      "parents": [
+        "p0022",
+        "p0023"
+      ]
+    },
+    {
+      "child": "p0029",
+      "type": "birth",
+      "parents": [
+        "p0022",
+        "p0023"
+      ]
+    },
+    {
+      "child": "p0030",
+      "type": "birth",
+      "parents": [
+        "p0020",
+        "p0021"
+      ]
+    },
+    {
+      "child": "p0031",
+      "type": "birth",
+      "parents": [
+        "p0020",
+        "p0021"
+      ]
+    },
+    {
+      "child": "p0032",
+      "type": "birth",
+      "parents": [
+        "p0020",
+        "p0021"
+      ]
+    },
+    {
+      "child": "p0034",
+      "type": "birth",
+      "parents": [
+        "p0032",
+        "p0033"
+      ]
+    },
+    {
+      "child": "p0035",
+      "type": "birth",
+      "parents": [
+        "p0032",
+        "p0033"
+      ]
+    },
+    {
+      "child": "p0036",
+      "type": "birth",
+      "parents": [
+        "p0032",
+        "p0033"
+      ]
+    },
+    {
+      "child": "p0037",
+      "type": "birth",
+      "parents": [
+        "p0020",
+        "p0021"
+      ]
+    },
+    {
+      "child": "p0039",
+      "type": "birth",
+      "parents": [
+        "p0037",
+        "p0038"
+      ]
+    },
+    {
+      "child": "p0040",
+      "type": "birth",
+      "parents": [
+        "p0037",
+        "p0038"
+      ]
+    },
+    {
+      "child": "p0041",
+      "type": "birth",
+      "parents": [
+        "p0037",
+        "p0038"
+      ]
+    },
+    {
+      "child": "p0042",
+      "type": "birth",
+      "parents": [
+        "p0037",
+        "p0038"
+      ]
+    },
+    {
+      "child": "p0043",
+      "type": "birth",
+      "parents": [
+        "p0020",
+        "p0021"
+      ]
+    },
+    {
+      "child": "p0044",
+      "type": "birth",
+      "parents": [
+        "p0020",
+        "p0021"
+      ]
+    },
+    {
+      "child": "p0046",
+      "type": "birth",
+      "parents": [
+        "p0044",
+        "p0045"
+      ]
+    },
+    {
+      "child": "p0047",
+      "type": "birth",
+      "parents": [
+        "p0044",
+        "p0045"
+      ]
+    },
+    {
+      "child": "p0048",
+      "type": "birth",
+      "parents": [
+        "p0044",
+        "p0045"
+      ]
+    },
+    {
+      "child": "p0060",
+      "type": "birth",
+      "parents": [
+        "p0012",
+        "p0013"
+      ]
+    },
+    {
+      "child": "p0062",
+      "type": "birth",
+      "parents": [
+        "p0060",
+        "p0061"
+      ]
+    },
+    {
+      "child": "p0064",
+      "type": "birth",
+      "parents": [
+        "p0062",
+        "p0063"
+      ]
+    },
+    {
+      "child": "p0065",
+      "type": "birth",
+      "parents": [
+        "p0062",
+        "p0063"
+      ]
+    },
+    {
+      "child": "p0066",
+      "type": "birth",
+      "parents": [
+        "p0062",
+        "p0063"
+      ]
+    },
+    {
+      "child": "p0067",
+      "type": "birth",
+      "parents": [
+        "p0062",
+        "p0063"
+      ]
+    },
+    {
+      "child": "p0068",
+      "type": "birth",
+      "parents": [
+        "p0062",
+        "p0063"
+      ]
+    },
+    {
+      "child": "p0069",
+      "type": "birth",
+      "parents": [
+        "p0062",
+        "p0063"
+      ]
+    },
+    {
+      "child": "p0070",
+      "type": "birth",
+      "parents": [
+        "p0062",
+        "p0063"
+      ]
+    },
+    {
+      "child": "p0071",
+      "type": "birth",
+      "parents": [
+        "p0062",
+        "p0063"
+      ]
+    },
+    {
+      "child": "p0072",
+      "type": "birth",
+      "parents": [
+        "p0062",
+        "p0063"
+      ]
+    },
+    {
+      "child": "p0073",
+      "type": "birth",
+      "parents": [
+        "p0060",
+        "p0061"
+      ]
+    },
+    {
+      "child": "p0074",
+      "type": "birth",
+      "parents": [
+        "p0060",
+        "p0061"
+      ]
+    },
+    {
+      "child": "p0076",
+      "type": "birth",
+      "parents": [
+        "p0074",
+        "p0075"
+      ]
+    },
+    {
+      "child": "p0077",
+      "type": "birth",
+      "parents": [
+        "p0074",
+        "p0075"
+      ]
+    },
+    {
+      "child": "p0078",
+      "type": "birth",
+      "parents": [
+        "p0074",
+        "p0075"
+      ]
+    },
+    {
+      "child": "p0079",
+      "type": "birth",
+      "parents": [
+        "p0074",
+        "p0075"
+      ]
+    },
+    {
+      "child": "p0080",
+      "type": "birth",
+      "parents": [
+        "p0060",
+        "p0061"
+      ]
+    },
+    {
+      "child": "p0081",
+      "type": "birth",
+      "parents": [
+        "p0060",
+        "p0061"
+      ]
+    },
+    {
+      "child": "p0200",
+      "type": "birth",
+      "parents": [
+        "p0012",
+        "p0013"
+      ]
+    },
+    {
+      "child": "p0205",
+      "type": "birth",
+      "parents": [
+        "p0200",
+        "p0201"
+      ]
+    },
+    {
+      "child": "p0207",
+      "type": "birth",
+      "parents": [
+        "p0205",
+        "p0206"
+      ]
+    },
+    {
+      "child": "p0209",
+      "type": "birth",
+      "parents": [
+        "p0205",
+        "p0206"
+      ]
+    },
+    {
+      "child": "p0210",
+      "type": "birth",
+      "parents": [
+        "p0205",
+        "p0206"
+      ]
+    },
+    {
+      "child": "p0211",
+      "type": "birth",
+      "parents": [
+        "p0205",
+        "p0206"
+      ]
+    },
+    {
+      "child": "p0213",
+      "type": "birth",
+      "parents": [
+        "p0200",
+        "p0201"
+      ]
+    },
+    {
+      "child": "p0214",
+      "type": "birth",
+      "parents": [
+        "p0200",
+        "p0202"
+      ]
+    },
+    {
+      "child": "p0216",
+      "type": "birth",
+      "parents": [
+        "p0214",
+        "p0215"
+      ]
+    },
+    {
+      "child": "p0217",
+      "type": "birth",
+      "parents": [
+        "p0214",
+        "p0215"
+      ]
+    },
+    {
+      "child": "p0218",
+      "type": "birth",
+      "parents": [
+        "p0214",
+        "p0215"
+      ]
+    },
+    {
+      "child": "p0219",
+      "type": "birth",
+      "parents": [
+        "p0214",
+        "p0215"
+      ]
+    },
+    {
+      "child": "p0220",
+      "type": "birth",
+      "parents": [
+        "p0214",
+        "p0215"
+      ]
+    },
+    {
+      "child": "p0221",
+      "type": "birth",
+      "parents": [
+        "p0214",
+        "p0215"
+      ]
+    },
+    {
+      "child": "p0222",
+      "type": "birth",
+      "parents": [
+        "p0214",
+        "p0215"
+      ]
+    },
+    {
+      "child": "p0223",
+      "type": "birth",
+      "parents": [
+        "p0200",
+        "p0202"
+      ]
+    },
+    {
+      "child": "p0225",
+      "type": "birth",
+      "parents": [
+        "p0223",
+        "p0224"
+      ]
+    },
+    {
+      "child": "p0226",
+      "type": "birth",
+      "parents": [
+        "p0223",
+        "p0224"
+      ]
+    },
+    {
+      "child": "p0227",
+      "type": "birth",
+      "parents": [
+        "p0223",
+        "p0224"
+      ]
+    },
+    {
+      "child": "p0228",
+      "type": "birth",
+      "parents": [
+        "p0200",
+        "p0202"
+      ]
+    },
+    {
+      "child": "p0230",
+      "type": "birth",
+      "parents": [
+        "p0228",
+        "p0229"
+      ]
+    },
+    {
+      "child": "p0231",
+      "type": "birth",
+      "parents": [
+        "p0228",
+        "p0229"
+      ]
+    },
+    {
+      "child": "p0232",
+      "type": "birth",
+      "parents": [
+        "p0200",
+        "p0202"
+      ]
+    },
+    {
+      "child": "p0233",
+      "type": "birth",
+      "parents": [
+        "p0232",
+        "p0245"
+      ]
+    },
+    {
+      "child": "p0234",
+      "type": "birth",
+      "parents": [
+        "p0232",
+        "p0245"
+      ]
+    },
+    {
+      "child": "p0235",
+      "type": "birth",
+      "parents": [
+        "p0200",
+        "p0202"
+      ]
+    },
+    {
+      "child": "p0237",
+      "type": "birth",
+      "parents": [
+        "p0235",
+        "p0236"
+      ]
+    },
+    {
+      "child": "p0238",
+      "type": "birth",
+      "parents": [
+        "p0200",
+        "p0202"
+      ]
+    },
+    {
+      "child": "p0240",
+      "type": "birth",
+      "parents": [
+        "p0238",
+        "p0239"
+      ]
+    },
+    {
+      "child": "p0241",
+      "type": "birth",
+      "parents": [
+        "p0200",
+        "p0202"
+      ]
+    },
+    {
+      "child": "p0250",
+      "type": "birth",
+      "parents": [
+        "p0012",
+        "p0013"
+      ]
+    },
+    {
+      "child": "p0252",
+      "type": "birth",
+      "parents": [
+        "p0250",
+        "p0251"
+      ]
+    },
+    {
+      "child": "p0254",
+      "type": "birth",
+      "parents": [
+        "p0252",
+        "p0253"
+      ]
+    },
+    {
+      "child": "p0255",
+      "type": "birth",
+      "parents": [
+        "p0252",
+        "p0253"
+      ]
+    },
+    {
+      "child": "p0256",
+      "type": "birth",
+      "parents": [
+        "p0252",
+        "p0253"
+      ]
+    },
+    {
+      "child": "p0257",
+      "type": "birth",
+      "parents": [
+        "p0252",
+        "p0253"
+      ]
+    },
+    {
+      "child": "p0258",
+      "type": "birth",
+      "parents": [
+        "p0252",
+        "p0253"
+      ]
+    },
+    {
+      "child": "p0259",
+      "type": "birth",
+      "parents": [
+        "p0250",
+        "p0251"
+      ]
+    },
+    {
+      "child": "p0260",
+      "type": "birth",
+      "parents": [
+        "p0250",
+        "p0251"
+      ]
+    },
+    {
+      "child": "p0261",
+      "type": "birth",
+      "parents": [
+        "p0250",
+        "p0251"
+      ]
+    },
+    {
+      "child": "p0263",
+      "type": "birth",
+      "parents": [
+        "p0261",
+        "p0262"
+      ]
+    },
+    {
+      "child": "p0264",
+      "type": "birth",
+      "parents": [
+        "p0261",
+        "p0262"
+      ]
+    },
+    {
+      "child": "p0265",
+      "type": "birth",
+      "parents": [
+        "p0261",
+        "p0262"
+      ]
+    },
+    {
+      "child": "p0266",
+      "type": "birth",
+      "parents": [
+        "p0261",
+        "p0262"
+      ]
+    },
+    {
+      "child": "p0267",
+      "type": "birth",
+      "parents": [
+        "p0250",
+        "p0251"
+      ]
+    },
+    {
+      "child": "p0268",
+      "type": "birth",
+      "parents": [
+        "p0250",
+        "p0251"
+      ]
+    },
+    {
+      "child": "p0270",
+      "type": "birth",
+      "parents": [
+        "p0268",
+        "p0269"
+      ]
+    },
+    {
+      "child": "p0271",
+      "type": "birth",
+      "parents": [
+        "p0268",
+        "p0269"
+      ]
+    },
+    {
+      "child": "p0272",
+      "type": "birth",
+      "parents": [
+        "p0250",
+        "p0251"
+      ]
+    },
+    {
+      "child": "p0274",
+      "type": "birth",
+      "parents": [
+        "p0272",
+        "p0273"
+      ]
+    },
+    {
+      "child": "p0275",
+      "type": "birth",
+      "parents": [
+        "p0272",
+        "p0273"
+      ]
+    },
+    {
+      "child": "p0276",
+      "type": "birth",
+      "parents": [
+        "p0250",
+        "p0251"
+      ]
+    },
+    {
+      "child": "p0278",
+      "type": "birth",
+      "parents": [
+        "p0276",
+        "p0277"
+      ]
+    },
+    {
+      "child": "p0279",
+      "type": "birth",
+      "parents": [
+        "p0276",
+        "p0277"
+      ]
+    },
+    {
+      "child": "p0280",
+      "type": "birth",
+      "parents": [
+        "p0250",
+        "p0251"
+      ]
+    },
+    {
+      "child": "p0296",
+      "type": "birth",
+      "parents": [
+        "p0012",
+        "p0013"
+      ]
+    },
+    {
+      "child": "p0298",
+      "type": "birth",
+      "parents": [
+        "p0296",
+        "p0297"
+      ]
+    },
+    {
+      "child": "p0299",
+      "type": "birth",
+      "parents": [
+        "p0296",
+        "p0297"
+      ]
+    },
+    {
+      "child": "p0300",
+      "type": "birth",
+      "parents": [
+        "p0296",
+        "p0297"
+      ]
+    },
+    {
+      "child": "p0301",
+      "type": "birth",
+      "parents": [
+        "p0296",
+        "p0297"
+      ]
+    },
+    {
+      "child": "p0302",
+      "type": "birth",
+      "parents": [
+        "p0296",
+        "p0297"
+      ]
+    },
+    {
+      "child": "p0303",
+      "type": "birth",
+      "parents": [
+        "p0012",
+        "p0013"
+      ]
+    },
+    {
+      "child": "p0304",
+      "type": "birth",
+      "parents": [
+        "p0012",
+        "p0013"
+      ]
+    },
+    {
+      "child": "p0305",
+      "type": "birth",
+      "parents": [
+        "p0304"
+      ]
+    },
+    {
+      "child": "p0309",
+      "type": "birth",
+      "parents": [
+        "p0305"
+      ]
+    },
+    {
+      "child": "p0311",
+      "type": "birth",
+      "parents": [
+        "p0309",
+        "p0310"
+      ]
+    },
+    {
+      "child": "p0312",
+      "type": "birth",
+      "parents": [
+        "p0309",
+        "p0310"
+      ]
+    },
+    {
+      "child": "p0314",
+      "type": "birth",
+      "parents": [
+        "p0305"
+      ]
+    },
+    {
+      "child": "p0315",
+      "type": "in_family",
+      "parents": [
+        "p0205",
+        "p0206"
+      ]
+    },
+    {
+      "child": "p0316",
+      "type": "birth",
+      "parents": [
+        "p0305"
+      ]
+    },
+    {
+      "child": "p0317",
+      "type": "birth",
+      "parents": [
+        "p0305"
+      ]
+    },
+    {
+      "child": "p0318",
+      "type": "birth",
+      "parents": [
+        "p0305"
+      ]
+    },
+    {
+      "child": "p0319",
+      "type": "birth",
+      "parents": [
+        "p0012",
+        "p0013"
+      ]
+    },
+    {
+      "child": "p0320",
+      "type": "birth",
+      "parents": [
+        "p0012",
+        "p0013"
+      ]
+    },
+    {
+      "child": "p0400",
+      "type": "birth",
+      "parents": [
+        "p0001",
+        "p0002"
+      ]
+    },
+    {
+      "child": "p0402",
+      "type": "birth",
+      "parents": [
+        "p0400",
+        "p0401"
+      ]
+    },
+    {
+      "child": "p0404",
+      "type": "birth",
+      "parents": [
+        "p0402",
+        "p0403"
+      ]
+    },
+    {
+      "child": "p0405",
+      "type": "birth",
+      "parents": [
+        "p0404"
+      ]
+    },
+    {
+      "child": "p0406",
+      "type": "birth",
+      "parents": [
+        "p0404"
+      ]
+    },
+    {
+      "child": "p0407",
+      "type": "birth",
+      "parents": [
+        "p0404"
+      ]
+    },
+    {
+      "child": "p0408",
+      "type": "birth",
+      "parents": [
+        "p0404"
+      ]
+    },
+    {
+      "child": "p0409",
+      "type": "birth",
+      "parents": [
+        "p0404"
+      ]
+    },
+    {
+      "child": "p0410",
+      "type": "birth",
+      "parents": [
+        "p0404"
+      ]
+    },
+    {
+      "child": "p0411",
+      "type": "birth",
+      "parents": [
+        "p0404"
+      ]
+    },
+    {
+      "child": "p0412",
+      "type": "birth",
+      "parents": [
+        "p0404"
+      ]
+    },
+    {
+      "child": "p0413",
+      "type": "birth",
+      "parents": [
+        "p0402",
+        "p0403"
+      ]
+    },
+    {
+      "child": "p0415",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0416",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0417",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0418",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0419",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0420",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0421",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0422",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0423",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0424",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0425",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0426",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0427",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0428",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0429",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0430",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0431",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0432",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0433",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0434",
+      "type": "birth",
+      "parents": [
+        "p0413",
+        "p0414"
+      ]
+    },
+    {
+      "child": "p0435",
+      "type": "birth",
+      "parents": [
+        "p0402",
+        "p0403"
+      ]
+    },
+    {
+      "child": "p0436",
+      "type": "birth",
+      "parents": [
+        "p0402",
+        "p0403"
+      ]
+    },
+    {
+      "child": "p0440",
+      "type": "birth",
+      "parents": [
+        "p0400",
+        "p0401"
+      ]
+    },
+    {
+      "child": "p0442",
+      "type": "birth",
+      "parents": [
+        "p0440",
+        "p0441"
+      ]
+    },
+    {
+      "child": "p0444",
+      "type": "birth",
+      "parents": [
+        "p0442",
+        "p0443"
+      ]
+    },
+    {
+      "child": "p0446",
+      "type": "birth",
+      "parents": [
+        "p0442",
+        "p0443"
+      ]
+    },
+    {
+      "child": "p0448",
+      "type": "birth",
+      "parents": [
+        "p0442",
+        "p0443"
+      ]
+    },
+    {
+      "child": "p0450",
+      "type": "birth",
+      "parents": [
+        "p0442",
+        "p0443"
+      ]
+    },
+    {
+      "child": "p0452",
+      "type": "birth",
+      "parents": [
+        "p0442",
+        "p0443"
+      ]
+    },
+    {
+      "child": "p0454",
+      "type": "birth",
+      "parents": [
+        "p0442",
+        "p0443"
+      ]
+    },
+    {
+      "child": "p0455",
+      "type": "birth",
+      "parents": [
+        "p0442",
+        "p0443"
+      ]
+    },
+    {
+      "child": "p0456",
+      "type": "birth",
+      "parents": [
+        "p0442",
+        "p0443"
+      ]
+    },
+    {
+      "child": "p0457",
+      "type": "birth",
+      "parents": [
+        "p0442",
+        "p0443"
+      ]
+    },
+    {
+      "child": "p0458",
+      "type": "birth",
+      "parents": [
+        "p0442",
+        "p0443"
+      ]
+    },
+    {
+      "child": "p0459",
+      "type": "birth",
+      "parents": [
+        "p0442",
+        "p0443"
+      ]
+    },
+    {
+      "child": "p0460",
+      "type": "birth",
+      "parents": [
+        "p0442",
+        "p0443"
+      ]
+    },
+    {
+      "child": "p0461",
+      "type": "birth",
+      "parents": [
+        "p0442",
+        "p0443"
+      ]
+    },
+    {
+      "child": "p0462",
+      "type": "birth",
+      "parents": [
+        "p0442",
+        "p0443"
+      ]
+    },
+    {
+      "child": "p0464",
+      "type": "birth",
+      "parents": [
+        "p0442",
+        "p0443"
+      ]
+    },
+    {
+      "child": "p0465",
+      "type": "birth",
+      "parents": [
+        "p0442",
+        "p0443"
+      ]
+    },
+    {
+      "child": "p0466",
+      "type": "birth",
+      "parents": [
+        "p0442",
+        "p0443"
+      ]
+    },
+    {
+      "child": "p0468",
+      "type": "birth",
+      "parents": [
+        "p0442",
+        "p0443"
+      ]
+    },
+    {
+      "child": "p0470",
+      "type": "birth",
+      "parents": [
+        "p0440",
+        "p0441"
+      ]
+    },
+    {
+      "child": "p0472",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0473",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0474",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0475",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0476",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0477",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0479",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0480",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0481",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0482",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0483",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0484",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0485",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0486",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0487",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0488",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0489",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0490",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0491",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0492",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0493",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0494",
+      "type": "birth",
+      "parents": [
+        "p0470",
+        "p0471"
+      ]
+    },
+    {
+      "child": "p0500",
+      "type": "birth",
+      "parents": [
+        "p0440",
+        "p0441"
+      ]
+    },
+    {
+      "child": "p0502",
+      "type": "birth",
+      "parents": [
+        "p0500",
+        "p0501"
+      ]
+    },
+    {
+      "child": "p0504",
+      "type": "birth",
+      "parents": [
+        "p0500",
+        "p0501"
+      ]
+    },
+    {
+      "child": "p0506",
+      "type": "birth",
+      "parents": [
+        "p0500",
+        "p0501"
+      ]
+    },
+    {
+      "child": "p0507",
+      "type": "birth",
+      "parents": [
+        "p0500",
+        "p0501"
+      ]
+    },
+    {
+      "child": "p0508",
+      "type": "birth",
+      "parents": [
+        "p0500",
+        "p0501"
+      ]
+    },
+    {
+      "child": "p0509",
+      "type": "birth",
+      "parents": [
+        "p0500",
+        "p0501"
+      ]
+    },
+    {
+      "child": "p0510",
+      "type": "birth",
+      "parents": [
+        "p0500",
+        "p0501"
+      ]
+    },
+    {
+      "child": "p0511",
+      "type": "birth",
+      "parents": [
+        "p0500",
+        "p0501"
+      ]
+    },
+    {
+      "child": "p0520",
+      "type": "birth",
+      "parents": [
+        "p0440",
+        "p0441"
+      ]
+    },
+    {
+      "child": "p0522",
+      "type": "birth",
+      "parents": [
+        "p0520",
+        "p0521"
+      ]
+    },
+    {
+      "child": "p0524",
+      "type": "birth",
+      "parents": [
+        "p0520",
+        "p0521"
+      ]
+    },
+    {
+      "child": "p0526",
+      "type": "birth",
+      "parents": [
+        "p0520",
+        "p0521"
+      ]
+    },
+    {
+      "child": "p0527",
+      "type": "birth",
+      "parents": [
+        "p0520",
+        "p0521"
+      ]
+    },
+    {
+      "child": "p0528",
+      "type": "birth",
+      "parents": [
+        "p0520",
+        "p0521"
+      ]
+    },
+    {
+      "child": "p0529",
+      "type": "birth",
+      "parents": [
+        "p0520",
+        "p0521"
+      ]
+    },
+    {
+      "child": "p0530",
+      "type": "birth",
+      "parents": [
+        "p0520",
+        "p0521"
+      ]
+    },
+    {
+      "child": "p0531",
+      "type": "birth",
+      "parents": [
+        "p0520",
+        "p0521"
+      ]
+    },
+    {
+      "child": "p0532",
+      "type": "birth",
+      "parents": [
+        "p0520",
+        "p0521"
+      ]
+    },
+    {
+      "child": "p0533",
+      "type": "birth",
+      "parents": [
+        "p0520",
+        "p0521"
+      ]
+    },
+    {
+      "child": "p0540",
+      "type": "birth",
+      "parents": [
+        "p0440",
+        "p0441"
+      ]
+    },
+    {
+      "child": "p0542",
+      "type": "birth",
+      "parents": [
+        "p0540",
+        "p0541"
+      ]
+    },
+    {
+      "child": "p0544",
+      "type": "birth",
+      "parents": [
+        "p0542",
+        "p0543"
+      ]
+    },
+    {
+      "child": "p0545",
+      "type": "birth",
+      "parents": [
+        "p0542",
+        "p0543"
+      ]
+    },
+    {
+      "child": "p0546",
+      "type": "birth",
+      "parents": [
+        "p0540",
+        "p0541"
+      ]
+    },
+    {
+      "child": "p0547",
+      "type": "birth",
+      "parents": [
+        "p0540",
+        "p0541"
+      ]
+    },
+    {
+      "child": "p0548",
+      "type": "birth",
+      "parents": [
+        "p0540",
+        "p0541"
+      ]
+    },
+    {
+      "child": "p0549",
+      "type": "birth",
+      "parents": [
+        "p0540",
+        "p0541"
+      ]
+    },
+    {
+      "child": "p0555",
+      "type": "birth",
+      "parents": [
+        "p0440",
+        "p0441"
+      ]
+    },
+    {
+      "child": "p0556",
+      "type": "birth",
+      "parents": [
+        "p0440",
+        "p0441"
+      ]
+    },
+    {
+      "child": "p0557",
+      "type": "birth",
+      "parents": [
+        "p0440",
+        "p0441"
+      ]
+    },
+    {
+      "child": "p0570",
+      "type": "birth",
+      "parents": [
+        "p0400",
+        "p0401"
+      ]
+    },
+    {
+      "child": "p0571",
+      "type": "birth",
+      "parents": [
+        "p0400",
+        "p0401"
+      ]
+    },
+    {
+      "child": "p0572",
+      "type": "birth",
+      "parents": [
+        "p0400",
+        "p0401"
+      ]
+    },
+    {
+      "child": "p0574",
+      "type": "birth",
+      "parents": [
+        "p0572",
+        "p0573"
+      ]
+    },
+    {
+      "child": "p0576",
+      "type": "birth",
+      "parents": [
+        "p0574",
+        "p0575"
+      ]
+    },
+    {
+      "child": "p0578",
+      "type": "birth",
+      "parents": [
+        "p0574",
+        "p0575"
+      ]
+    },
+    {
+      "child": "p0580",
+      "type": "birth",
+      "parents": [
+        "p0574",
+        "p0575"
+      ]
+    },
+    {
+      "child": "p0581",
+      "type": "birth",
+      "parents": [
+        "p0574",
+        "p0575"
+      ]
+    },
+    {
+      "child": "p0582",
+      "type": "birth",
+      "parents": [
+        "p0574",
+        "p0575"
+      ]
+    },
+    {
+      "child": "p0583",
+      "type": "birth",
+      "parents": [
+        "p0572",
+        "p0573"
+      ]
+    },
+    {
+      "child": "p0585",
+      "type": "birth",
+      "parents": [
+        "p0583",
+        "p0584"
+      ]
+    },
+    {
+      "child": "p0587",
+      "type": "birth",
+      "parents": [
+        "p0583",
+        "p0584"
+      ]
+    },
+    {
+      "child": "p0589",
+      "type": "birth",
+      "parents": [
+        "p0583",
+        "p0584"
+      ]
+    },
+    {
+      "child": "p0590",
+      "type": "birth",
+      "parents": [
+        "p0583",
+        "p0584"
+      ]
+    },
+    {
+      "child": "p0591",
+      "type": "birth",
+      "parents": [
+        "p0583",
+        "p0584"
+      ]
+    },
+    {
+      "child": "p0592",
+      "type": "birth",
+      "parents": [
+        "p0583",
+        "p0584"
+      ]
+    },
+    {
+      "child": "p0593",
+      "type": "birth",
+      "parents": [
+        "p0583",
+        "p0584"
+      ]
+    },
+    {
+      "child": "p0594",
+      "type": "birth",
+      "parents": [
+        "p0583",
+        "p0584"
+      ]
+    },
+    {
+      "child": "p0595",
+      "type": "birth",
+      "parents": [
+        "p0572",
+        "p0573"
+      ]
+    },
+    {
+      "child": "p0596",
+      "type": "birth",
+      "parents": [
+        "p0572",
+        "p0573"
+      ]
+    },
+    {
+      "child": "p0611",
+      "type": "birth",
+      "parents": [
+        "p0400",
+        "p0401"
+      ]
+    },
+    {
+      "child": "p0612",
+      "type": "birth",
+      "parents": [
+        "p0238",
+        "p0239"
+      ]
+    },
+    {
+      "child": "p0613",
+      "type": "birth",
+      "parents": [
+        "p0238",
+        "p0239"
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "pl-altara",
+      "name": "Altara"
+    },
+    {
+      "id": "pl-antarpada",
+      "name": "Antarpada"
+    },
+    {
+      "id": "pl-aska",
+      "name": "Aska"
+    },
+    {
+      "id": "pl-balangir",
+      "name": "Balangir"
+    },
+    {
+      "id": "pl-balipadar",
+      "name": "Balipadar"
+    },
+    {
+      "id": "pl-bargaon",
+      "name": "Bargaon"
+    },
+    {
+      "id": "pl-bargarh",
+      "name": "Bargarh"
+    },
+    {
+      "id": "pl-belaguntha",
+      "name": "Belaguntha"
+    },
+    {
+      "id": "pl-berhampur",
+      "name": "Berhampur"
+    },
+    {
+      "id": "pl-bhubaneswar",
+      "name": "Bhubaneswar"
+    },
+    {
+      "id": "pl-bhusandpur",
+      "name": "Bhusandpur"
+    },
+    {
+      "id": "pl-binika",
+      "name": "Binika"
+    },
+    {
+      "id": "pl-binika-balangir",
+      "name": "Binika, Balangir"
+    },
+    {
+      "id": "pl-brahman-padar",
+      "name": "Brahman Padar"
+    },
+    {
+      "id": "pl-brahmapur",
+      "name": "Brahmapur"
+    },
+    {
+      "id": "pl-burla",
+      "name": "Burla"
+    },
+    {
+      "id": "pl-chikiti",
+      "name": "Chikiti"
+    },
+    {
+      "id": "pl-chikitipentho",
+      "name": "Chikitipentho"
+    },
+    {
+      "id": "pl-digapahandi",
+      "name": "Digapahandi"
+    },
+    {
+      "id": "pl-gopalpur",
+      "name": "Gopalpur"
+    },
+    {
+      "id": "pl-hinjlicut",
+      "name": "Hinjlicut"
+    },
+    {
+      "id": "pl-hirakud",
+      "name": "Hirakud"
+    },
+    {
+      "id": "pl-jagannathpur",
+      "name": "Jagannathpur"
+    },
+    {
+      "id": "pl-khariaguda",
+      "name": "Khariaguda"
+    },
+    {
+      "id": "pl-madhyakhanda",
+      "name": "Madhyakhanda"
+    },
+    {
+      "id": "pl-manikapur",
+      "name": "Manikapur"
+    },
+    {
+      "id": "pl-nandighor",
+      "name": "Nandighor"
+    },
+    {
+      "id": "pl-narayanpur",
+      "name": "Narayanpur"
+    },
+    {
+      "id": "pl-pathara",
+      "name": "Pathara"
+    },
+    {
+      "id": "pl-patnagada",
+      "name": "Patnagada"
+    },
+    {
+      "id": "pl-patrapur",
+      "name": "Patrapur"
+    },
+    {
+      "id": "pl-phulbani",
+      "name": "Phulbani"
+    },
+    {
+      "id": "pl-rourkela",
+      "name": "Rourkela"
+    },
+    {
+      "id": "pl-seragada",
+      "name": "Seragada"
+    },
+    {
+      "id": "pl-surangi",
+      "name": "Surangi"
+    },
+    {
+      "id": "pl-tandipur",
+      "name": "Tandipur"
+    },
+    {
+      "id": "pl-tandipur-ganjam",
+      "name": "Tandipur, Ganjam"
+    },
+    {
+      "id": "pl-telengapadar",
+      "name": "Telengapadar"
+    },
+    {
+      "id": "pl-tikiri",
+      "name": "Tikiri"
+    },
+    {
+      "id": "pl-tikiri-rayagada",
+      "name": "Tikiri, Rayagada"
+    },
+    {
+      "id": "pl-tikrapara",
+      "name": "Tikrapara"
+    },
+    {
+      "id": "pl-titlagarh",
+      "name": "Titlagarh"
+    },
+    {
+      "id": "pl-turubudi",
+      "name": "Turubudi"
+    },
+    {
+      "id": "pl-yuba",
+      "name": "Yuba"
+    },
+    {
+      "id": "pl-m-aska",
+      "name": "m. Aska"
+    },
+    {
+      "id": "pl-m-balangir",
+      "name": "m. Balangir"
+    },
+    {
+      "id": "pl-m-banpur",
+      "name": "m. Banpur"
+    },
+    {
+      "id": "pl-m-bargarh",
+      "name": "m. Bargarh"
+    },
+    {
+      "id": "pl-m-baulajhuli",
+      "name": "m. Baulajhuli"
+    },
+    {
+      "id": "pl-m-berhampur",
+      "name": "m. Berhampur"
+    },
+    {
+      "id": "pl-m-bhanjanagar",
+      "name": "m. Bhanjanagar"
+    },
+    {
+      "id": "pl-m-bhubaneswar",
+      "name": "m. Bhubaneswar"
+    },
+    {
+      "id": "pl-m-chikiti",
+      "name": "m. Chikiti"
+    },
+    {
+      "id": "pl-m-chikitipentho",
+      "name": "m. Chikitipentho"
+    },
+    {
+      "id": "pl-m-dashpalla",
+      "name": "m. Dashpalla"
+    },
+    {
+      "id": "pl-m-digapahandi",
+      "name": "m. Digapahandi"
+    },
+    {
+      "id": "pl-m-gopalpur",
+      "name": "m. Gopalpur"
+    },
+    {
+      "id": "pl-m-haradamara",
+      "name": "m. Haradamara"
+    },
+    {
+      "id": "pl-m-hinjlicut",
+      "name": "m. Hinjlicut"
+    },
+    {
+      "id": "pl-m-jarada",
+      "name": "m. Jarada"
+    },
+    {
+      "id": "pl-m-khariaguda",
+      "name": "m. Khariaguda"
+    },
+    {
+      "id": "pl-m-kholi",
+      "name": "m. Kholi"
+    },
+    {
+      "id": "pl-m-manikapur",
+      "name": "m. Manikapur"
+    },
+    {
+      "id": "pl-m-manikapur-ap",
+      "name": "m. Manikapur, AP"
+    },
+    {
+      "id": "pl-m-nayagarh",
+      "name": "m. Nayagarh"
+    },
+    {
+      "id": "pl-m-odogaon",
+      "name": "m. Odogaon"
+    },
+    {
+      "id": "pl-m-padmanavpur",
+      "name": "m. Padmanavpur"
+    },
+    {
+      "id": "pl-m-patnagada",
+      "name": "m. Patnagada"
+    },
+    {
+      "id": "pl-m-patrapur",
+      "name": "m. Patrapur"
+    },
+    {
+      "id": "pl-m-puri",
+      "name": "m. Puri"
+    },
+    {
+      "id": "pl-m-sunabeda",
+      "name": "m. Sunabeda"
+    },
+    {
+      "id": "pl-m-tandipur",
+      "name": "m. Tandipur"
+    },
+    {
+      "id": "pl-m-tangi",
+      "name": "m. Tangi"
+    },
+    {
+      "id": "pl-m-tikiri",
+      "name": "m. Tikiri"
+    },
+    {
+      "id": "pl-m-yuba",
+      "name": "m. Yuba"
+    }
+  ]
+}
