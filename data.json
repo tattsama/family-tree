@@ -1,0 +1,2540 @@
+[
+  {
+    "i": 1,
+    "n": "Sri Rameya Subudhi",
+    "g": "M",
+    "late": true,
+    "loc": "Tandipur, Ganjam",
+    "note": "b. 19th century",
+    "s": 2
+  },
+  {
+    "i": 2,
+    "n": "Late Chandrama",
+    "g": "F",
+    "late": true,
+    "s": 1
+  },
+  {
+    "i": 10,
+    "n": "Late Jagannath Subudhi",
+    "g": "M",
+    "late": true,
+    "loc": "Tandipur",
+    "p": 1,
+    "m": 2,
+    "s": 11
+  },
+  {
+    "i": 11,
+    "n": "Late Sayama",
+    "g": "F",
+    "late": true,
+    "note": "Adopted Narayan Rao from Serankuda, Ganjam",
+    "s": 10
+  },
+  {
+    "i": 12,
+    "n": "Late Narayan Rao Subudhi",
+    "g": "M",
+    "late": true,
+    "loc": "Tandipur",
+    "note": "Adopted from Serankuda, Ganjam",
+    "p": 10,
+    "m": 11,
+    "s": 13
+  },
+  {
+    "i": 13,
+    "n": "Late Annapurna",
+    "g": "F",
+    "late": true,
+    "loc": "Patrapur",
+    "s": 12
+  },
+  {
+    "i": 20,
+    "n": "Late Lachhana Subudhi",
+    "g": "M",
+    "late": true,
+    "loc": "Patrapur",
+    "occ": "Grocery & Contracting",
+    "p": 12,
+    "m": 13,
+    "s": 21
+  },
+  {
+    "i": 21,
+    "n": "Sundariama",
+    "g": "F",
+    "loc": "Patrapur",
+    "s": 20
+  },
+  {
+    "i": 22,
+    "n": "Subarao",
+    "g": "M",
+    "loc": "Patrapur",
+    "occ": "Hotel, Rice/Flour Mill",
+    "p": 20,
+    "m": 21,
+    "s": 23
+  },
+  {
+    "i": 23,
+    "n": "Sabitri",
+    "g": "F",
+    "loc": "Narayanpur",
+    "s": 22
+  },
+  {
+    "i": 24,
+    "n": "Anadi",
+    "g": "M",
+    "loc": "Patrapur",
+    "occ": "Hardware/Cement/Paints",
+    "p": 22,
+    "m": 23,
+    "s": 25
+  },
+  {
+    "i": 25,
+    "n": "Mamata",
+    "g": "F",
+    "loc": "Balipadar",
+    "s": 24
+  },
+  {
+    "i": 26,
+    "n": "Asman",
+    "g": "M",
+    "p": 24,
+    "m": 25
+  },
+  {
+    "i": 27,
+    "n": "Niranjan",
+    "g": "M",
+    "edu": "B.A.",
+    "occ": "Building Materials, Konark Asbestos",
+    "p": 22,
+    "m": 23
+  },
+  {
+    "i": 28,
+    "n": "P. Chidananda",
+    "g": "M",
+    "edu": "B.Sc. Hons, PGDCSA",
+    "occ": "Computer Professional",
+    "note": "Compiled Our Family record, April 1994",
+    "p": 22,
+    "m": 23
+  },
+  {
+    "i": 29,
+    "n": "Annapurna",
+    "g": "F",
+    "edu": "+2 Arts",
+    "p": 22,
+    "m": 23
+  },
+  {
+    "i": 30,
+    "n": "Sakuntala",
+    "g": "F",
+    "loc": "m. Manikapur",
+    "p": 20,
+    "m": 21
+  },
+  {
+    "i": 31,
+    "n": "Droupadi",
+    "g": "F",
+    "loc": "m. Patrapur",
+    "p": 20,
+    "m": 21
+  },
+  {
+    "i": 32,
+    "n": "Tripati",
+    "g": "M",
+    "loc": "Patrapur",
+    "occ": "Medicine",
+    "p": 20,
+    "m": 21,
+    "s": 33
+  },
+  {
+    "i": 33,
+    "n": "Bharati",
+    "g": "F",
+    "loc": "Berhampur",
+    "occ": "Housewife, Ice Candy",
+    "s": 32
+  },
+  {
+    "i": 34,
+    "n": "Chittaranjan",
+    "g": "M",
+    "edu": "B.Pharm",
+    "occ": "Medicine",
+    "p": 32,
+    "m": 33
+  },
+  {
+    "i": 35,
+    "n": "Sunita",
+    "g": "F",
+    "loc": "m. Padmanavpur",
+    "p": 32,
+    "m": 33
+  },
+  {
+    "i": 36,
+    "n": "Janaki",
+    "g": "F",
+    "p": 32,
+    "m": 33
+  },
+  {
+    "i": 37,
+    "n": "Sachidanand",
+    "g": "M",
+    "loc": "Patrapur",
+    "occ": "V.L.W., Govt. Employee",
+    "p": 20,
+    "m": 21,
+    "s": 38
+  },
+  {
+    "i": 38,
+    "n": "Mala",
+    "g": "F",
+    "loc": "Tandipur",
+    "s": 37
+  },
+  {
+    "i": 39,
+    "n": "Dinabandhu",
+    "g": "M",
+    "edu": "+2 Arts",
+    "p": 37,
+    "m": 38
+  },
+  {
+    "i": 40,
+    "n": "Santosh",
+    "g": "M",
+    "p": 37,
+    "m": 38
+  },
+  {
+    "i": 41,
+    "n": "Suresh",
+    "g": "M",
+    "p": 37,
+    "m": 38
+  },
+  {
+    "i": 42,
+    "n": "Devaki",
+    "g": "F",
+    "p": 37,
+    "m": 38
+  },
+  {
+    "i": 43,
+    "n": "Late Kumari",
+    "g": "F",
+    "late": true,
+    "loc": "m. Patrapur",
+    "p": 20,
+    "m": 21
+  },
+  {
+    "i": 44,
+    "n": "Alekh",
+    "g": "M",
+    "loc": "Patrapur",
+    "occ": "Grocery",
+    "p": 20,
+    "m": 21,
+    "s": 45
+  },
+  {
+    "i": 45,
+    "n": "Bharati",
+    "g": "F",
+    "loc": "Chikitipentho",
+    "s": 44
+  },
+  {
+    "i": 46,
+    "n": "Divyajyoti",
+    "g": "M",
+    "p": 44,
+    "m": 45
+  },
+  {
+    "i": 47,
+    "n": "Mahima",
+    "g": "F",
+    "p": 44,
+    "m": 45
+  },
+  {
+    "i": 48,
+    "n": "Gayatri",
+    "g": "F",
+    "p": 44,
+    "m": 45
+  },
+  {
+    "i": 60,
+    "n": "Late Venketratna Subudhi",
+    "g": "M",
+    "late": true,
+    "loc": "Tandipur",
+    "p": 12,
+    "m": 13,
+    "s": 61
+  },
+  {
+    "i": 61,
+    "n": "Late Saraswati",
+    "g": "F",
+    "late": true,
+    "loc": "Jagannathpur",
+    "s": 60
+  },
+  {
+    "i": 62,
+    "n": "Narsinghulu",
+    "g": "M",
+    "loc": "Tikiri, Rayagada",
+    "p": 60,
+    "m": 61,
+    "s": 63
+  },
+  {
+    "i": 63,
+    "n": "Sabitri",
+    "g": "F",
+    "loc": "Manikapur",
+    "s": 62
+  },
+  {
+    "i": 64,
+    "n": "Sujata",
+    "g": "F",
+    "loc": "m. Tikiri",
+    "p": 62,
+    "m": 63
+  },
+  {
+    "i": 65,
+    "n": "Simanchal",
+    "g": "M",
+    "loc": "Tikiri",
+    "p": 62,
+    "m": 63
+  },
+  {
+    "i": 66,
+    "n": "Maheshari",
+    "g": "F",
+    "loc": "m. Tikiri",
+    "p": 62,
+    "m": 63
+  },
+  {
+    "i": 67,
+    "n": "Jagannath",
+    "g": "M",
+    "loc": "Tikiri",
+    "p": 62,
+    "m": 63
+  },
+  {
+    "i": 68,
+    "n": "Santosh",
+    "g": "M",
+    "p": 62,
+    "m": 63
+  },
+  {
+    "i": 69,
+    "n": "Renu",
+    "g": "F",
+    "p": 62,
+    "m": 63
+  },
+  {
+    "i": 70,
+    "n": "Sarada",
+    "g": "F",
+    "p": 62,
+    "m": 63
+  },
+  {
+    "i": 71,
+    "n": "Mamata",
+    "g": "F",
+    "p": 62,
+    "m": 63
+  },
+  {
+    "i": 72,
+    "n": "Jyoti",
+    "g": "F",
+    "loc": "m. Tandipur",
+    "p": 62,
+    "m": 63
+  },
+  {
+    "i": 73,
+    "n": "Sabitri",
+    "g": "F",
+    "loc": "m. Berhampur",
+    "p": 60,
+    "m": 61
+  },
+  {
+    "i": 74,
+    "n": "Dandasi",
+    "g": "M",
+    "loc": "Bhubaneswar",
+    "p": 60,
+    "m": 61,
+    "s": 75
+  },
+  {
+    "i": 75,
+    "n": "Bhanumati",
+    "g": "F",
+    "loc": "Surangi",
+    "s": 74
+  },
+  {
+    "i": 76,
+    "n": "Gobinda",
+    "g": "M",
+    "p": 74,
+    "m": 75
+  },
+  {
+    "i": 77,
+    "n": "Sunil",
+    "g": "M",
+    "p": 74,
+    "m": 75
+  },
+  {
+    "i": 78,
+    "n": "Mangama",
+    "g": "F",
+    "p": 74,
+    "m": 75
+  },
+  {
+    "i": 79,
+    "n": "Narayanrao",
+    "g": "M",
+    "p": 74,
+    "m": 75
+  },
+  {
+    "i": 80,
+    "n": "Kumari",
+    "g": "F",
+    "loc": "m. Haradamara",
+    "p": 60,
+    "m": 61
+  },
+  {
+    "i": 81,
+    "n": "Jagadamba",
+    "g": "F",
+    "loc": "m. Sunabeda",
+    "p": 60,
+    "m": 61
+  },
+  {
+    "i": 200,
+    "n": "Late Kamaraju Subudhi",
+    "g": "M",
+    "late": true,
+    "loc": "Tandipur",
+    "occ": "Business",
+    "p": 12,
+    "m": 13,
+    "spouses": [
+      201,
+      202
+    ]
+  },
+  {
+    "i": 201,
+    "n": "Late Kannama",
+    "g": "F",
+    "late": true,
+    "loc": "Patrapur",
+    "wifeLabel": "1st wife",
+    "s": 200
+  },
+  {
+    "i": 202,
+    "n": "Late Kantama",
+    "g": "F",
+    "late": true,
+    "loc": "Berhampur",
+    "wifeLabel": "2nd wife",
+    "s": 200
+  },
+  {
+    "i": 205,
+    "n": "P Bhaskar Rao Subudhi",
+    "g": "M",
+    "loc": "Bhubaneswar",
+    "edu": "M.E.",
+    "occ": "Grocery & Brick Industry",
+    "p": 200,
+    "m": 201,
+    "s": 206,
+    "relAge": {
+      "235": "older"
+    }
+  },
+  {
+    "i": 206,
+    "n": "Late Haima",
+    "g": "F",
+    "late": true,
+    "loc": "Patrapur",
+    "s": 205
+  },
+  {
+    "i": 207,
+    "n": "Tripati",
+    "g": "M",
+    "loc": "Bhubaneswar",
+    "edu": "I.A.",
+    "occ": "Grocery Door Supply",
+    "p": 205,
+    "m": 206,
+    "s": 208
+  },
+  {
+    "i": 208,
+    "n": "Bhagyalata",
+    "g": "F",
+    "loc": "Digapahandi",
+    "s": 207
+  },
+  {
+    "i": 209,
+    "n": "Bijaya Laxmi",
+    "g": "F",
+    "loc": "m. Digapahandi",
+    "p": 205,
+    "m": 206
+  },
+  {
+    "i": 210,
+    "n": "Babula",
+    "g": "M",
+    "edu": "+3 Arts",
+    "p": 205,
+    "m": 206
+  },
+  {
+    "i": 211,
+    "n": "Anjan",
+    "g": "M",
+    "note": "Unmarried as of 1994",
+    "p": 205,
+    "m": 206
+  },
+  {
+    "i": 213,
+    "n": "Kasturi",
+    "g": "F",
+    "loc": "m. Jarada",
+    "p": 200,
+    "m": 201
+  },
+  {
+    "i": 214,
+    "n": "Mohan",
+    "g": "M",
+    "loc": "Berhampur",
+    "edu": "B.A.",
+    "occ": "Baba Ketaki Masala",
+    "p": 200,
+    "m": 202,
+    "s": 215,
+    "relAge": {
+      "235": "older"
+    }
+  },
+  {
+    "i": 215,
+    "n": "Sarojini",
+    "g": "F",
+    "s": 214
+  },
+  {
+    "i": 216,
+    "n": "Dipti",
+    "g": "F",
+    "loc": "m. Chikiti",
+    "edu": "+2 Arts",
+    "p": 214,
+    "m": 215
+  },
+  {
+    "i": 217,
+    "n": "Trupti",
+    "g": "F",
+    "edu": "+3 Arts",
+    "p": 214,
+    "m": 215
+  },
+  {
+    "i": 218,
+    "n": "Prapti",
+    "g": "F",
+    "edu": "+2 Science",
+    "p": 214,
+    "m": 215
+  },
+  {
+    "i": 219,
+    "n": "Devendra",
+    "g": "M",
+    "p": 214,
+    "m": 215
+  },
+  {
+    "i": 220,
+    "n": "Arati",
+    "g": "F",
+    "p": 214,
+    "m": 215
+  },
+  {
+    "i": 221,
+    "n": "Lusi",
+    "g": "F",
+    "p": 214,
+    "m": 215
+  },
+  {
+    "i": 222,
+    "n": "Ramendra",
+    "g": "M",
+    "p": 214,
+    "m": 215
+  },
+  {
+    "i": 223,
+    "n": "Prakash",
+    "g": "M",
+    "loc": "Tandipur",
+    "edu": "B.A.",
+    "occ": "Grocery & Transport",
+    "p": 200,
+    "m": 202,
+    "s": 224,
+    "relAge": {
+      "235": "older"
+    }
+  },
+  {
+    "i": 224,
+    "n": "Kantama",
+    "g": "F",
+    "loc": "Tandipur",
+    "s": 223
+  },
+  {
+    "i": 225,
+    "n": "Sanjay",
+    "g": "M",
+    "edu": "Matric",
+    "occ": "Transport",
+    "p": 223,
+    "m": 224
+  },
+  {
+    "i": 226,
+    "n": "Anita",
+    "g": "F",
+    "edu": "Matric",
+    "p": 223,
+    "m": 224
+  },
+  {
+    "i": 227,
+    "n": "Sunita",
+    "g": "F",
+    "p": 223,
+    "m": 224
+  },
+  {
+    "i": 228,
+    "n": "Koti",
+    "g": "M",
+    "loc": "Berhampur",
+    "edu": "B.A., B.Ed.",
+    "occ": "Head Teacher, Govt. M.E. School",
+    "p": 200,
+    "m": 202,
+    "s": 229,
+    "relAge": {
+      "235": "older"
+    }
+  },
+  {
+    "i": 229,
+    "n": "Laxmikantama",
+    "g": "F",
+    "loc": "Berhampur",
+    "s": 228
+  },
+  {
+    "i": 230,
+    "n": "Nachiketa",
+    "g": "M",
+    "p": 228,
+    "m": 229
+  },
+  {
+    "i": 231,
+    "n": "Debajani",
+    "g": "F",
+    "p": 228,
+    "m": 229
+  },
+  {
+    "i": 232,
+    "n": "Chandini",
+    "g": "M",
+    "loc": "Berhampur",
+    "edu": "I.A.",
+    "occ": "Siva Masala / Jayaguru Curry Powder",
+    "p": 200,
+    "m": 202,
+    "s": 245,
+    "relAge": {
+      "235": "older"
+    }
+  },
+  {
+    "i": 245,
+    "n": "Gayatri",
+    "g": "F",
+    "loc": "Balangir",
+    "s": 232
+  },
+  {
+    "i": 233,
+    "n": "Vanashri",
+    "g": "F",
+    "edu": "De Paul School",
+    "p": 232,
+    "m": 245,
+    "aka": "Julie"
+  },
+  {
+    "i": 234,
+    "n": "Devajyoti",
+    "g": "M",
+    "edu": "De Paul School",
+    "p": 232,
+    "m": 245,
+    "aka": "Bicky"
+  },
+  {
+    "i": 235,
+    "n": "P Prasad Rao Subudhi",
+    "g": "M",
+    "loc": "Bhubaneswar",
+    "edu": "M.Sc.",
+    "occ": "Retd. DFO",
+    "p": 200,
+    "m": 202,
+    "s": 236,
+    "by": 1958
+  },
+  {
+    "i": 236,
+    "n": "Sabita",
+    "g": "F",
+    "loc": "Balipadar",
+    "edu": "I.A.",
+    "occ": "Housewife",
+    "s": 235
+  },
+  {
+    "i": 237,
+    "n": "Jaideep Subudhi",
+    "g": "M",
+    "loc": "Bhubaneswar",
+    "edu": "LL. M.",
+    "p": 235,
+    "m": 236,
+    "by": 1990,
+    "occ": "Advocate"
+  },
+  {
+    "i": 238,
+    "n": "P Krishna",
+    "g": "M",
+    "loc": "Berhampur",
+    "occ": "Konark Industries - Spices",
+    "p": 200,
+    "m": 202,
+    "s": 239,
+    "odia": "Dada (Odia)",
+    "relAge": {
+      "235": "younger"
+    },
+    "kt": {
+      "237": "Chinnanna (చిన్నాన్న)"
+    }
+  },
+  {
+    "i": 239,
+    "n": "Indira",
+    "g": "F",
+    "loc": "Berhampur",
+    "edu": "B.A., B.Ed.",
+    "s": 238
+  },
+  {
+    "i": 240,
+    "n": "Priyasa",
+    "g": "F",
+    "p": 238,
+    "m": 239
+  },
+  {
+    "i": 241,
+    "n": "Bhagyam",
+    "g": "F",
+    "loc": "m. Patrapur",
+    "p": 200,
+    "m": 202
+  },
+  {
+    "i": 250,
+    "n": "Sri Apana Subudhi",
+    "g": "M",
+    "loc": "Bhubaneswar",
+    "occ": "Hotel & Cycle Hospital",
+    "p": 12,
+    "m": 13,
+    "s": 251
+  },
+  {
+    "i": 251,
+    "n": "Late Ratnam",
+    "g": "F",
+    "late": true,
+    "loc": "Altara",
+    "s": 250
+  },
+  {
+    "i": 252,
+    "n": "Narasingulu",
+    "g": "M",
+    "loc": "Bhubaneswar",
+    "occ": "Govt./OSEB Employee",
+    "p": 250,
+    "m": 251,
+    "s": 253
+  },
+  {
+    "i": 253,
+    "n": "Kasturi",
+    "g": "F",
+    "loc": "Antarpada",
+    "s": 252
+  },
+  {
+    "i": 254,
+    "n": "Muna",
+    "g": "M",
+    "p": 252,
+    "m": 253
+  },
+  {
+    "i": 255,
+    "n": "Tuna",
+    "g": "M",
+    "p": 252,
+    "m": 253
+  },
+  {
+    "i": 256,
+    "n": "Kuna",
+    "g": "M",
+    "p": 252,
+    "m": 253
+  },
+  {
+    "i": 257,
+    "n": "Rina",
+    "g": "F",
+    "p": 252,
+    "m": 253
+  },
+  {
+    "i": 258,
+    "n": "Suresh",
+    "g": "M",
+    "p": 252,
+    "m": 253
+  },
+  {
+    "i": 259,
+    "n": "Saraswati",
+    "g": "F",
+    "loc": "m. Chikiti",
+    "p": 250,
+    "m": 251
+  },
+  {
+    "i": 260,
+    "n": "Kasturi",
+    "g": "F",
+    "loc": "m. Kholi",
+    "p": 250,
+    "m": 251
+  },
+  {
+    "i": 261,
+    "n": "Lokesh",
+    "g": "M",
+    "loc": "Bhubaneswar",
+    "occ": "Hotel",
+    "p": 250,
+    "m": 251,
+    "s": 262
+  },
+  {
+    "i": 262,
+    "n": "Saroj Kumari",
+    "g": "F",
+    "loc": "Gopalpur",
+    "s": 261
+  },
+  {
+    "i": 263,
+    "n": "Bijaya Laxmi",
+    "g": "F",
+    "p": 261,
+    "m": 262
+  },
+  {
+    "i": 264,
+    "n": "Ranjan",
+    "g": "M",
+    "p": 261,
+    "m": 262
+  },
+  {
+    "i": 265,
+    "n": "Santoshi",
+    "g": "F",
+    "p": 261,
+    "m": 262
+  },
+  {
+    "i": 266,
+    "n": "Sashita",
+    "g": "F",
+    "p": 261,
+    "m": 262
+  },
+  {
+    "i": 267,
+    "n": "Chandralekha",
+    "g": "F",
+    "loc": "m. Balangir",
+    "p": 250,
+    "m": 251
+  },
+  {
+    "i": 268,
+    "n": "Sankar",
+    "g": "M",
+    "loc": "Bhubaneswar",
+    "occ": "Grocery",
+    "p": 250,
+    "m": 251,
+    "s": 269
+  },
+  {
+    "i": 269,
+    "n": "Gita",
+    "g": "F",
+    "loc": "Chikiti",
+    "s": 268
+  },
+  {
+    "i": 270,
+    "n": "Sanjukta",
+    "g": "F",
+    "p": 268,
+    "m": 269
+  },
+  {
+    "i": 271,
+    "n": "Sudam",
+    "g": "M",
+    "p": 268,
+    "m": 269
+  },
+  {
+    "i": 272,
+    "n": "Prakash",
+    "g": "M",
+    "loc": "Bhubaneswar",
+    "occ": "Hotel",
+    "p": 250,
+    "m": 251,
+    "s": 273
+  },
+  {
+    "i": 273,
+    "n": "Hira Devi",
+    "g": "F",
+    "s": 272
+  },
+  {
+    "i": 274,
+    "n": "Rajesh",
+    "g": "M",
+    "p": 272,
+    "m": 273
+  },
+  {
+    "i": 275,
+    "n": "Rakesh",
+    "g": "M",
+    "p": 272,
+    "m": 273
+  },
+  {
+    "i": 276,
+    "n": "Ramarao",
+    "g": "M",
+    "loc": "Bhubaneswar",
+    "occ": "Cycle Hospital",
+    "p": 250,
+    "m": 251,
+    "s": 277
+  },
+  {
+    "i": 277,
+    "n": "Susuma",
+    "g": "F",
+    "loc": "Seragada",
+    "s": 276
+  },
+  {
+    "i": 278,
+    "n": "Rajshekar",
+    "g": "M",
+    "p": 276,
+    "m": 277
+  },
+  {
+    "i": 279,
+    "n": "Resma (Rasmi)",
+    "g": "F",
+    "p": 276,
+    "m": 277
+  },
+  {
+    "i": 280,
+    "n": "Lingaraj",
+    "g": "M",
+    "loc": "Bhubaneswar",
+    "occ": "Vehicle Spare Parts",
+    "p": 250,
+    "m": 251,
+    "s": 281
+  },
+  {
+    "i": 281,
+    "n": "Roja Kumari",
+    "g": "F",
+    "s": 280
+  },
+  {
+    "i": 296,
+    "n": "Sri Sriramulu Subudhi",
+    "g": "M",
+    "loc": "Patrapur",
+    "occ": "Ayurvedic Clinic",
+    "p": 12,
+    "m": 13,
+    "s": 297
+  },
+  {
+    "i": 297,
+    "n": "Sakuntala",
+    "g": "F",
+    "loc": "Turubudi",
+    "s": 296
+  },
+  {
+    "i": 298,
+    "n": "Bharati",
+    "g": "F",
+    "loc": "Patrapur",
+    "p": 296,
+    "m": 297
+  },
+  {
+    "i": 299,
+    "n": "Gita",
+    "g": "F",
+    "loc": "m. Bhanjanagar",
+    "p": 296,
+    "m": 297
+  },
+  {
+    "i": 300,
+    "n": "Devendra",
+    "g": "M",
+    "loc": "Patrapur",
+    "occ": "Stationery & Pan",
+    "p": 296,
+    "m": 297
+  },
+  {
+    "i": 301,
+    "n": "Surendra",
+    "g": "M",
+    "loc": "Patrapur",
+    "occ": "Stationery & Pan",
+    "p": 296,
+    "m": 297
+  },
+  {
+    "i": 302,
+    "n": "Puspanjali",
+    "g": "F",
+    "loc": "m. Baulajhuli",
+    "p": 296,
+    "m": 297
+  },
+  {
+    "i": 303,
+    "n": "Late Kannama",
+    "g": "F",
+    "late": true,
+    "loc": "m. Manikapur, AP",
+    "p": 12,
+    "m": 13
+  },
+  {
+    "i": 304,
+    "n": "Late Santama (Patamu Santamu)",
+    "g": "F",
+    "late": true,
+    "loc": "m. Chikitipentho",
+    "p": 12,
+    "m": 13
+  },
+  {
+    "i": 305,
+    "n": "Late P Kureshu (Patamu Kureshu Subudhi)",
+    "g": "M",
+    "late": true,
+    "p": 304
+  },
+  {
+    "i": 309,
+    "n": "P Ramarao",
+    "g": "M",
+    "p": 305,
+    "s": 310,
+    "kt": {
+      "237": "Bawa (elder)"
+    },
+    "relAge": {
+      "237": "older"
+    }
+  },
+  {
+    "i": 310,
+    "n": "P Gitanjali",
+    "g": "F",
+    "s": 309,
+    "kt": {
+      "237": "Akka (elder)"
+    },
+    "relAge": {
+      "237": "older"
+    }
+  },
+  {
+    "i": 311,
+    "n": "Prithviraj",
+    "g": "M",
+    "by": 1989,
+    "p": 309,
+    "m": 310
+  },
+  {
+    "i": 312,
+    "n": "Chandragupta",
+    "g": "M",
+    "by": 1996,
+    "p": 309,
+    "m": 310
+  },
+  {
+    "i": 314,
+    "n": "P Nageswar",
+    "g": "M",
+    "p": 305,
+    "s": 315,
+    "relAge": {
+      "237": "older"
+    }
+  },
+  {
+    "i": 315,
+    "n": "Babita",
+    "g": "F",
+    "edu": "+3 Arts",
+    "bp": 205,
+    "bm": 206,
+    "s": 314,
+    "aka": "Bobby",
+    "kt": {
+      "237": "Akka (elder)"
+    },
+    "relAge": {
+      "237": "older"
+    }
+  },
+  {
+    "i": 316,
+    "n": "Late P Tejeswar Rao",
+    "g": "M",
+    "late": true,
+    "p": 305
+  },
+  {
+    "i": 317,
+    "n": "N Bhanumati",
+    "g": "F",
+    "p": 305
+  },
+  {
+    "i": 318,
+    "n": "E Kuni",
+    "g": "F",
+    "p": 305
+  },
+  {
+    "i": 319,
+    "n": "Late Sridevi",
+    "g": "F",
+    "late": true,
+    "loc": "m. Balangir",
+    "p": 12,
+    "m": 13
+  },
+  {
+    "i": 320,
+    "n": "Late Kantama",
+    "g": "F",
+    "late": true,
+    "loc": "m. Khariaguda",
+    "p": 12,
+    "m": 13
+  },
+  {
+    "i": 400,
+    "n": "Late Bharat Subudhi",
+    "g": "M",
+    "late": true,
+    "loc": "Binika, Balangir",
+    "p": 1,
+    "m": 2,
+    "s": 401
+  },
+  {
+    "i": 401,
+    "n": "Late Gunu",
+    "g": "F",
+    "late": true,
+    "s": 400
+  },
+  {
+    "i": 402,
+    "n": "Late Balakrishna Subudhi",
+    "g": "M",
+    "late": true,
+    "loc": "Binika",
+    "p": 400,
+    "m": 401,
+    "s": 403
+  },
+  {
+    "i": 403,
+    "n": "Late Pata Devi",
+    "g": "F",
+    "late": true,
+    "loc": "Bhusandpur",
+    "s": 402
+  },
+  {
+    "i": 404,
+    "n": "Late Chandramani",
+    "g": "M",
+    "late": true,
+    "loc": "Bargarh",
+    "p": 402,
+    "m": 403
+  },
+  {
+    "i": 405,
+    "n": "Bhubaneswar",
+    "g": "M",
+    "p": 404
+  },
+  {
+    "i": 406,
+    "n": "Rameswar",
+    "g": "M",
+    "p": 404
+  },
+  {
+    "i": 407,
+    "n": "Satyabadi",
+    "g": "M",
+    "p": 404
+  },
+  {
+    "i": 408,
+    "n": "Narendra",
+    "g": "M",
+    "p": 404
+  },
+  {
+    "i": 409,
+    "n": "Rabindra",
+    "g": "M",
+    "p": 404
+  },
+  {
+    "i": 410,
+    "n": "Binodini",
+    "g": "F",
+    "loc": "m. Patnagada",
+    "p": 404
+  },
+  {
+    "i": 411,
+    "n": "Sakuntala",
+    "g": "F",
+    "p": 404
+  },
+  {
+    "i": 412,
+    "n": "Kumudini",
+    "g": "F",
+    "loc": "m. Bargarh",
+    "p": 404
+  },
+  {
+    "i": 413,
+    "n": "Late Nilakantha",
+    "g": "M",
+    "late": true,
+    "loc": "Binika",
+    "p": 402,
+    "m": 403,
+    "s": 414
+  },
+  {
+    "i": 414,
+    "n": "Santama",
+    "g": "F",
+    "loc": "Patnagada",
+    "s": 413
+  },
+  {
+    "i": 415,
+    "n": "Kedar",
+    "g": "M",
+    "p": 413,
+    "m": 414
+  },
+  {
+    "i": 416,
+    "n": "Bikas",
+    "g": "M",
+    "p": 413,
+    "m": 414
+  },
+  {
+    "i": 417,
+    "n": "Saroj",
+    "g": "M",
+    "p": 413,
+    "m": 414
+  },
+  {
+    "i": 418,
+    "n": "Prakash",
+    "g": "M",
+    "loc": "Binika",
+    "p": 413,
+    "m": 414
+  },
+  {
+    "i": 419,
+    "n": "Prasann",
+    "g": "M",
+    "loc": "Binika",
+    "p": 413,
+    "m": 414
+  },
+  {
+    "i": 420,
+    "n": "Kishor",
+    "g": "M",
+    "loc": "Belaguntha",
+    "p": 413,
+    "m": 414
+  },
+  {
+    "i": 421,
+    "n": "Sumita",
+    "g": "F",
+    "p": 413,
+    "m": 414
+  },
+  {
+    "i": 422,
+    "n": "Usha Rani",
+    "g": "F",
+    "loc": "Bargarh",
+    "p": 413,
+    "m": 414
+  },
+  {
+    "i": 423,
+    "n": "Nandita",
+    "g": "F",
+    "p": 413,
+    "m": 414
+  },
+  {
+    "i": 424,
+    "n": "Suchitra",
+    "g": "F",
+    "p": 413,
+    "m": 414
+  },
+  {
+    "i": 425,
+    "n": "Arati",
+    "g": "F",
+    "p": 413,
+    "m": 414
+  },
+  {
+    "i": 426,
+    "n": "Asutosh",
+    "g": "M",
+    "p": 413,
+    "m": 414,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 427,
+    "n": "Goutam",
+    "g": "M",
+    "p": 413,
+    "m": 414,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 428,
+    "n": "Uttam",
+    "g": "M",
+    "p": 413,
+    "m": 414,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 429,
+    "n": "Mitu",
+    "g": "M",
+    "p": 413,
+    "m": 414,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 430,
+    "n": "Manini",
+    "g": "F",
+    "p": 413,
+    "m": 414,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 431,
+    "n": "Devasish",
+    "g": "M",
+    "p": 413,
+    "m": 414,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 432,
+    "n": "Mantu",
+    "g": "M",
+    "p": 413,
+    "m": 414,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 433,
+    "n": "Jhilli",
+    "g": "F",
+    "p": 413,
+    "m": 414,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 434,
+    "n": "Namita",
+    "g": "F",
+    "p": 413,
+    "m": 414,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 435,
+    "n": "Late Kundan",
+    "g": "F",
+    "late": true,
+    "loc": "m. Patnagada",
+    "p": 402,
+    "m": 403
+  },
+  {
+    "i": 436,
+    "n": "Late Hira Devi",
+    "g": "F",
+    "late": true,
+    "loc": "m. Patnagada",
+    "p": 402,
+    "m": 403
+  },
+  {
+    "i": 440,
+    "n": "Late Aparti Subudhi",
+    "g": "M",
+    "late": true,
+    "loc": "Binika",
+    "p": 400,
+    "m": 401,
+    "s": 441
+  },
+  {
+    "i": 441,
+    "n": "Late Gunama",
+    "g": "F",
+    "late": true,
+    "loc": "Patnagada",
+    "s": 440
+  },
+  {
+    "i": 442,
+    "n": "Late Bhagirathi",
+    "g": "M",
+    "late": true,
+    "loc": "Binika",
+    "p": 440,
+    "m": 441,
+    "s": 443
+  },
+  {
+    "i": 443,
+    "n": "Late Kamal Devi",
+    "g": "F",
+    "late": true,
+    "loc": "Patnagada",
+    "s": 442
+  },
+  {
+    "i": 444,
+    "n": "Sasi Bhusan",
+    "g": "M",
+    "loc": "Binika",
+    "p": 442,
+    "m": 443,
+    "s": 445
+  },
+  {
+    "i": 445,
+    "n": "Rukkumini",
+    "g": "F",
+    "loc": "Patnagada",
+    "s": 444
+  },
+  {
+    "i": 446,
+    "n": "Sundar Murty",
+    "g": "M",
+    "loc": "Binika",
+    "p": 442,
+    "m": 443,
+    "s": 447
+  },
+  {
+    "i": 447,
+    "n": "Sarojini",
+    "g": "F",
+    "loc": "Patnagada",
+    "s": 446
+  },
+  {
+    "i": 448,
+    "n": "Biranchi",
+    "g": "M",
+    "loc": "Binika",
+    "p": 442,
+    "m": 443,
+    "s": 449
+  },
+  {
+    "i": 449,
+    "n": "Saraswati",
+    "g": "F",
+    "loc": "Brahman Padar",
+    "s": 448
+  },
+  {
+    "i": 450,
+    "n": "Umesh",
+    "g": "M",
+    "loc": "Binika",
+    "p": 442,
+    "m": 443,
+    "s": 451
+  },
+  {
+    "i": 451,
+    "n": "Jayanti",
+    "g": "F",
+    "loc": "Pathara",
+    "s": 450
+  },
+  {
+    "i": 452,
+    "n": "Gouri",
+    "g": "M",
+    "loc": "Binika",
+    "p": 442,
+    "m": 443,
+    "s": 453
+  },
+  {
+    "i": 453,
+    "n": "Rupa",
+    "g": "F",
+    "loc": "Hinjlicut",
+    "s": 452
+  },
+  {
+    "i": 454,
+    "n": "Indira",
+    "g": "F",
+    "loc": "m. Patnagada",
+    "p": 442,
+    "m": 443
+  },
+  {
+    "i": 455,
+    "n": "Snehalata",
+    "g": "F",
+    "p": 442,
+    "m": 443
+  },
+  {
+    "i": 456,
+    "n": "Bikash",
+    "g": "M",
+    "p": 442,
+    "m": 443,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 457,
+    "n": "Rajesh",
+    "g": "M",
+    "p": 442,
+    "m": 443,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 458,
+    "n": "Arun",
+    "g": "M",
+    "p": 442,
+    "m": 443,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 459,
+    "n": "Jayanta",
+    "g": "M",
+    "p": 442,
+    "m": 443,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 460,
+    "n": "Alaka",
+    "g": "F",
+    "p": 442,
+    "m": 443,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 461,
+    "n": "Anita",
+    "g": "F",
+    "p": 442,
+    "m": 443,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 462,
+    "n": "Manmohan",
+    "g": "M",
+    "p": 442,
+    "m": 443,
+    "s": 463,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 463,
+    "n": "Gita",
+    "g": "F",
+    "loc": "Hirakud",
+    "s": 462
+  },
+  {
+    "i": 464,
+    "n": "Tumi/Tuni",
+    "g": "F",
+    "p": 442,
+    "m": 443,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 465,
+    "n": "Manasi",
+    "g": "F",
+    "p": 442,
+    "m": 443,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 466,
+    "n": "Umakanta",
+    "g": "M",
+    "p": 442,
+    "m": 443,
+    "s": 467,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 467,
+    "n": "Kalyani",
+    "g": "F",
+    "loc": "Telengapadar",
+    "s": 466
+  },
+  {
+    "i": 468,
+    "n": "Manoj",
+    "g": "M",
+    "p": 442,
+    "m": 443,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 470,
+    "n": "Late Haribandhu",
+    "g": "M",
+    "late": true,
+    "loc": "Binika",
+    "p": 440,
+    "m": 441,
+    "s": 471
+  },
+  {
+    "i": 471,
+    "n": "Late Kantama",
+    "g": "F",
+    "late": true,
+    "loc": "Patnagada",
+    "s": 470
+  },
+  {
+    "i": 472,
+    "n": "Nabkishor (Nandakishore)",
+    "g": "M",
+    "loc": "Binika",
+    "p": 470,
+    "m": 471
+  },
+  {
+    "i": 473,
+    "n": "Upendra",
+    "g": "M",
+    "loc": "Binika",
+    "p": 470,
+    "m": 471
+  },
+  {
+    "i": 474,
+    "n": "Godabari",
+    "g": "M",
+    "p": 470,
+    "m": 471
+  },
+  {
+    "i": 475,
+    "n": "Soumitri",
+    "g": "M",
+    "p": 470,
+    "m": 471
+  },
+  {
+    "i": 476,
+    "n": "Ranjan",
+    "g": "M",
+    "p": 470,
+    "m": 471
+  },
+  {
+    "i": 477,
+    "n": "Ashmini",
+    "g": "M",
+    "p": 470,
+    "m": 471,
+    "s": 478
+  },
+  {
+    "i": 478,
+    "n": "Padma",
+    "g": "F",
+    "loc": "Berhampur",
+    "s": 477
+  },
+  {
+    "i": 479,
+    "n": "Purnamasi",
+    "g": "F",
+    "p": 470,
+    "m": 471
+  },
+  {
+    "i": 480,
+    "n": "Sarojini",
+    "g": "F",
+    "loc": "Burla",
+    "p": 470,
+    "m": 471
+  },
+  {
+    "i": 481,
+    "n": "Baijayanti",
+    "g": "F",
+    "loc": "Belaguntha",
+    "p": 470,
+    "m": 471
+  },
+  {
+    "i": 482,
+    "n": "Panchali",
+    "g": "F",
+    "p": 470,
+    "m": 471
+  },
+  {
+    "i": 483,
+    "n": "Binodini",
+    "g": "F",
+    "p": 470,
+    "m": 471
+  },
+  {
+    "i": 484,
+    "n": "Sanjukta",
+    "g": "F",
+    "p": 470,
+    "m": 471
+  },
+  {
+    "i": 485,
+    "n": "Girija",
+    "g": "F",
+    "p": 470,
+    "m": 471
+  },
+  {
+    "i": 486,
+    "n": "Kunu",
+    "g": "M",
+    "p": 470,
+    "m": 471,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 487,
+    "n": "Golden",
+    "g": "M",
+    "p": 470,
+    "m": 471,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 488,
+    "n": "Mithun",
+    "g": "M",
+    "p": 470,
+    "m": 471,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 489,
+    "n": "Shopna",
+    "g": "F",
+    "p": 470,
+    "m": 471,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 490,
+    "n": "Sarita",
+    "g": "F",
+    "p": 470,
+    "m": 471,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 491,
+    "n": "Sandhya",
+    "g": "F",
+    "p": 470,
+    "m": 471,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 492,
+    "n": "Dilip",
+    "g": "M",
+    "p": 470,
+    "m": 471,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 493,
+    "n": "Dipak",
+    "g": "M",
+    "p": 470,
+    "m": 471,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 494,
+    "n": "Mina",
+    "g": "F",
+    "p": 470,
+    "m": 471,
+    "note": "Grandchild on 1994 chart"
+  },
+  {
+    "i": 500,
+    "n": "Sri Dinabandhu",
+    "g": "M",
+    "loc": "Binika",
+    "p": 440,
+    "m": 441,
+    "s": 501
+  },
+  {
+    "i": 501,
+    "n": "Moti",
+    "g": "F",
+    "loc": "Titlagarh",
+    "s": 500
+  },
+  {
+    "i": 502,
+    "n": "Kishore",
+    "g": "M",
+    "loc": "Binika",
+    "p": 500,
+    "m": 501,
+    "s": 503
+  },
+  {
+    "i": 503,
+    "n": "Sailabala",
+    "g": "F",
+    "loc": "Nandighor",
+    "s": 502
+  },
+  {
+    "i": 504,
+    "n": "Basant Kumar",
+    "g": "M",
+    "loc": "Binika",
+    "p": 500,
+    "m": 501,
+    "s": 505
+  },
+  {
+    "i": 505,
+    "n": "Sumati",
+    "g": "F",
+    "loc": "Tikrapara",
+    "s": 504
+  },
+  {
+    "i": 506,
+    "n": "Manjari",
+    "g": "F",
+    "loc": "m. Gopalpur",
+    "p": 500,
+    "m": 501
+  },
+  {
+    "i": 507,
+    "n": "Kanehya",
+    "g": "M",
+    "p": 500,
+    "m": 501,
+    "note": "Grandchild under Kishore & Basant Kumar"
+  },
+  {
+    "i": 508,
+    "n": "Rekha",
+    "g": "F",
+    "p": 500,
+    "m": 501,
+    "note": "Grandchild under Kishore & Basant Kumar"
+  },
+  {
+    "i": 509,
+    "n": "Niki",
+    "g": "F",
+    "p": 500,
+    "m": 501,
+    "note": "Grandchild under Kishore & Basant Kumar"
+  },
+  {
+    "i": 510,
+    "n": "Siken",
+    "g": "M",
+    "p": 500,
+    "m": 501,
+    "note": "Grandchild under Kishore & Basant Kumar"
+  },
+  {
+    "i": 511,
+    "n": "Krishna",
+    "g": "M",
+    "p": 500,
+    "m": 501,
+    "note": "Grandchild under Kishore & Basant Kumar"
+  },
+  {
+    "i": 520,
+    "n": "Late Krupasindhu",
+    "g": "M",
+    "late": true,
+    "loc": "Binika",
+    "p": 440,
+    "m": 441,
+    "s": 521
+  },
+  {
+    "i": 521,
+    "n": "Betikhai",
+    "g": "F",
+    "loc": "Patnagada",
+    "s": 520
+  },
+  {
+    "i": 522,
+    "n": "Suresh",
+    "g": "M",
+    "loc": "Binika",
+    "p": 520,
+    "m": 521,
+    "s": 523
+  },
+  {
+    "i": 523,
+    "n": "Kaanehya",
+    "g": "F",
+    "loc": "Brahman Padar",
+    "s": 522
+  },
+  {
+    "i": 524,
+    "n": "Prasant",
+    "g": "M",
+    "loc": "Binika",
+    "p": 520,
+    "m": 521,
+    "s": 525
+  },
+  {
+    "i": 525,
+    "n": "Pooja",
+    "g": "F",
+    "loc": "Aska",
+    "s": 524
+  },
+  {
+    "i": 526,
+    "n": "Sawan (Sahan)",
+    "g": "M",
+    "p": 520,
+    "m": 521,
+    "note": "Grandchild under Suresh & Prasant"
+  },
+  {
+    "i": 527,
+    "n": "Sini",
+    "g": "F",
+    "p": 520,
+    "m": 521,
+    "note": "Grandchild under Suresh & Prasant"
+  },
+  {
+    "i": 528,
+    "n": "Kanchan",
+    "g": "F",
+    "loc": "m. Aska",
+    "p": 520,
+    "m": 521
+  },
+  {
+    "i": 529,
+    "n": "Sulochana",
+    "g": "F",
+    "loc": "m. Banpur",
+    "p": 520,
+    "m": 521
+  },
+  {
+    "i": 530,
+    "n": "Satyabhama",
+    "g": "F",
+    "loc": "m. Bhubaneswar",
+    "p": 520,
+    "m": 521
+  },
+  {
+    "i": 531,
+    "n": "Sabita",
+    "g": "F",
+    "loc": "m. Banpur",
+    "p": 520,
+    "m": 521
+  },
+  {
+    "i": 532,
+    "n": "Pramila",
+    "g": "F",
+    "loc": "m. Tangi",
+    "p": 520,
+    "m": 521
+  },
+  {
+    "i": 533,
+    "n": "Soudamini",
+    "g": "F",
+    "p": 520,
+    "m": 521
+  },
+  {
+    "i": 540,
+    "n": "Sri Mrutanjaya",
+    "g": "M",
+    "loc": "Binika",
+    "p": 440,
+    "m": 441,
+    "s": 541
+  },
+  {
+    "i": 541,
+    "n": "Kantama",
+    "g": "F",
+    "loc": "Madhyakhanda",
+    "s": 540
+  },
+  {
+    "i": 542,
+    "n": "Janardan",
+    "g": "M",
+    "loc": "Binika",
+    "p": 540,
+    "m": 541,
+    "s": 543
+  },
+  {
+    "i": 543,
+    "n": "Sabita",
+    "g": "F",
+    "loc": "Aska",
+    "s": 542
+  },
+  {
+    "i": 544,
+    "n": "Sonu",
+    "g": "M",
+    "p": 542,
+    "m": 543
+  },
+  {
+    "i": 545,
+    "n": "Banti",
+    "g": "M",
+    "p": 542,
+    "m": 543
+  },
+  {
+    "i": 546,
+    "n": "Tilotoma",
+    "g": "F",
+    "loc": "m. Nayagarh",
+    "p": 540,
+    "m": 541
+  },
+  {
+    "i": 547,
+    "n": "Kalyani",
+    "g": "F",
+    "loc": "m. Bargarh",
+    "p": 540,
+    "m": 541
+  },
+  {
+    "i": 548,
+    "n": "Brindabati",
+    "g": "F",
+    "loc": "m. Hinjlicut",
+    "p": 540,
+    "m": 541
+  },
+  {
+    "i": 549,
+    "n": "Basanti",
+    "g": "F",
+    "loc": "m. Odogaon",
+    "p": 540,
+    "m": 541
+  },
+  {
+    "i": 555,
+    "n": "Radhamani",
+    "g": "F",
+    "loc": "m. Patnagada",
+    "p": 440,
+    "m": 441
+  },
+  {
+    "i": 556,
+    "n": "Annapurna",
+    "g": "F",
+    "loc": "m. Patnagada",
+    "p": 440,
+    "m": 441
+  },
+  {
+    "i": 557,
+    "n": "Late Padmabati",
+    "g": "F",
+    "late": true,
+    "loc": "m. Patrapur",
+    "p": 440,
+    "m": 441
+  },
+  {
+    "i": 570,
+    "n": "Late Rengaya Subudhi",
+    "g": "M",
+    "late": true,
+    "loc": "Binika",
+    "p": 400,
+    "m": 401
+  },
+  {
+    "i": 571,
+    "n": "Late Vimaya Subudhi",
+    "g": "M",
+    "late": true,
+    "loc": "Binika",
+    "p": 400,
+    "m": 401
+  },
+  {
+    "i": 572,
+    "n": "Late Narsu Subudhi",
+    "g": "M",
+    "late": true,
+    "loc": "Binika",
+    "p": 400,
+    "m": 401,
+    "s": 573
+  },
+  {
+    "i": 573,
+    "n": "Late Ajji",
+    "g": "F",
+    "late": true,
+    "loc": "Yuba",
+    "s": 572
+  },
+  {
+    "i": 574,
+    "n": "Sri Somanath",
+    "g": "M",
+    "loc": "Binika",
+    "p": 572,
+    "m": 573,
+    "s": 575
+  },
+  {
+    "i": 575,
+    "n": "Kameswari",
+    "g": "F",
+    "loc": "Bargaon",
+    "s": 574
+  },
+  {
+    "i": 576,
+    "n": "Birendra",
+    "g": "M",
+    "loc": "Binika",
+    "p": 574,
+    "m": 575,
+    "s": 577
+  },
+  {
+    "i": 577,
+    "n": "Kasturi",
+    "g": "F",
+    "loc": "Rourkela",
+    "s": 576
+  },
+  {
+    "i": 578,
+    "n": "Devanand",
+    "g": "M",
+    "loc": "Binika",
+    "p": 574,
+    "m": 575,
+    "s": 579
+  },
+  {
+    "i": 579,
+    "n": "Tuni",
+    "g": "F",
+    "loc": "Phulbani",
+    "s": 578
+  },
+  {
+    "i": 580,
+    "n": "Sanjiv",
+    "g": "M",
+    "loc": "Binika",
+    "p": 574,
+    "m": 575
+  },
+  {
+    "i": 581,
+    "n": "Jagyaseni",
+    "g": "F",
+    "loc": "m. Yuba",
+    "p": 574,
+    "m": 575
+  },
+  {
+    "i": 582,
+    "n": "Puspanjali",
+    "g": "F",
+    "loc": "m. Dashpalla",
+    "p": 574,
+    "m": 575
+  },
+  {
+    "i": 583,
+    "n": "Sri Panchanan",
+    "g": "M",
+    "loc": "Binika",
+    "p": 572,
+    "m": 573,
+    "s": 584
+  },
+  {
+    "i": 584,
+    "n": "Sabitri",
+    "g": "F",
+    "loc": "Yuba",
+    "s": 583
+  },
+  {
+    "i": 585,
+    "n": "Ashok",
+    "g": "M",
+    "loc": "Binika",
+    "p": 583,
+    "m": 584,
+    "s": 586
+  },
+  {
+    "i": 586,
+    "n": "Yamuna",
+    "g": "F",
+    "loc": "Patnagada",
+    "s": 585
+  },
+  {
+    "i": 587,
+    "n": "Ganesh",
+    "g": "M",
+    "loc": "Binika",
+    "p": 583,
+    "m": 584,
+    "s": 588
+  },
+  {
+    "i": 588,
+    "n": "Rita",
+    "g": "F",
+    "loc": "Khariaguda",
+    "s": 587
+  },
+  {
+    "i": 589,
+    "n": "Tapashini",
+    "g": "F",
+    "loc": "m. Puri",
+    "p": 583,
+    "m": 584
+  },
+  {
+    "i": 590,
+    "n": "Amit",
+    "g": "M",
+    "p": 583,
+    "m": 584,
+    "note": "Grandchild under Ashok & Ganesh"
+  },
+  {
+    "i": 591,
+    "n": "Aliva",
+    "g": "F",
+    "p": 583,
+    "m": 584,
+    "note": "Grandchild under Ashok & Ganesh"
+  },
+  {
+    "i": 592,
+    "n": "Anjana",
+    "g": "F",
+    "p": 583,
+    "m": 584,
+    "note": "Grandchild under Ashok & Ganesh"
+  },
+  {
+    "i": 593,
+    "n": "Amruta",
+    "g": "F",
+    "p": 583,
+    "m": 584,
+    "note": "Grandchild under Ashok & Ganesh"
+  },
+  {
+    "i": 594,
+    "n": "Chandini",
+    "g": "F",
+    "p": 583,
+    "m": 584,
+    "note": "Grandchild under Ashok & Ganesh"
+  },
+  {
+    "i": 595,
+    "n": "Siriama",
+    "g": "F",
+    "loc": "m. Patnagada",
+    "p": 572,
+    "m": 573
+  },
+  {
+    "i": 596,
+    "n": "Phulabati",
+    "g": "F",
+    "loc": "m. Patnagada",
+    "p": 572,
+    "m": 573
+  },
+  {
+    "i": 611,
+    "n": "Sitama",
+    "g": "F",
+    "loc": "m. Berhampur",
+    "p": 400,
+    "m": 401
+  },
+  {
+    "i": 612,
+    "n": "P Sairam Subudhi",
+    "g": "M",
+    "p": 238,
+    "m": 239,
+    "sn": "Sairam",
+    "relAge": {
+      "237": "younger"
+    },
+    "loc": "Brahmapur",
+    "edu": "CA",
+    "occ": "CA"
+  },
+  {
+    "i": 613,
+    "n": "Prasanti",
+    "g": "F",
+    "p": 238,
+    "m": 239,
+    "relAge": {
+      "237": "younger"
+    },
+    "edu": "MBA",
+    "aka": "Mamali"
+  }
+]
