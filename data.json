@@ -503,8 +503,7 @@
     "s": 206,
     "relAge": {
       "235": "older"
-    },
-    "late": true
+    }
   },
   {
     "i": 206,
@@ -786,7 +785,8 @@
     "p": 235,
     "m": 236,
     "by": 1990,
-    "occ": "Advocate"
+    "occ": "Advocate",
+    "note": "."
   },
   {
     "i": 238,
@@ -1150,10 +1150,7 @@
     "late": true,
     "loc": "m. Chikitipentho",
     "p": 12,
-    "m": 13,
-    "spouses": [
-      614
-    ]
+    "m": 13
   },
   {
     "i": 305,
@@ -2540,31 +2537,5 @@
     },
     "edu": "MBA",
     "aka": "Mamali"
-  },
-  {
-    "i": 614,
-    "n": "Patamu Ganesh Subudhi",
-    "g": "M",
-    "s": 304,
-    "sn": "Ganesh",
-    "late": true
-  },
-  {
-    "i": 615,
-    "n": "Konchada Saraswati Subudhi",
-    "g": "F",
-    "p": 304,
-    "m": 614,
-    "spouses": [
-      616
-    ],
-    "sn": "Saraswati"
-  },
-  {
-    "i": 616,
-    "n": "Konchada Bhimraj Subudhi",
-    "g": "M",
-    "s": 615,
-    "sn": "Bhimraj"
   }
 ]
