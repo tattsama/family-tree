@@ -749,6 +749,42 @@
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
+  .adv-details {
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+    overflow: hidden;
+  }
+  .adv-details summary {
+    padding: 9px 12px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .adv-details summary::-webkit-details-marker { display: none; }
+  .adv-details summary::after {
+    content: '▸';
+    font-size: 0.8rem;
+    transition: transform 0.15s ease;
+  }
+  .adv-details[open] summary::after {
+    transform: rotate(90deg);
+  }
+  .adv-details[open] summary {
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  .adv-body {
+    padding: 12px;
+    background: var(--bg-elev);
+  }
   .badge {
     display: inline-flex;
     align-items: center;
@@ -847,7 +883,7 @@
         <button type="button" id="btnCollapseAll">Collapse</button>
         <span class="legend-pill female" title="Female family member"><span class="legend-dot-female"></span> Female</span>
         <span class="legend-pill late" title="Late (deceased) family member">❀ Late</span>
-        <span class="legend-pill" title="Inter-family marriage linking two branches">⚭ Inter-family marriage</span>
+        <span class="legend-pill" title="In-family marriage linking two branches">⚭ In-family</span>
       </div>
     </div>
 
@@ -1834,7 +1870,7 @@
         var ib = document.createElement('button');
         ib.type = 'button';
         ib.className = 'inter-badge';
-        ib.title = 'Inter-family marriage: daughter of ' + linkInfo.birthParent.n;
+        ib.title = 'In-family marriage: daughter of ' + linkInfo.birthParent.n;
         ib.textContent = '⚭ d/o ' + getShortName(linkInfo.birthParent);
         (function(targetId) {
           ib.addEventListener('click', function(e) {
@@ -2231,7 +2267,7 @@
         jumpToNode(p.bp);
       });
       bpWrap.appendChild(bpBtn);
-      addRow('Inter-family link', bpWrap);
+      addRow('In-family', bpWrap);
     }
 
     // Children
@@ -2271,6 +2307,20 @@
     var anchor = findAgeAnchor(p);
     var ageInfo = getRelativeAge(p, anchor);
 
+    // Build disambiguated Birth Parent options (sorted alphabetically, storing unique numeric ID)
+    var bpOptions = '<option value="">— None —</option>' + people
+      .filter(function(x) { return x.i !== p.i; })
+      .sort(function(a, b) { return a.n.localeCompare(b.n); })
+      .map(function(x) {
+        var par = x.p ? byId.get(x.p) : (x.bp ? byId.get(x.bp) : null);
+        var relPrefix = x.g === 'F' ? 'd/o ' : 's/o ';
+        var label = x.n;
+        if (par) label += ' — ' + relPrefix + par.n;
+        if (x.loc) label += ' (' + x.loc + ')';
+        var sel = (p.bp != null && Number(p.bp) === x.i) ? ' selected' : '';
+        return '<option value="' + x.i + '"' + sel + '>' + esc(label) + '</option>';
+      }).join('');
+
     var form = document.createElement('div');
     form.innerHTML =
       '<div class="form-2col">' +
@@ -2283,42 +2333,31 @@
       '</div>' +
       '<div class="form-2col">' +
         '<div class="form-row"><label>Birth Year (4-digit, optional)</label><input type="number" id="edBy" min="1800" max="2030" placeholder="e.g. 1989" value="' + esc(p.by || '') + '"></div>' +
-        '<div class="form-row"><label>Age vs ' + esc(anchor ? anchor.n : 'Anchor') + (ageInfo.auto ? ' (Auto)' : '') + '</label>' +
-          '<select id="edRelAge">' +
-            '<option value="">— Auto / Unset —</option>' +
-            '<option value="older"' + (ageInfo.rel === 'older' ? ' selected' : '') + '>Older</option>' +
-            '<option value="younger"' + (ageInfo.rel === 'younger' ? ' selected' : '') + '>Younger</option>' +
-          '</select>' +
-        '</div>' +
-      '</div>' +
-      '<div class="form-row"><label>Location</label><input type="text" id="edLoc" value="' + esc(p.loc || '') + '"></div>' +
-      '<div class="form-2col">' +
-        '<div class="form-row"><label>Birth Year (4-digit, optional)</label><input type="number" id="edBy" min="1800" max="2030" placeholder="e.g. 1989" value="' + esc(p.by || '') + '"></div>' +
-        '<div class="form-row"><label>Age vs ' + esc(anchor ? anchor.n : 'Anchor') + (ageInfo.auto ? ' (Auto)' : '') + '</label>' +
-          '<select id="edRelAge">' +
-            '<option value="">— Auto / Unset —</option>' +
-            '<option value="older"' + (ageInfo.rel === 'older' ? ' selected' : '') + '>Older</option>' +
-            '<option value="younger"' + (ageInfo.rel === 'younger' ? ' selected' : '') + '>Younger</option>' +
-          '</select>' +
-        '</div>' +
-      '</div>' +
-      '<div class="form-2col">' +
         '<div class="form-row"><label>Location</label><input type="text" id="edLoc" value="' + esc(p.loc || '') + '"></div>' +
-        '<div class="form-row"><label>Status</label><select id="edLate"><option value="0"' + (!p.late ? ' selected' : '') + '>Living</option><option value="1"' + (p.late ? ' selected' : '') + '>Late</option></select></div>' +
       '</div>' +
       '<div class="form-2col">' +
         '<div class="form-row"><label>Education</label><input type="text" id="edEdu" value="' + esc(p.edu || '') + '"></div>' +
         '<div class="form-row"><label>Occupation</label><input type="text" id="edOcc" value="' + esc(p.occ || '') + '"></div>' +
       '</div>' +
-      '<div class="form-2col">' +
-        '<div class="form-row"><label>AKA / Nickname (Owner only)</label><input type="text" id="edAka" value="' + esc(p.aka || '') + '"></div>' +
-        '<div class="form-row"><label>Odia Address (Owner only)</label><input type="text" id="edOdia" value="' + esc(p.odia || '') + '"></div>' +
-      '</div>' +
-      '<div class="form-2col">' +
-        '<div class="form-row"><label>Telugu Override vs Jaideep</label><input type="text" id="edKt" value="' + esc((p.kt && p.kt['237']) || '') + '" placeholder="e.g. Chinnanna (చిన్నాన్న)"></div>' +
-        '<div class="form-row"><label>Birth Parent ID (for ⚭ inter-family)</label><input type="number" id="edBp" value="' + esc(p.bp || '') + '" placeholder="e.g. 205"></div>' +
-      '</div>' +
-      '<div class="form-row"><label>Private Note (Owner only)</label><textarea id="edNote" rows="2">' + esc(p.note || '') + '</textarea></div>';
+      '<details class="adv-details">' +
+        '<summary>Kinship &amp; Lineage (Advanced)</summary>' +
+        '<div class="adv-body">' +
+          '<div class="form-row"><label>Birth Parent (⚭ In-family link)</label><select id="edBp">' + bpOptions + '</select></div>' +
+          '<div class="form-row"><label>Age vs ' + esc(anchor ? anchor.n : 'Anchor') + (ageInfo.auto ? ' (Auto)' : '') + '</label>' +
+            '<select id="edRelAge">' +
+              '<option value="">— Auto / Unset —</option>' +
+              '<option value="older"' + (ageInfo.rel === 'older' ? ' selected' : '') + '>Older</option>' +
+              '<option value="younger"' + (ageInfo.rel === 'younger' ? ' selected' : '') + '>Younger</option>' +
+            '</select>' +
+          '</div>' +
+          '<div class="form-2col">' +
+            '<div class="form-row"><label>Telugu Override vs Jaideep</label><input type="text" id="edKt" value="' + esc((p.kt && p.kt['237']) || '') + '" placeholder="e.g. Chinnanna (చిన్నాన్న)"></div>' +
+            '<div class="form-row"><label>Odia Address (Owner only)</label><input type="text" id="edOdia" value="' + esc(p.odia || '') + '"></div>' +
+          '</div>' +
+          '<div class="form-row"><label>AKA / Nickname (Owner only)</label><input type="text" id="edAka" value="' + esc(p.aka || '') + '"></div>' +
+          '<div class="form-row" style="margin-bottom:0;"><label>Private Note (Owner only)</label><textarea id="edNote" rows="2">' + esc(p.note || '') + '</textarea></div>' +
+        '</div>' +
+      '</details>';
 
     body.appendChild(form);
 
