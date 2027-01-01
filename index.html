@@ -51,6 +51,10 @@
     --radius: 12px;
     --radius-sm: 8px;
     --tree-line: #d4c8b4;
+    --male-text: #1e293b;
+    --female-text: #9f1239;
+    --female-bg: rgba(190, 24, 93, 0.07);
+    --female-border: rgba(190, 24, 93, 0.24);
   }
 
   [data-theme="dark"] {
@@ -81,6 +85,10 @@
     --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
     --tree-line: #394652;
+    --male-text: #e2e8f0;
+    --female-text: #f9a8d4;
+    --female-bg: rgba(244, 114, 182, 0.12);
+    --female-border: rgba(244, 114, 182, 0.30);
   }
 
   [hidden] { display: none !important; }
@@ -372,6 +380,23 @@
     border: 1px solid var(--link-border);
     font-weight: 500;
   }
+  .legend-pill.female {
+    background: var(--female-bg);
+    color: var(--female-text);
+    border-color: var(--female-border);
+  }
+  .legend-pill.late {
+    background: var(--bg-soft);
+    color: var(--text-muted);
+    border: 1px dashed var(--border-strong);
+  }
+  .legend-dot-female {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--female-text);
+    display: inline-block;
+  }
 
   /* Trace Banner */
   .trace-banner {
@@ -472,13 +497,13 @@
   }
 
   .person-btn {
-    border: none;
+    border: 1px solid transparent;
     background: transparent;
-    padding: 2px 4px;
-    border-radius: 5px;
+    padding: 2px 7px;
+    border-radius: 6px;
     font-size: 0.9rem;
     font-weight: 600;
-    color: var(--text);
+    color: var(--male-text);
     text-align: left;
     display: inline-flex;
     align-items: center;
@@ -488,7 +513,33 @@
     background: var(--bg-hover);
     color: var(--accent);
   }
-  .person-btn.late { color: var(--text-muted); }
+  .person-btn.female {
+    color: var(--female-text);
+    background: var(--female-bg);
+    border-color: var(--female-border);
+  }
+  .person-btn.female:hover {
+    filter: brightness(0.95);
+    color: var(--female-text);
+  }
+  .person-btn.late {
+    font-style: italic;
+    opacity: 0.84;
+    border-style: dashed;
+    border-color: var(--border-strong);
+  }
+  .person-btn.female.late {
+    border-color: var(--female-border);
+  }
+  .late-mark {
+    font-style: normal;
+    font-size: 0.78em;
+    opacity: 0.8;
+    margin-left: 1px;
+  }
+  .dir-name-female, .search-item-name.female {
+    color: var(--female-text);
+  }
 
   .spouse-sep {
     color: var(--text-faint);
@@ -742,8 +793,8 @@
 <header class="site-header">
   <div class="header-inner">
     <div class="brand">
-      <h1 class="brand-title" id="siteTitle">Paidishetty Family Tree</h1>
-      <div class="brand-sub">Lineage of Sri Rameya Subudhi &bull; Kalinga Vaisya &bull; Paidichitti</div>
+      <h1 class="brand-title" id="siteTitle">Paidishetty family</h1>
+      <div class="brand-sub">Paidichitti &middot; Lineage of Sri Rameya Subudhi</div>
     </div>
     <div class="header-controls">
       <nav class="nav-tabs" aria-label="Main navigation">
@@ -794,6 +845,8 @@
       <div class="tree-actions">
         <button type="button" id="btnExpandAll">Expand all</button>
         <button type="button" id="btnCollapseAll">Collapse</button>
+        <span class="legend-pill female" title="Female family member"><span class="legend-dot-female"></span> Female</span>
+        <span class="legend-pill late" title="Late (deceased) family member">&dagger; Late</span>
         <span class="legend-pill" title="Inter-family marriage linking two branches">⚭ Inter-family marriage</span>
       </div>
     </div>
@@ -1533,6 +1586,28 @@
     return links;
   }
 
+  // --- Short Name & Late Status Helpers ---
+  function isLate(p) {
+    return Boolean(p && (p.late || /^Late\s+/i.test(p.n || '')));
+  }
+
+  function getShortName(p) {
+    if (!p) return '';
+    if (p.sn && String(p.sn).trim()) return String(p.sn).trim();
+    var s = String(p.n || '').trim();
+    // Strip parenthetical aliases like (Jayadip), (Nandakishore), (Rasmi)
+    s = s.replace(/\s*\([^)]*\)/g, '').trim();
+    // Strip leading honorifics, prefixes, and single-letter initials repeatedly
+    var prev;
+    do {
+      prev = s;
+      s = s.replace(/^(?:Late|Sri|Smt\.?|Paidishetty|Patamu|FW:|SW:|P\.?|N\.?|E\.?)\s+/i, '').trim();
+    } while (s !== prev && s.length > 0);
+    // Take only the first single word
+    var first = s.split(/[\s\/]+/)[0];
+    return first || String(p.n || '').trim();
+  }
+
   // --- Lineage & Generation Helpers ---
   function getAncestorChain(id) {
     var chain = [];
@@ -1760,7 +1835,7 @@
         ib.type = 'button';
         ib.className = 'inter-badge';
         ib.title = 'Inter-family marriage: daughter of ' + linkInfo.birthParent.n;
-        ib.textContent = '⚭ d/o ' + linkInfo.birthParent.n;
+        ib.textContent = '⚭ d/o ' + getShortName(linkInfo.birthParent);
         (function(targetId) {
           ib.addEventListener('click', function(e) {
             e.stopPropagation();
@@ -1825,7 +1900,8 @@
           var jumpBtn = document.createElement('button');
           jumpBtn.type = 'button';
           jumpBtn.className = 'inter-badge';
-          jumpBtn.textContent = '⚭ m. ' + xsps[0].n + ' →';
+          jumpBtn.title = 'Married to ' + xsps[0].n;
+          jumpBtn.textContent = '⚭ m. ' + getShortName(xsps[0]) + ' →';
           (function(targetId) {
             jumpBtn.addEventListener('click', function(e) {
               e.stopPropagation();
@@ -1848,10 +1924,17 @@
   function makePersonBtn(person) {
     var btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'person-btn' + (person.late ? ' late' : '');
-    var text = person.n;
-    if (person.by) text += ' (b. ' + person.by + ')';
-    btn.textContent = text;
+    var lateFlag = isLate(person);
+    var genderCls = person.g === 'F' ? ' female' : ' male';
+    btn.className = 'person-btn' + genderCls + (lateFlag ? ' late' : '');
+    btn.title = person.n;
+    btn.appendChild(document.createTextNode(getShortName(person)));
+    if (lateFlag) {
+      var lm = document.createElement('span');
+      lm.className = 'late-mark';
+      lm.textContent = '†';
+      btn.appendChild(lm);
+    }
     btn.addEventListener('click', function(e) {
       e.stopPropagation();
       openMemberModal(person.i, false);
@@ -1934,6 +2017,7 @@
     }
     searchMatches = people.filter(function(p) {
       if (p.n.toLowerCase().indexOf(q) !== -1) return true;
+      if (getShortName(p).toLowerCase().indexOf(q) !== -1) return true;
       if (ownerMode && p.aka && p.aka.toLowerCase().indexOf(q) !== -1) return true;
       return false;
     }).slice(0, 12);
@@ -1954,7 +2038,9 @@
       var metaParts = [];
       if (parent) metaParts.push('Child of ' + parent.n);
       if (p.loc) metaParts.push(p.loc);
-      item.innerHTML = '<div class="search-item-name">' + esc(p.n) + '</div>' +
+      var nameCls = p.g === 'F' ? 'search-item-name female' : 'search-item-name';
+      var lateMark = isLate(p) ? ' <span class="late-mark">†</span>' : '';
+      item.innerHTML = '<div class="' + nameCls + '">' + esc(p.n) + lateMark + '</div>' +
         (metaParts.length ? '<div class="search-item-meta">' + esc(metaParts.join(' • ')) + '</div>' : '');
       item.addEventListener('click', function() {
         inp.value = p.n;
@@ -1994,8 +2080,10 @@
         return s.wifeLabel ? s.n + ' (' + s.wifeLabel + ')' : s.n;
       }).join(', ');
       var par = p.p ? byId.get(p.p) : (p.bp ? byId.get(p.bp) : null);
+      var nameCls = p.g === 'F' ? ' class="dir-name-female"' : '';
+      var lateHtml = isLate(p) ? ' <span class="meta-tag">†</span>' : '';
       tr.innerHTML =
-        '<td><strong>' + esc(p.n) + '</strong>' + (p.late ? ' <span class="meta-tag">(Late)</span>' : '') + '</td>' +
+        '<td><strong' + nameCls + '>' + esc(p.n) + '</strong>' + lateHtml + '</td>' +
         '<td>' + esc(spText || '—') + '</td>' +
         '<td>' + esc(par ? par.n : 'Root / Married-in') + '</td>' +
         '<td>' + esc(p.loc || '—') + '</td>' +
@@ -2037,10 +2125,12 @@
     // Badges row
     var badgeRow = document.createElement('div');
     badgeRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;';
-    var statusBadge = document.createElement('span');
-    statusBadge.className = 'badge';
-    statusBadge.textContent = p.late ? 'Late' : 'Living';
-    badgeRow.appendChild(statusBadge);
+    if (isLate(p)) {
+      var statusBadge = document.createElement('span');
+      statusBadge.className = 'badge';
+      statusBadge.textContent = '† Late';
+      badgeRow.appendChild(statusBadge);
+    }
     if (p.by) {
       var byBadge = document.createElement('span');
       byBadge.className = 'badge accent';
@@ -2160,7 +2250,7 @@
     // Footer buttons
     var traceBtn = document.createElement('button');
     traceBtn.type = 'button';
-    traceBtn.textContent = 'Trace ' + p.n.split(' ')[0] + '\'s line';
+    traceBtn.textContent = 'Trace ' + getShortName(p) + '\'s line';
     traceBtn.addEventListener('click', function() {
       $('memberModal').close();
       traceLineFor(p.i);
@@ -2185,8 +2275,23 @@
     form.innerHTML =
       '<div class="form-2col">' +
         '<div class="form-row"><label>Full Name</label><input type="text" id="edName" value="' + esc(p.n) + '"></div>' +
-        '<div class="form-row"><label>Gender</label><select id="edGender"><option value="M"' + (p.g === 'M' ? ' selected' : '') + '>Male</option><option value="F"' + (p.g === 'F' ? ' selected' : '') + '>Female</option></select></div>' +
+        '<div class="form-row"><label>Short tree name (1 word, optional)</label><input type="text" id="edSn" placeholder="' + esc(getShortName(p)) + '" value="' + esc(p.sn || '') + '"></div>' +
       '</div>' +
+      '<div class="form-2col">' +
+        '<div class="form-row"><label>Gender</label><select id="edGender"><option value="M"' + (p.g === 'M' ? ' selected' : '') + '>Male</option><option value="F"' + (p.g === 'F' ? ' selected' : '') + '>Female</option></select></div>' +
+        '<div class="form-row" style="display:flex;align-items:flex-end;padding-bottom:6px;"><label style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;"><input type="checkbox" id="edLateChk" style="width:auto;"' + (isLate(p) ? ' checked' : '') + '> Late (deceased)</label></div>' +
+      '</div>' +
+      '<div class="form-2col">' +
+        '<div class="form-row"><label>Birth Year (4-digit, optional)</label><input type="number" id="edBy" min="1800" max="2030" placeholder="e.g. 1989" value="' + esc(p.by || '') + '"></div>' +
+        '<div class="form-row"><label>Age vs ' + esc(anchor ? anchor.n : 'Anchor') + (ageInfo.auto ? ' (Auto)' : '') + '</label>' +
+          '<select id="edRelAge">' +
+            '<option value="">— Auto / Unset —</option>' +
+            '<option value="older"' + (ageInfo.rel === 'older' ? ' selected' : '') + '>Older</option>' +
+            '<option value="younger"' + (ageInfo.rel === 'younger' ? ' selected' : '') + '>Younger</option>' +
+          '</select>' +
+        '</div>' +
+      '</div>' +
+      '<div class="form-row"><label>Location</label><input type="text" id="edLoc" value="' + esc(p.loc || '') + '"></div>' +
       '<div class="form-2col">' +
         '<div class="form-row"><label>Birth Year (4-digit, optional)</label><input type="number" id="edBy" min="1800" max="2030" placeholder="e.g. 1989" value="' + esc(p.by || '') + '"></div>' +
         '<div class="form-row"><label>Age vs ' + esc(anchor ? anchor.n : 'Anchor') + (ageInfo.auto ? ' (Auto)' : '') + '</label>' +
@@ -2310,6 +2415,8 @@
     saveBtn.addEventListener('click', function() {
       pushUndo();
       p.n = ($('edName').value || '').trim() || p.n;
+      var snVal = ($('edSn').value || '').trim();
+      if (snVal) p.sn = snVal; else delete p.sn;
       p.g = $('edGender').value || 'M';
       var byVal = $('edBy').value.trim();
       if (byVal) p.by = Number(byVal); else delete p.by;
@@ -2323,7 +2430,7 @@
         }
       }
       p.loc = $('edLoc').value.trim() || undefined;
-      p.late = $('edLate').value === '1' ? true : undefined;
+      p.late = $('edLateChk').checked ? true : undefined;
       p.edu = $('edEdu').value.trim() || undefined;
       p.occ = $('edOcc').value.trim() || undefined;
       p.aka = $('edAka').value.trim() || undefined;
