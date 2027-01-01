@@ -846,7 +846,7 @@
         <button type="button" id="btnExpandAll">Expand all</button>
         <button type="button" id="btnCollapseAll">Collapse</button>
         <span class="legend-pill female" title="Female family member"><span class="legend-dot-female"></span> Female</span>
-        <span class="legend-pill late" title="Late (deceased) family member">&dagger; Late</span>
+        <span class="legend-pill late" title="Late (deceased) family member">❀ Late</span>
         <span class="legend-pill" title="Inter-family marriage linking two branches">⚭ Inter-family marriage</span>
       </div>
     </div>
@@ -1932,7 +1932,7 @@
     if (lateFlag) {
       var lm = document.createElement('span');
       lm.className = 'late-mark';
-      lm.textContent = '†';
+      lm.textContent = '❀';
       btn.appendChild(lm);
     }
     btn.addEventListener('click', function(e) {
@@ -2039,7 +2039,7 @@
       if (parent) metaParts.push('Child of ' + parent.n);
       if (p.loc) metaParts.push(p.loc);
       var nameCls = p.g === 'F' ? 'search-item-name female' : 'search-item-name';
-      var lateMark = isLate(p) ? ' <span class="late-mark">†</span>' : '';
+      var lateMark = isLate(p) ? ' <span class="late-mark">❀</span>' : '';
       item.innerHTML = '<div class="' + nameCls + '">' + esc(p.n) + lateMark + '</div>' +
         (metaParts.length ? '<div class="search-item-meta">' + esc(metaParts.join(' • ')) + '</div>' : '');
       item.addEventListener('click', function() {
@@ -2081,7 +2081,7 @@
       }).join(', ');
       var par = p.p ? byId.get(p.p) : (p.bp ? byId.get(p.bp) : null);
       var nameCls = p.g === 'F' ? ' class="dir-name-female"' : '';
-      var lateHtml = isLate(p) ? ' <span class="meta-tag">†</span>' : '';
+      var lateHtml = isLate(p) ? ' <span class="meta-tag">❀</span>' : '';
       tr.innerHTML =
         '<td><strong' + nameCls + '>' + esc(p.n) + '</strong>' + lateHtml + '</td>' +
         '<td>' + esc(spText || '—') + '</td>' +
@@ -2128,7 +2128,7 @@
     if (isLate(p)) {
       var statusBadge = document.createElement('span');
       statusBadge.className = 'badge';
-      statusBadge.textContent = '† Late';
+      statusBadge.textContent = '❀ Late';
       badgeRow.appendChild(statusBadge);
     }
     if (p.by) {
